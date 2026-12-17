@@ -42,7 +42,7 @@ timeline with non-linear scale (more room for recent centuries).
 
 ## Status
 
-- [ ] M1
-- [ ] M2
-- [ ] M3
+- [x] M1 — globe/flat toggle, life expectancy choropleth, timeline, tooltip, legend
+- [~] M2 — CShapes borders by year, dependency status, lifespans shipped; period-correct names in progress
+- [~] M3 — OWID metric batch in progress; war overlay not started
 - [ ] M4
