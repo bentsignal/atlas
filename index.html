@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#070d16" />
+    <link rel="icon" href="data:," />
+    <title>Chronoglobe</title>
+  </head>
+  <body>
+    <main id="map" aria-label="World map"></main>
+    <button id="projection" type="button" aria-keyshortcuts="P" hidden>
+      <svg viewBox="0 0 20 20" aria-hidden="true">
+        <path class="flat" d="M2 5l5-2 6 2 5-2v12l-5 2-6-2-5 2zM7 3v12m6-10v12" />
+        <g class="globe">
+          <circle cx="10" cy="10" r="8" />
+          <ellipse cx="10" cy="10" rx="3.5" ry="8" />
+          <path d="M2 10h16" />
+        </g>
+      </svg>
+      <span></span>
+    </button>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

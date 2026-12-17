@@ -34,6 +34,8 @@ docs/DATA_SOURCES.md Every dataset: source URL, license, citation, how it is use
 ```
 
 Commands: `pnpm install`, `pnpm dev`, `pnpm build`, `pnpm typecheck`. Pipeline: `cd pipeline && uv run python -m chronoglobe_pipeline <step>`.
+Visual check without a browser session: `node scripts/screenshot.mjs http://localhost:5173/ out.png [waitMs] [w] [h] [js]`
+(headless Chrome via CDP; the optional `js` runs before capture, e.g. to set the year or projection).
 
 ## Stack
 

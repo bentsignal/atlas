@@ -1,0 +1,28 @@
+import { AttributionControl, Map, setWorkerUrl } from 'maplibre-gl'
+import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url'
+import { basemap, type Projection } from './style'
+
+// Vite cannot discover MapLibre's dynamically constructed sibling worker URL.
+setWorkerUrl(workerUrl)
+
+export function overviewZoom(container: HTMLElement, projection: Projection): number {
+  const { clientWidth, clientHeight } = container
+  // Perspective foreshortens the globe more in a landscape viewport.
+  const worldSize = projection === 'globe'
+    ? Math.min(clientWidth * 2.95, clientHeight * 3.3)
+    : Math.max(clientWidth, clientHeight)
+  return Math.log2(worldSize / 512)
+}
+
+export function createMap(container: HTMLElement, projection: Projection): Map {
+  const map = new Map({
+    container,
+    style: basemap(projection),
+    center: [14, 22],
+    zoom: overviewZoom(container, projection),
+    canvasContextAttributes: { antialias: true },
+    attributionControl: false,
+  })
+  map.addControl(new AttributionControl({ compact: true }), 'bottom-left')
+  return map
+}

@@ -1,0 +1,74 @@
+:root {
+  color-scheme: dark;
+  background: #070d16;
+  font-family: system-ui, sans-serif;
+}
+
+body {
+  margin: 0;
+}
+
+#map {
+  position: fixed;
+  inset: 0;
+}
+
+#projection {
+  position: fixed;
+  right: max(16px, env(safe-area-inset-right));
+  bottom: max(16px, env(safe-area-inset-bottom));
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-width: 90px;
+  padding: 9px 14px;
+  border: 1px solid #c6ddf33b;
+  border-radius: 24px;
+  color: #e2ebf4;
+  background: #101c2be6;
+  box-shadow: 0 2px 10px #0003;
+  font: 500 13px/18px system-ui, sans-serif;
+  cursor: pointer;
+}
+
+#projection:not([hidden]) {
+  display: flex;
+}
+
+#projection:hover {
+  background: #213247;
+}
+
+#projection:focus-visible {
+  outline: 2px solid #accff4;
+  outline-offset: 3px;
+}
+
+#projection svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.4;
+  stroke-linejoin: round;
+}
+
+[data-target="globe"] .flat,
+[data-target="flat"] .globe {
+  display: none;
+}
+
+#map .maplibregl-ctrl-attrib {
+  max-width: calc(100vw - 165px);
+  background: #101c2be6;
+  color: #c7d3df;
+  font: 11px/20px system-ui, sans-serif;
+}
+
+#map .maplibregl-ctrl-attrib a {
+  color: inherit;
+}
+
+#map .maplibregl-ctrl-attrib-button {
+  filter: invert(1);
+}
