@@ -275,7 +275,7 @@ body {
   position: fixed;
   pointer-events: none;
   width: max-content;
-  max-width: min(240px, 100vw - 16px);
+  max-width: min(280px, 100vw - 16px);
   padding: 12px 14px;
   border-radius: 14px;
   font-size: 13px;
@@ -289,6 +289,18 @@ body {
 
 .notes, .muted {
   color: #a9bed2;
+}
+
+.notes .current {
+  color: #e2ebf4;
+}
+
+#tooltip .source {
+  font-size: 11px;
+}
+
+#tooltip .source a[href] {
+  pointer-events: auto;
 }
 
 .notes:not(:empty) {

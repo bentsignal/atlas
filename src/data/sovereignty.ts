@@ -1,13 +1,18 @@
-import { DATA_BASE, MAX_YEAR, MIN_YEAR } from '../config'
-import { displayName, loadBorders } from './borders'
+import { DATA_BASE, MAX_YEAR, MIN_YEAR, NO_DATA_COLOR } from '../config'
+import { displayName, indexPolygons, loadBorders } from './borders'
 import type { BorderFeatureProps, BorderSnapshot, SovereigntyFile } from './types'
 
 interface Controller {
-  key: string
   name: string
   color: string
   flag?: string
   share: number
+}
+
+export interface ControlPeriod {
+  from: number
+  to: number
+  name: string
 }
 
 function flagFor(flags: SovereigntyFile['states'][string]['flags'], year: number) {
@@ -27,7 +32,7 @@ export async function sovereigntyHistory(file: SovereigntyFile, snapshots: Borde
   const years = new Map<number, { ranked: Controller[]; unknown: number; foreign: number }>()
 
   const relevant = snapshots.filter(s => s.from <= last && s.to >= first)
-  await Promise.all(relevant.map(async snapshot => {
+  const indexed = await Promise.all(relevant.map(async snapshot => {
     const { features } = await loadBorders(snapshot)
     for (let year = Math.max(first, snapshot.from); year <= Math.min(last, snapshot.to); year++) {
       const active = features.filter(({ properties: p }) => (p.from ?? first) <= year && year <= (p.to ?? last))
@@ -52,7 +57,7 @@ export async function sovereigntyHistory(file: SovereigntyFile, snapshots: Borde
           const state = file.states[owner]
           const border = borders.get(owner)
           controller = {
-            key: owner, name: border ? displayName(border, year) : state.name,
+            name: border ? displayName(border, year) : state.name,
             color: state.color, flag: flagFor(state.flags, year), share: 0,
           }
           controllers.set(owner, controller)
@@ -68,6 +73,35 @@ export async function sovereigntyHistory(file: SovereigntyFile, snapshots: Borde
       const ranked = [...controllers.values()].sort((a, b) => b.share - a.share)
       years.set(year, { ranked, unknown: unknown / total, foreign: foreign / total })
     }
+    return { snapshot, at: indexPolygons(features) }
   }))
-  return { years, seriesFor: (p: BorderFeatureProps) => history.get(p.entity ?? p.id) ?? missing }
+
+  function seriesFor(p: BorderFeatureProps) {
+    return history.get(p.entity ?? p.id) ?? missing
+  }
+
+  // Called only on a tooltip chart cache miss. Test each geometry once for its entire lifetime.
+  function placeHistory({ labelLon, labelLat }: BorderFeatureProps) {
+    const place = missing.slice()
+    for (const { snapshot, at } of indexed) {
+      for (const p of at(labelLon, labelLat)) {
+        const series = seriesFor(p)
+        const from = Math.max(first, snapshot.from, p.from ?? first)
+        const to = Math.min(last, snapshot.to, p.to ?? last)
+        for (let i = from - MIN_YEAR; i <= to - MIN_YEAR; i++) place[i] = series[i]
+      }
+    }
+    const colors = place.map(controller => controller?.color ?? NO_DATA_COLOR)
+    const periods: ControlPeriod[] = []
+    for (let year = first; year <= last; year++) {
+      const i = year - MIN_YEAR
+      const name = place[i]?.name ?? 'No data'
+      const previous = periods.at(-1)
+      if (previous?.name === name && colors[i] === colors[i - 1]) previous.to = year
+      else periods.push({ from: year, to: year, name })
+    }
+    return { colors, periods }
+  }
+
+  return { years, seriesFor, placeHistory }
 }

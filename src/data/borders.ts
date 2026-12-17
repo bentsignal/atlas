@@ -1,3 +1,4 @@
+import type { Position } from 'geojson'
 import { DATA_BASE } from '../config'
 import type { BorderCollection, BorderFeatureProps, BorderSnapshot } from './types'
 
@@ -26,6 +27,39 @@ export function displayName({ name, names }: BorderFeatureProps, year: number) {
     name = label
   }
   return name
+}
+
+function inRing(ring: Position[], x: number, y: number) {
+  let inside = false
+  for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+    const a = ring[i], b = ring[j]
+    if ((a[1] > y) !== (b[1] > y) &&
+      x < a[0] + (y - a[1]) * (b[0] - a[0]) / (b[1] - a[1])) inside = !inside
+  }
+  return inside
+}
+
+// Index each part separately so distant islands don't widen the mainland's bounding box.
+export function indexPolygons(features: BorderCollection['features']) {
+  const parts = features.flatMap(({ geometry, properties }) => {
+    const polygons = geometry.type === 'Polygon' ? [geometry.coordinates] : geometry.coordinates
+    return polygons.map(([outer, ...holes]) => {
+      let west = Infinity, south = Infinity, east = -Infinity, north = -Infinity
+      for (const [x, y] of outer) {
+        west = Math.min(west, x)
+        east = Math.max(east, x)
+        south = Math.min(south, y)
+        north = Math.max(north, y)
+      }
+      return { west, south, east, north, outer, holes, properties }
+    })
+  })
+  return function* at(x: number, y: number) {
+    for (const part of parts) {
+      if (x < part.west || x > part.east || y < part.south || y > part.north) continue
+      if (inRing(part.outer, x, y) && !part.holes.some(hole => inRing(hole, x, y))) yield part.properties
+    }
+  }
 }
 
 const cache = new Map<string, Promise<BorderCollection>>()

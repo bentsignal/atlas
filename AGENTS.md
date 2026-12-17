@@ -113,6 +113,8 @@ Use July 1 and the active border key (`entity ?? id`) within the inclusive cover
   Missing controllers and years outside coverage are gray. Never infer control from statistical members.
 - Use the controller's active border name for that year, with `states[key].name` as fallback. Colors identify
   controllers and stay stable across the GW/ISO switch. They carry no value judgment.
+- The tooltip follows the hovered polygon's label point through all snapshots. Cache the barcode and controller
+  spans per polygon version. Merge adjacent years only when both the displayed name and color match.
 - Run `metrics` to register `kind: "sovereignty"`. The legend ranks eight controllers by mapped area and
   tracks the share under foreign control. Both shares include unknown territory in the denominator.
 - Use the last flag entry at or before the year. Paths are relative to `public/data/`. No entry or a
@@ -154,11 +156,15 @@ Use July 1 and the active border key (`entity ?? id`) within the inclusive cover
 ```json
 { "id": "life-expectancy", "startYear": 1900, "endYear": 2023,
   "world": [32.0, null, ...],
-  "values": { "FRA": [47.1, null, ...], "IND": [...] } }
+  "values": { "FRA": [47.1, null, ...], "IND": [...] },
+  "estimated": { "IND": [1900, 1901] } }
 ```
 
-- Arrays are dense, indexed by `year - startYear`, `null` where there is no observation. Only raw observations; no
-  interpolation in the file.
+- `world` and `values` arrays are dense, indexed by `year - startYear`, with `null` for missing data. Keep only
+  source values. The pipeline must not interpolate gaps.
+- Optional `estimated` maps ISO3 codes to sorted calendar years of source estimates (modeled, interpolated,
+  extrapolated or nowcast). Unlisted values count as observed. Show `Estimate` in the numeric tooltip if any
+  contributing value is flagged for its actual year after tolerance lookup. Map colors are unchanged.
 - Keys of `values` are modern ISO3 codes only. Regional aggregates (OWID codes starting `OWID_`, continents, income
   groups) are dropped, except the world series, which goes in `world`.
 

@@ -30,6 +30,7 @@ export interface PolygonValue {
   value: number
   years: number[]
   approx: boolean
+  estimated: boolean
   composite: boolean
   contributors: number
   coverage: number
@@ -41,6 +42,7 @@ export function polygonValue(
   let sum = 0
   let coverage = 0
   let contributors = 0
+  let estimated = false
   const years: number[] = []
   for (const { iso3, w } of members) {
     const series = file.values[iso3]
@@ -50,6 +52,7 @@ export function polygonValue(
     sum += w * observation.value
     coverage += w
     contributors++
+    if (file.estimated?.[iso3]?.includes(observation.year)) estimated = true
     if (!years.includes(observation.year)) years.push(observation.year)
   }
   if (coverage < 0.5) return null
@@ -57,6 +60,7 @@ export function polygonValue(
     value: sum / coverage,
     years,
     approx: years.some(y => y !== year),
+    estimated,
     composite: contributors > 1,
     contributors,
     coverage,

@@ -62,6 +62,13 @@ export function createTooltip(map: MapLibreMap, countries: Countries, choropleth
   reading.before(flag)
   const notes = card.querySelector<HTMLElement>('.notes')!
   const trend = card.querySelector<HTMLElement>('.trend')!
+  const source = document.createElement('div')
+  source.className = 'source muted'
+  const link = document.createElement('a')
+  link.target = '_blank'
+  link.rel = 'noopener'
+  source.append('Source: ', link)
+  card.append(source)
   let pinned: CountryHit | null = null
   let hovered: CountryHit | null = null
   let rendered: MetricView | null = null
@@ -111,16 +118,31 @@ export function createTooltip(map: MapLibreMap, countries: Countries, choropleth
       if (details?.flag && flag.getAttribute('src') !== details.flag) flag.src = details.flag
       reading.textContent = details?.label ?? (metric.meta.kind === 'sovereignty' ? 'No data' : `No data for ${year}`)
       reading.classList.toggle('muted', !result)
-      const lines = details?.notes ?? []
+      const chart = chartFor(countries.snapshot, country, metric)
+      let lines = details?.notes ?? []
+      let current = -1
+      if (chart.periods) {
+        const periods = chart.periods
+        const selected = periods.findIndex(({ from, to }) => from <= year && year <= to)
+        const start = Math.max(0, selected - 7)
+        current = selected - start
+        lines = periods.slice(start, start + 8).map(({ from, to, name }) =>
+          `${from === to ? from : `${from}–${to}`} ${name}`)
+        if (periods.length > 8) lines.push(`+${periods.length - 8} more`)
+      }
       while (notes.childElementCount > lines.length) notes.lastElementChild!.remove()
       lines.forEach((text, i) => {
         const line = notes.children[i] ?? notes.appendChild(document.createElement('div'))
         if (line.textContent !== text) line.textContent = text
+        line.classList.toggle('current', i === current)
       })
-      const chart = chartFor(countries.snapshot, country, metric)
       if (trend.firstChild !== chart.svg) trend.replaceChildren(chart.svg)
       chart.mark(year)
+      if (link.textContent !== metric.meta.source.name) link.textContent = metric.meta.source.name
     }
+    // A click can pin the already-rendered hover without changing the feature or year.
+    if (pinned) link.href = view.metric.meta.source.url
+    else link.removeAttribute('href')
     card.hidden = false
     position(card, point.x, point.y, legend.getBoundingClientRect(), timeline.getBoundingClientRect())
   }

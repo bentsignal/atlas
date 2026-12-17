@@ -2,7 +2,7 @@ import { colorFor, CONFLICT_COLORS } from './color'
 import { MIN_YEAR, NO_DATA_COLOR } from './config'
 import { conflictHistory } from './data/conflicts'
 import { polygonValue, worldValue } from './data/metrics'
-import { sovereigntyHistory } from './data/sovereignty'
+import { sovereigntyHistory, type ControlPeriod } from './data/sovereignty'
 import type {
   BorderFeatureProps, BorderSnapshot, ConflictFile, ConflictMeta, MetricFile, MetricMeta, NumericMeta,
   SovereigntyFile, SovereigntyMeta,
@@ -27,7 +27,7 @@ export interface Metric {
   worldChart: ReturnType<typeof sparkline>
   world(year: number): { label: string; value?: number }
   read(country: BorderFeatureProps, year: number): Reading | null
-  chartFor(country: BorderFeatureProps): ReturnType<typeof sparkline>
+  chartFor(country: BorderFeatureProps): ReturnType<typeof sparkline> & { periods?: ControlPeriod[] }
 }
 
 // Cache the prepared charts and histories along with each lazily loaded file.
@@ -77,6 +77,7 @@ function numericMetric(meta: NumericMeta, file: MetricFile): Metric {
             notes.push(`Data from ${years.length < 3 ? years.join('–') : years.join(', ')}`)
           }
           if (result.composite) notes.push(`Combined from ${result.contributors} modern countries`)
+          if (result.estimated) notes.push('Estimate')
           return { label: formatValue(meta, result.value), notes }
         },
       }
@@ -97,7 +98,7 @@ function percent(share: number) {
 async function sovereigntyMetric(
   meta: SovereigntyMeta, file: SovereigntyFile, snapshots: BorderSnapshot[],
 ): Promise<Metric> {
-  const { years, seriesFor } = await sovereigntyHistory(file, snapshots)
+  const { years, seriesFor, placeHistory } = await sovereigntyHistory(file, snapshots)
   const byYear = new Map<number, LegendRow[]>()
   const foreign = Array.from({ length: file.endYear - file.startYear + 1 }, (_, i) => {
     const year = file.startYear + i
@@ -121,27 +122,18 @@ async function sovereigntyMetric(
       return { label: `Under foreign control ${year}: ${share == null ? 'No data' : percent(share)}` }
     },
     read(country, year) {
-      const series = seriesFor(country)
-      const i = year - MIN_YEAR
-      const controller = series[i]
+      const controller = seriesFor(country)[year - MIN_YEAR]
       if (!controller) return null
       return {
         color: controller.color,
         describe() {
-          const notes = []
-          if (controller.key !== (country.entity ?? country.id)) {
-            let start = i
-            let end = i
-            while (series[start - 1]?.key === controller.key) start--
-            while (series[end + 1]?.key === controller.key) end++
-            notes.push(`${start + MIN_YEAR}–${end + MIN_YEAR}`)
-          }
-          return { label: controller.name, flag: controller.flag, notes }
+          return { label: controller.name, flag: controller.flag, notes: [] }
         },
       }
     },
     chartFor(country) {
-      return barcode(seriesFor(country).map(controller => controller?.color ?? NO_DATA_COLOR))
+      const { colors, periods } = placeHistory(country)
+      return { ...barcode(colors), periods }
     },
   }
 }

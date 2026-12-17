@@ -72,6 +72,7 @@ export interface MetricFile {
   endYear: number
   world: (number | null)[]
   values: Record<string, (number | null)[]>
+  estimated?: Record<string, number[]>
 }
 
 export interface ConflictFile {
