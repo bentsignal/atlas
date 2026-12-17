@@ -9,7 +9,7 @@ uv manages Python 3.13 and the Python dependencies.
 | `borders` | Writes Natural Earth countries except Antarctica to `public/data/borders/ne-modern.geojson` for 2020 onward. |
 | `sovereignty` | After both border steps, writes `public/data/sovereignty.json`, licensed flag files and attribution. Reports unknown periods, mapped land shares and skipped licenses. |
 | `cshapes` | Writes July 1 borders for 1900–2019 to `public/data/borders/cshapes.geojson`. Reports border changes, status counts, unmatched GW codes, mixed cases, spot checks, and any area weighting due to missing OWID population data. |
-| `metrics` | Writes published Gapminder and OWID series to `public/data/metrics/<id>.json` and metadata to `public/data/metrics/index.json`. Missing years stay null. |
+| `metrics` | Writes published Gapminder, World Bank PIP and OWID series to `public/data/metrics/<id>.json` and metadata to `public/data/metrics/index.json`. Missing years stay null. |
 | `conflicts` | Writes annual state participation for 1900–2024 to `public/data/conflicts.json`. Reports code mappings, unmatched parties, war spot checks and distinct participants by decade. |
 | `validate` | Checks the generated files offline for duplicate border IDs, overlapping versions, invalid ranges, missing or invalid CShapes status, geometry and label issues, crosswalk weights, country codes, series lengths, conflict indices, levels, sources and active participants. |
 
@@ -114,6 +114,19 @@ set per release in [metrics.py](chronoglobe_pipeline/metrics.py).
 To refresh, update the `FAST_TRACK` commit, review the workbook versions,
 definitions and projection cutoffs, and update [source links](../docs/DATA_SOURCES.md#gapminder-estimates).
 Cache filenames include the commit prefix. Rerun `metrics` and `validate`.
+
+### World Bank poverty estimates
+
+The $3/day series uses [PIP](https://pip.worldbank.org/) at 2021 PPP. The annual
+lineup (`fill_gaps=true`) covers 1981–2026 without gaps, so tolerance is one
+year. Use national rows and the World Bank's `WLD` aggregate from `pip-grp`.
+For each lineup year, prefer the direct survey (`fill_gaps=false`,
+`estimation_type=survey`) matching PIP's reporting year and welfare type.
+This handles fractional survey dates and years with both income and consumption
+surveys. Each country's `estimated` list marks the remaining projections and
+nowcasts, including model estimates for countries without surveys. To refresh,
+update the PIP release in [metrics.py](chronoglobe_pipeline/metrics.py) and
+the [source links](../docs/DATA_SOURCES.md), then rerun `metrics` and `validate`.
 
 ## Conflicts
 

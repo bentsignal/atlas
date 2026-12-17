@@ -92,6 +92,21 @@ def check_versions(snapshot: dict, features: list[dict]) -> None:
         print(f"{len(changes)} border configurations, year (count): {', '.join(changes)}")
 
 
+def validate_estimated(data: dict) -> None:
+    estimated = data.get("estimated", {})
+    if not isinstance(estimated, dict):
+        raise ValueError(f"Invalid estimated field for {data['id']}")
+    for code, years in estimated.items():
+        if code not in data["values"] or not isinstance(years, list):
+            raise ValueError(f"Invalid estimated series for {data['id']} / {code}")
+        previous = data["startYear"] - 1
+        for year in years:
+            if (type(year) is not int or not previous < year <= data["endYear"]
+                    or data["values"][code][year - data["startYear"]] is None):
+                raise ValueError(f"Invalid estimated year for {data['id']} / {code}: {year}")
+            previous = year
+
+
 def validate() -> None:
     borders = OUTPUT / "borders"
     previous_end = None
@@ -164,6 +179,7 @@ def validate() -> None:
                 raise ValueError(f"Invalid series for {entry['id']} / {code}")
             if entry["unit"] == "%" and any(v is not None and not 0 <= v <= 100 for v in series):
                 raise ValueError(f"Invalid percentage for {entry['id']} / {code}")
+        validate_estimated(data)
         print(f"Validated {entry['id']}: {len(data['values'])} countries, {length} years")
 
 

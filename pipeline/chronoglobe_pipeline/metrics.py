@@ -1,6 +1,7 @@
 import csv
 import json
 from collections import defaultdict
+from collections.abc import Iterator
 from dataclasses import dataclass
 from functools import cache
 from pathlib import Path
@@ -22,9 +23,16 @@ class Gapminder:
 
 
 @dataclass(frozen=True)
+class Pip:
+    release: str
+    ppp_version: int
+    poverty_line: int
+
+
+@dataclass(frozen=True)
 class Metric:
     id: str
-    source: str | Gapminder  # A Grapher slug or a Gapminder Fast Track series
+    source: str | Gapminder | Pip  # Strings are OWID Grapher slugs.
     column: str
     title: str
     unit: str
@@ -92,15 +100,15 @@ METRICS = [
     ),
     Metric(
         id="extreme-poverty-3",
-        source="share-of-population-in-extreme-poverty",
-        column="headcount_ratio__ppp_version_2021__poverty_line_300__welfare_type_income_or_consumption__table_income_or_consumption_consolidated__survey_comparability_no_spells",
+        source=Pip(release="20260922", ppp_version=2021, poverty_line=3),
+        column="headcount",
         title="Extreme poverty ($3/day)",
         unit="%",
         decimals=1,
         higher_is_better=False,
         domain=(0, 100),
         scale="linear",
-        tolerance=3,
+        tolerance=1,
     ),
     Metric(
         id="undernourishment",
@@ -237,7 +245,64 @@ def gapminder_series(metric: Metric, source: Gapminder) -> tuple[dict, dict]:
     return countries, world
 
 
+def pip_rows(source: Pip, endpoint: str, option: str) -> Iterator[dict[str, str]]:
+    url = (f"https://api.worldbank.org/pip/v1/{endpoint}?country=all&year=all&povline={source.poverty_line}"
+           f"&ppp_version={source.ppp_version}&release_version={source.release}&{option}&format=csv")
+    name = "pip-surveys" if option == "fill_gaps=false" else endpoint
+    path = download(url, f"{name}-{source.release}-{source.ppp_version}-{source.poverty_line}.csv")
+    with path.open(encoding="utf-8-sig", newline="") as file:
+        for row in csv.DictReader(file):
+            if float(row["poverty_line"]) != source.poverty_line:
+                raise ValueError(f"Unexpected PIP poverty line: {row['poverty_line']}")
+            if row["headcount"]:
+                yield row
+
+
+def pip_series(metric: Metric, source: Pip) -> tuple[dict, dict, dict]:
+    # The lineup omits survey_year and can project even in a survey's reporting
+    # year when fieldwork spans two years. Keep the direct survey in that case.
+    surveys = {}
+    for row in pip_rows(source, "pip", "fill_gaps=false"):
+        if row["reporting_level"] == "national" and row["estimation_type"] == "survey":
+            key = row["country_code"], int(row["reporting_year"]), row["welfare_type"]
+            if key in surveys:
+                raise ValueError(f"Duplicate PIP survey for {key}")
+            surveys[key] = float(row[metric.column])
+
+    countries: dict[str, dict[int, float]] = defaultdict(dict)
+    estimated: dict[str, set[int]] = defaultdict(set)
+    subnational = set()
+    for row in pip_rows(source, "pip", "fill_gaps=true"):
+        code, year = row["country_code"], int(row["reporting_year"])
+        if row["reporting_level"] != "national":
+            subnational.add(code)
+            continue
+        if code == "CHI" or year < metric.start_year:  # Channel Islands has no single ISO3.
+            continue
+        if year in countries[code]:
+            raise ValueError(f"Duplicate PIP lineup for {code} in {year}")
+        # When both income and consumption are available, follow PIP's lineup choice.
+        value = surveys.get((code, year, row["welfare_type"]))
+        if value is None:
+            if row["estimate_type"] not in ("projection", "nowcast") or row["estimation_type"] == "survey":
+                raise ValueError(f"Missing PIP survey for {code} in {year}")
+            value = float(row[metric.column])
+            estimated[code].add(year)
+        countries[code][year] = round(100 * value, metric.decimals)
+    print(f"{metric.id} PIP subnational only: {sorted(subnational - countries.keys())}")
+
+    world = {}
+    for row in pip_rows(source, "pip-grp", "group_by=wb"):
+        if row["region_code"] == "WLD":
+            year = int(row["reporting_year"])
+            world[year] = round(100 * float(row[metric.column]), metric.decimals)
+    if not world:
+        raise ValueError("Missing PIP world aggregate")
+    return countries, world, estimated
+
+
 def build_metric(metric: Metric) -> dict:
+    estimated = {}
     if isinstance(metric.source, Gapminder):
         observations, world = gapminder_series(metric, metric.source)
         description = metric.source.description
@@ -246,6 +311,18 @@ def build_metric(metric: Metric) -> dict:
             "url": f"https://docs.google.com/spreadsheets/d/{metric.source.workbook}/edit",
             "license": "CC BY 4.0",
             "citation": metric.source.citation + ". Free data from Gapminder.org.",
+        }
+    elif isinstance(metric.source, Pip):
+        pip = metric.source
+        observations, world, estimated = pip_series(metric, pip)
+        description = (f"Share living below ${pip.poverty_line}/day ({pip.ppp_version} PPP). "
+                       "National surveys and World Bank estimates, including nowcasts.")
+        source = {
+            "name": "World Bank Poverty and Inequality Platform",
+            "url": "https://pip.worldbank.org/",
+            "license": "CC BY 4.0",
+            "citation": f"World Bank ({pip.release[:4]}), Poverty and Inequality Platform "
+                        f"(version {pip.release}_{pip.ppp_version}) [data set]. World Bank Group.",
         }
     else:
         slug = metric.source
@@ -282,11 +359,17 @@ def build_metric(metric: Metric) -> dict:
 
     filename = f"{metric.id}.json"
     fields = {"id": metric.id, "startYear": start_year, "endYear": end_year}
-    write_json(OUTPUT / "metrics" / filename, {
+    data = {
         **fields,
         "world": [world.get(year) for year in years],
         "values": values,
-    })
+    }
+    if estimated:
+        data["estimated"] = {
+            code: sorted(year for year in flagged if year in years)
+            for code, flagged in sorted(estimated.items())
+        }
+    write_json(OUTPUT / "metrics" / filename, data)
     return {
         **fields,
         "kind": "numeric",
