@@ -7,11 +7,19 @@ uv manages Python 3.13 and the Python dependencies.
 | Step | Result |
 | --- | --- |
 | `borders` | Writes Natural Earth countries except Antarctica to `public/data/borders/ne-modern.geojson` for 2020 onward. |
-| `cshapes` | Writes July 1 borders for 1900–2019 to `public/data/borders/cshapes.geojson`. Reports changes and any area weighting due to missing OWID population data. |
+| `cshapes` | Writes July 1 borders for 1900–2019 to `public/data/borders/cshapes.geojson`. Reports border changes, status counts, unmatched GW codes, mixed cases, spot checks, and any area weighting due to missing OWID population data. |
 | `metrics` | Writes observed OWID values to `public/data/metrics/<id>.json` and metadata to `public/data/metrics/index.json`. Missing years stay null. |
-| `validate` | Checks the generated files offline for duplicate border IDs, overlapping versions, invalid ranges, geometry and label issues, crosswalk weights, country codes, and series lengths. |
+| `validate` | Checks the generated files offline for duplicate border IDs, overlapping versions, invalid ranges, missing or invalid CShapes status, geometry and label issues, crosswalk weights, country codes, and series lengths. |
 
 Both border steps index all available snapshots in `public/data/borders/index.json`.
+
+For each CShapes version, the pipeline checks July 1 of the first and last displayed
+years against the Gleditsch–Ward state and microstate lists. It extends intervals
+ending December 31, 2017 through 2019. If the endpoints disagree, July 1 of the
+midpoint year (rounded down) determines the status for the entire version.
+`independent` means the date falls within a listed interval. `dependency` covers
+all other cases, including occupations and codes absent from both lists.
+
 The historical crosswalk estimates each modern country's contribution by multiplying
 its population nearest the version midpoint by its overlapping area fraction.
 This assumes uniform population density within each modern country. Intersections use

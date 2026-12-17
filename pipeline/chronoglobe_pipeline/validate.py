@@ -21,6 +21,8 @@ def check_versions(snapshot: dict, features: list[dict]) -> None:
         if not snapshot["from"] <= first <= last <= snapshot["to"]:
             raise ValueError(f"Invalid years for {version}: {first}-{last}")
         if snapshot["id"] == "cshapes":
+            if props.get("status") not in ("independent", "dependency"):
+                raise ValueError(f"Missing or invalid status for {version}")
             entity = version.rsplit(":", 1)[0]
             if props["entity"] != entity:
                 raise ValueError(f"Incorrect entity for {version}")

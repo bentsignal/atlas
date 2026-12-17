@@ -3,8 +3,8 @@
 import json
 import shutil
 import subprocess
-from collections import defaultdict
-from datetime import date
+from collections import Counter, defaultdict
+from datetime import date, datetime
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
@@ -20,9 +20,51 @@ from .validate import check_versions
 
 FILENAME = "CShapes-2.0.geojson"
 URL = "https://icr.ethz.ch/data/cshapes/" + FILENAME
+GW_URL = "http://ksgleditsch.com/data/"
+type Intervals = list[tuple[date, date]]
+
+
+def independence_intervals() -> dict[int, Intervals]:
+    intervals = defaultdict(list)
+    for filename in ("iisystem.dat", "microstatessystem.dat"):
+        path = download(GW_URL + filename, filename)
+        for line in path.read_text(encoding="cp1252").splitlines():
+            code, _, _, start, end = line.split("\t")
+            first = datetime.strptime(start, "%d:%m:%Y").date()
+            last = datetime.strptime(end, "%d:%m:%Y").date()
+            # The lists stop at the end of 2017. Carry ongoing spells through CShapes.
+            if last == date(2017, 12, 31):
+                last = date(CSHAPES["to"], 12, 31)
+            intervals[int(code)].append((first, last))
+    return dict(intervals)
+
+
+def status_at(intervals: Intervals, year: int) -> str:
+    day = date(year, 7, 1)
+    return "independent" if any(start <= day <= end for start, end in intervals) else "dependency"
+
+
+def report_status(features: list[dict], unmatched: dict[int, str]) -> None:
+    properties = [feature["properties"] for feature in features]
+    counts = Counter(p["status"] for p in properties)
+    print(f"Versions: {counts['independent']} independent, {counts['dependency']} dependency")
+    print(f"No GW row ({len(unmatched)}): " + ", ".join(
+        f"{code} {name}" for code, name in sorted(unmatched.items())
+    ))
+    for name, years in [
+        ("Algeria", [1920, 1970]), ("India", [1940, 1950]), ("Ghana", [1930, 1960]),
+        ("Austria-Hungary", [1910]), ("Ireland", [1915, 1925]), ("Egypt", [1910, 1930]),
+        ("Haiti", [1920]),
+    ]:
+        for year in years:
+            status = next((p["status"] for p in properties
+                           if p["name"] == name and p["from"] <= year <= p["to"]), "no separate version")
+            print(f"{name} {year}: {status}")
 
 
 def versions(features: list[dict]) -> list[dict]:
+    intervals = independence_intervals()
+    unmatched = {}
     lifetimes = {}
     for feature in features:
         p = feature["properties"]
@@ -38,14 +80,27 @@ def versions(features: list[dict]) -> list[dict]:
         last = min(CSHAPES["to"], end.year - (end < date(end.year, 7, 1)))
         if first > last:
             continue
-        entity = f"gw:{p['gwcode']}"
-        entity_start, entity_end = lifetimes[p["gwcode"]]
+        code = p["gwcode"]
+        entity = f"gw:{code}"
+        entity_start, entity_end = lifetimes[code]
+        if code not in intervals:
+            unmatched[code] = p["cntry_name"]
+        spells = intervals.get(code, [])
+        initial_status = status_at(spells, first)
+        final_status = status_at(spells, last)
+        status = initial_status
+        if initial_status != final_status:
+            midpoint = (first + last) // 2
+            status = status_at(spells, midpoint)
+            print(f"Mixed {entity} {p['cntry_name']}: {first} {initial_status}, {last} {final_status}, "
+                  f"using {midpoint} {status}")
         selected.append({
             "type": "Feature",
             "properties": {
                 "id": f"{entity}:{start:%Y%m%d}",
                 "entity": entity,
                 "name": p["cntry_name"],
+                "status": status,
                 "from": first,
                 "to": last,
                 "entityFrom": entity_start,
@@ -54,6 +109,7 @@ def versions(features: list[dict]) -> list[dict]:
             "geometry": feature["geometry"],
         })
     check_versions(CSHAPES, selected)
+    report_status(selected, unmatched)
     return selected
 
 
