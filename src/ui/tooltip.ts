@@ -56,6 +56,10 @@ export function createTooltip(map: MapLibreMap, countries: Countries, choropleth
   const history = card.querySelector<HTMLElement>('.history')!
   const chip = card.querySelector<HTMLElement>('.chip')!
   const reading = card.querySelector<HTMLElement>('.value')!
+  const flag = new Image()
+  flag.alt = ''
+  flag.className = 'flag'
+  reading.before(flag)
   const notes = card.querySelector<HTMLElement>('.notes')!
   const trend = card.querySelector<HTMLElement>('.trend')!
   let pinned: CountryHit | null = null
@@ -103,7 +107,9 @@ export function createTooltip(map: MapLibreMap, countries: Countries, choropleth
       name.textContent = displayName(country, year)
       history.textContent = historyLine(country)
       chip.style.background = result?.color ?? NO_DATA_COLOR
-      reading.textContent = details?.label ?? `No data for ${year}`
+      flag.hidden = !details?.flag
+      if (details?.flag && flag.getAttribute('src') !== details.flag) flag.src = details.flag
+      reading.textContent = details?.label ?? (metric.meta.kind === 'sovereignty' ? 'No data' : `No data for ${year}`)
       reading.classList.toggle('muted', !result)
       const lines = details?.notes ?? []
       while (notes.childElementCount > lines.length) notes.lastElementChild!.remove()

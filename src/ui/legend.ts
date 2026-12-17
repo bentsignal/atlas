@@ -2,6 +2,7 @@ import { STOPS } from '../color'
 import { NO_DATA_COLOR } from '../config'
 import type { MetricMeta } from '../data/types'
 import type { MetricView } from '../map/choropleth'
+import type { LegendRow } from '../metric'
 
 function createPicker(metrics: MetricMeta[], select: (metric: MetricMeta) => void) {
   const picker = document.querySelector<HTMLElement>('#picker')!
@@ -68,6 +69,53 @@ function createPicker(metrics: MetricMeta[], select: (metric: MetricMeta) => voi
   }
 }
 
+function rankedLegend(container: HTMLElement, byYear: Map<number, LegendRow[]>) {
+  // Keep the small set of top-eight flags loaded even when their rank changes.
+  const flags = new Map<string, HTMLImageElement>()
+  let count = 0
+  for (const rows of byYear.values()) {
+    count = Math.max(count, rows.length)
+    for (const { flag } of rows) {
+      if (!flag || flags.has(flag)) continue
+      const image = new Image()
+      image.alt = ''
+      image.className = 'flag'
+      image.src = flag
+      flags.set(flag, image)
+    }
+  }
+  const items = Array.from({ length: count }, () => {
+    const item = document.createElement('span')
+    const chip = document.createElement('span')
+    chip.className = 'chip'
+    const label = document.createElement('span')
+    label.className = 'controller'
+    const share = document.createElement('span')
+    share.className = 'share'
+    item.append(chip, label, share)
+    return { item, chip, label, share }
+  })
+  container.replaceChildren(...items.map(row => row.item))
+  return (year: number) => {
+    const rows = byYear.get(year)
+    items.forEach(({ item, chip, label, share }, i) => {
+      const row = rows?.[i]
+      item.hidden = !row
+      if (!row) return
+      chip.style.background = row.color ?? ''
+      chip.classList.toggle('outline', !row.color)
+      const flag = row.flag ? flags.get(row.flag) : undefined
+      const previous = item.querySelector('img')
+      if (previous !== (flag ?? null)) {
+        previous?.remove()
+        if (flag) label.before(flag)
+      }
+      if (label.textContent !== row.label) label.textContent = row.label
+      if (share.textContent !== row.share) share.textContent = row.share
+    })
+  }
+}
+
 export function createLegend(metrics: MetricMeta[], select: (metric: MetricMeta) => void) {
   const panel = document.querySelector<HTMLElement>('#legend')!
   const setTitle = createPicker(metrics, select)
@@ -80,12 +128,15 @@ export function createLegend(metrics: MetricMeta[], select: (metric: MetricMeta)
   panel.querySelector<HTMLElement>('.chip')!.style.background = NO_DATA_COLOR
 
   let current: MetricMeta | undefined
+  let updateRows: ((year: number) => void) | undefined
   return ({ metric, year }: MetricView) => {
     const { meta, scale, worldChart } = metric
     if (current !== meta) {
       current = meta
       setTitle(meta)
-      panel.classList.toggle('discrete', 'swatches' in scale)
+      panel.classList.toggle('discrete', !('ticks' in scale))
+      swatches.classList.toggle('ranked', 'byYear' in scale)
+      updateRows = 'byYear' in scale ? rankedLegend(swatches, scale.byYear) : undefined
       if ('swatches' in scale) {
         swatches.replaceChildren(...scale.swatches.map(({ label, color }) => {
           const item = document.createElement('span')
@@ -95,7 +146,7 @@ export function createLegend(metrics: MetricMeta[], select: (metric: MetricMeta)
           item.append(chip, label)
           return item
         }))
-      } else {
+      } else if ('ticks' in scale) {
         domain.replaceChildren(...scale.ticks.map(value => {
           const label = document.createElement('span')
           label.textContent = value
@@ -109,6 +160,7 @@ export function createLegend(metrics: MetricMeta[], select: (metric: MetricMeta)
       panel.hidden = false
     }
 
+    updateRows?.(year)
     const { label, value } = metric.world(year)
     world.textContent = label
     worldChart.mark(year, value)

@@ -182,11 +182,36 @@ body {
   display: none;
 }
 
-.swatches > span {
+.swatches > span:not([hidden]) {
   display: flex;
   align-items: center;
   gap: 4px;
   white-space: nowrap;
+}
+
+.swatches.ranked {
+  flex-direction: column;
+  gap: 3px;
+}
+
+.ranked .controller {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ranked .share {
+  margin-left: auto;
+}
+
+.chip.outline {
+  box-sizing: border-box;
+  border: 1px solid currentColor;
+}
+
+.flag {
+  width: 20px;
+  height: 11px;
+  object-fit: contain;
 }
 
 .domain span {

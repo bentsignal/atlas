@@ -44,5 +44,7 @@ timeline with non-linear scale (more room for recent centuries).
 
 - [x] M1 — globe/flat toggle, life expectancy choropleth, timeline, tooltip, legend
 - [x] M2 — CShapes borders by year, dependency status, lifespans, period-correct names and renames
-- [~] M3 — 9 OWID metrics + War (UCDP/PRIO 1946+) shipped; 1900–1945 wars blocked on COW permission
+- [x] M3 — 9 metrics (OWID, Gapminder, V-Dem, WHR) + War (Wikidata 1900–1945, UCDP/PRIO 1946+)
+- [x] Feedback round 1 — larger timeline, instant scrubbing (`pnpm perf`), playback speed and loop range, stars
+- [~] Sovereignty view — controller per territory and year with flags (data done, map mode in progress)
 - [ ] M4

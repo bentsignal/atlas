@@ -2,19 +2,28 @@ import { colorFor, CONFLICT_COLORS } from './color'
 import { MIN_YEAR, NO_DATA_COLOR } from './config'
 import { conflictHistory } from './data/conflicts'
 import { polygonValue, worldValue } from './data/metrics'
+import { sovereigntyHistory } from './data/sovereignty'
 import type {
   BorderFeatureProps, BorderSnapshot, ConflictFile, ConflictMeta, MetricFile, MetricMeta, NumericMeta,
+  SovereigntyFile, SovereigntyMeta,
 } from './data/types'
 import { barcode, formatUnit, formatValue, sparkline } from './ui/sparkline'
 
 export interface Reading {
   color: string
-  describe(): { label: string; notes: string[] }
+  describe(): { label: string; notes: string[]; flag?: string }
+}
+
+export interface LegendRow {
+  label: string
+  color?: string
+  flag?: string
+  share: string
 }
 
 export interface Metric {
   meta: MetricMeta
-  scale: { ticks: string[] } | { swatches: { label: string; color: string }[] }
+  scale: { ticks: string[] } | { swatches: { label: string; color: string }[] } | { byYear: Map<number, LegendRow[]> }
   worldChart: ReturnType<typeof sparkline>
   world(year: number): { label: string; value?: number }
   read(country: BorderFeatureProps, year: number): Reading | null
@@ -30,9 +39,10 @@ export function loadMetric(meta: MetricMeta, snapshots: BorderSnapshot[]): Promi
 
   const pending = fetch(meta.file, { headers: { Accept: 'application/json' } }).then(async response => {
     if (!response.ok) throw new Error(`${meta.file} returned ${response.status}`)
-    return meta.kind === 'conflict'
-      ? conflictMetric(meta, await response.json(), snapshots)
-      : numericMetric(meta, await response.json())
+    const file = await response.json()
+    if (meta.kind === 'conflict') return conflictMetric(meta, file, snapshots)
+    if (meta.kind === 'sovereignty') return sovereigntyMetric(meta, file, snapshots)
+    return numericMetric(meta, file)
   }).catch(error => {
     cache.delete(meta)
     throw error
@@ -76,6 +86,62 @@ function numericMetric(meta: NumericMeta, file: MetricFile): Metric {
       const values = file.world.map((_, i) =>
         polygonValue(exact, file, country.members, file.startYear + i)?.value ?? null)
       return sparkline(values, file.startYear, 140, 32, meta.domain)
+    },
+  }
+}
+
+function percent(share: number) {
+  return `${(100 * share).toFixed(1)}%`
+}
+
+async function sovereigntyMetric(
+  meta: SovereigntyMeta, file: SovereigntyFile, snapshots: BorderSnapshot[],
+): Promise<Metric> {
+  const { years, seriesFor } = await sovereigntyHistory(file, snapshots)
+  const byYear = new Map<number, LegendRow[]>()
+  const foreign = Array.from({ length: file.endYear - file.startYear + 1 }, (_, i) => {
+    const year = file.startYear + i
+    const data = years.get(year)
+    if (!data) return null
+    const rows: LegendRow[] = data.ranked.slice(0, 8).map(({ name, color, flag, share }) =>
+      ({ label: name, color, flag, share: percent(share) }))
+    const other = data.ranked.slice(8).reduce((sum, state) => sum + state.share, 0)
+    rows.push({ label: 'Other', share: percent(other) },
+      { label: 'No data', color: NO_DATA_COLOR, share: percent(data.unknown) })
+    byYear.set(year, rows)
+    return data.foreign
+  })
+  const peak = Math.max(0, ...foreign.map(share => share ?? 0))
+  return {
+    meta,
+    scale: { byYear },
+    worldChart: sparkline(foreign, file.startYear, 250, 40, [0, peak || 1]),
+    world(year) {
+      const share = foreign[year - file.startYear]
+      return { label: `Under foreign control ${year}: ${share == null ? 'No data' : percent(share)}` }
+    },
+    read(country, year) {
+      const series = seriesFor(country)
+      const i = year - MIN_YEAR
+      const controller = series[i]
+      if (!controller) return null
+      return {
+        color: controller.color,
+        describe() {
+          const notes = []
+          if (controller.key !== (country.entity ?? country.id)) {
+            let start = i
+            let end = i
+            while (series[start - 1]?.key === controller.key) start--
+            while (series[end + 1]?.key === controller.key) end++
+            notes.push(`${start + MIN_YEAR}–${end + MIN_YEAR}`)
+          }
+          return { label: controller.name, flag: controller.flag, notes }
+        },
+      }
+    },
+    chartFor(country) {
+      return barcode(seriesFor(country).map(controller => controller?.color ?? NO_DATA_COLOR))
     },
   }
 }

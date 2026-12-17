@@ -57,7 +57,7 @@ function percentile(samples, p) {
 }
 
 await withChrome(1280, 720, async ({ send, logs }) => {
-  for (const [metric, view] of [['life-expectancy', 'globe'], ['war', 'flat']]) {
+  for (const [metric, view] of [['life-expectancy', 'globe'], ['war', 'flat'], ['sovereignty', 'globe']]) {
     url.hash = new URLSearchParams({ metric, view, year: 1950 })
     await send('Page.navigate', { url: url.href })
     const evaluate = async expression => {

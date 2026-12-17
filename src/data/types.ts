@@ -49,7 +49,22 @@ export interface ConflictMeta extends MetricBase {
   kind: 'conflict'
 }
 
-export type MetricMeta = NumericMeta | ConflictMeta
+export interface SovereigntyMeta extends MetricBase {
+  kind: 'sovereignty'
+}
+
+export type MetricMeta = NumericMeta | ConflictMeta | SovereigntyMeta
+
+export interface SovereigntyFile {
+  startYear: number
+  endYear: number
+  states: Record<string, {
+    name: string
+    color: string
+    flags: [year: number, path: string | null][]
+  }>
+  owners: Record<string, [from: number, to: number, controller: string][]>
+}
 
 export interface MetricFile {
   id: string

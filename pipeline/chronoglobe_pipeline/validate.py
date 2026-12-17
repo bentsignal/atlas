@@ -125,13 +125,12 @@ def validate() -> None:
                 raise ValueError(f"Label outside {entity_id}")
         print(f"Validated {snapshot['id']}: {len(data['features'])} features")
 
-    from .sovereignty import validate_sovereignty
-    validate_sovereignty(json.loads((OUTPUT / "sovereignty.json").read_bytes()))
-
     metrics = OUTPUT / "metrics"
     entries = json.loads((metrics / "index.json").read_bytes())["metrics"]
-    if (OUTPUT / "conflicts.json").exists() and entries[-1]["id"] != "war":
-        raise ValueError("Expected War last in the metric index. Run metrics after conflicts.")
+    expected = [key for key, filename in (("war", "conflicts.json"), ("sovereignty", "sovereignty.json"))
+                if (OUTPUT / filename).exists()]
+    if expected and [entry["id"] for entry in entries[-len(expected):]] != expected:
+        raise ValueError(f"Expected {expected} at the end of the metric index. Run metrics again.")
     for entry in entries:
         data = json.loads((metrics / entry["file"]).read_bytes())
         if any(data[key] != entry[key] for key in ("startYear", "endYear")):
@@ -140,6 +139,13 @@ def validate() -> None:
             if entry["id"] != "war" or entry["file"] != "../conflicts.json":
                 raise ValueError("Invalid conflict metric")
             validate_conflicts(data)
+            continue
+        if entry.get("kind") == "sovereignty":
+            from .sovereignty import validate_sovereignty
+
+            if entry["id"] != "sovereignty" or entry["file"] != "../sovereignty.json":
+                raise ValueError("Invalid sovereignty metric")
+            validate_sovereignty(data)
             continue
         if entry.get("kind", "numeric") != "numeric" or data["id"] != entry["id"]:
             raise ValueError(f"Index mismatch for {entry['id']}")

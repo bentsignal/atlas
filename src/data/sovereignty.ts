@@ -1,0 +1,73 @@
+import { DATA_BASE, MAX_YEAR, MIN_YEAR } from '../config'
+import { displayName, loadBorders } from './borders'
+import type { BorderFeatureProps, BorderSnapshot, SovereigntyFile } from './types'
+
+interface Controller {
+  key: string
+  name: string
+  color: string
+  flag?: string
+  share: number
+}
+
+function flagFor(flags: SovereigntyFile['states'][string]['flags'], year: number) {
+  let path
+  for (const [from, file] of flags) {
+    if (from > year) break
+    path = file
+  }
+  return path ? DATA_BASE + path : undefined
+}
+
+export async function sovereigntyHistory(file: SovereigntyFile, snapshots: BorderSnapshot[]) {
+  const first = Math.max(MIN_YEAR, file.startYear)
+  const last = Math.min(MAX_YEAR, file.endYear)
+  const missing = Array<Controller | null>(MAX_YEAR - MIN_YEAR + 1).fill(null)
+  const history = new Map<string, typeof missing>()
+  const years = new Map<number, { ranked: Controller[]; unknown: number; foreign: number }>()
+
+  const relevant = snapshots.filter(s => s.from <= last && s.to >= first)
+  await Promise.all(relevant.map(async snapshot => {
+    const { features } = await loadBorders(snapshot)
+    for (let year = Math.max(first, snapshot.from); year <= Math.min(last, snapshot.to); year++) {
+      const active = features.filter(({ properties: p }) => (p.from ?? first) <= year && year <= (p.to ?? last))
+      const total = active.reduce((sum, { properties: p }) => sum + p.areaKm2, 0)
+      if (!total) continue
+      const borders = new Map(active.map(({ properties: p }) => [p.entity ?? p.id, p]))
+      const controllers = new Map<string, Controller>()
+      let unknown = 0
+      let foreign = 0
+      for (const { properties: p } of active) {
+        const key = p.entity ?? p.id
+        const span = file.owners[key]?.find(([from, to]) => from <= year && year <= to)
+        // An unassigned dependency can have a state record from its independent years.
+        const owner = span?.[2] ?? (p.status === 'dependency' ? undefined : key)
+        if (!owner || !file.states[owner]) {
+          unknown += p.areaKm2
+          continue
+        }
+        if (owner !== key) foreign += p.areaKm2
+        let controller = controllers.get(owner)
+        if (!controller) {
+          const state = file.states[owner]
+          const border = borders.get(owner)
+          controller = {
+            key: owner, name: border ? displayName(border, year) : state.name,
+            color: state.color, flag: flagFor(state.flags, year), share: 0,
+          }
+          controllers.set(owner, controller)
+        }
+        controller.share += p.areaKm2 / total
+        let series = history.get(key)
+        if (!series) {
+          series = missing.slice()
+          history.set(key, series)
+        }
+        series[year - MIN_YEAR] = controller
+      }
+      const ranked = [...controllers.values()].sort((a, b) => b.share - a.share)
+      years.set(year, { ranked, unknown: unknown / total, foreign: foreign / total })
+    }
+  }))
+  return { years, seriesFor: (p: BorderFeatureProps) => history.get(p.entity ?? p.id) ?? missing }
+}

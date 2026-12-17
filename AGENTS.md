@@ -14,7 +14,7 @@ Non-negotiables:
 - **No data is gray, always.** A missing value must never look like a low value. The metric palette contains no grays.
 - **Honesty over coverage.** Never invent values. Filling a gap from a nearby year is allowed only within the metric's
   `tolerance`, and the tooltip must say which year the value actually comes from.
-- **One color language.** Every metric uses the same bad → good ramp, flipped per metric via `higherIsBetter`, so
+- **One color language.** Evaluative metrics use the same bad → good ramp, flipped per metric via `higherIsBetter`, so
   "redder = worse" holds everywhere.
 - **Static site.** No server, no API keys. Everything the app needs is a static file under `public/data/`.
 - **Time range is config, not code.** Year limits live in `src/config.ts`. Today the cap is ~1900–present; the design
@@ -113,6 +113,8 @@ Use July 1 and the active border key (`entity ?? id`) within the inclusive cover
   Missing controllers and years outside coverage are gray. Never infer control from statistical members.
 - Use the controller's active border name for that year, with `states[key].name` as fallback. Colors identify
   controllers and stay stable across the GW/ISO switch. They carry no value judgment.
+- Run `metrics` to register `kind: "sovereignty"`. The legend ranks eight controllers by mapped area and
+  tracks the share under foreign control. Both shares include unknown territory in the denominator.
 - Use the last flag entry at or before the year. Paths are relative to `public/data/`. No entry or a
   `null` path means hide the flag until the next entry. See `flags/ATTRIBUTION.md` for file credits.
 - See `pipeline/README.md` for review tables, unassigned territories and dominion treatment.

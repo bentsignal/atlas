@@ -329,4 +329,26 @@ def build() -> None:
                             "Journal of Peace Research",
             },
         })
+    path = OUTPUT / "sovereignty.json"
+    if path.exists():
+        sovereignty = json.loads(path.read_bytes())
+        entries.append({
+            "id": "sovereignty",
+            "kind": "sovereignty",
+            "title": "Sovereignty",
+            "file": "../sovereignty.json",
+            "startYear": sovereignty["startYear"],
+            "endYear": sovereignty["endYear"],
+            "description": "State controlling each territory on July 1. Colonies, protectorates and mandates "
+                           "take their controlling state's color; Canada, Australia, New Zealand and South Africa "
+                           "count as British until 1931.",
+            "source": {
+                "name": "CShapes 2.0 and COLDAT v3",
+                "url": "https://icr.ethz.ch/data/cshapes/",
+                "license": "CC BY-NC-SA 4.0 and CC0 1.0",
+                "citation": 'Schvitz et al. (2022), "Mapping the International System, 1886-2019: The CShapes 2.0 '
+                            'Dataset", Journal of Conflict Resolution. Becker (2019), Introducing COLDAT, '
+                            'SOCIUM/SFB 1342 Working Paper 02/2019.',
+            },
+        })
     write_json(OUTPUT / "metrics" / "index.json", {"metrics": entries})
