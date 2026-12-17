@@ -43,6 +43,6 @@ timeline with non-linear scale (more room for recent centuries).
 ## Status
 
 - [x] M1 — globe/flat toggle, life expectancy choropleth, timeline, tooltip, legend
-- [~] M2 — CShapes borders by year, dependency status, lifespans shipped; period-correct names in progress
-- [~] M3 — OWID metric batch in progress; war overlay not started
+- [x] M2 — CShapes borders by year, dependency status, lifespans, period-correct names and renames
+- [~] M3 — 9 OWID metrics + War (UCDP/PRIO 1946+) shipped; 1900–1945 wars blocked on COW permission
 - [ ] M4
