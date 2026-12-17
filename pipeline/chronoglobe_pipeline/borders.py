@@ -1,0 +1,105 @@
+import json
+from collections import Counter
+from itertools import pairwise
+from math import fsum, radians, sin
+
+from shapely import LinearRing, MultiPolygon, Polygon, make_valid, set_precision
+from shapely.geometry import mapping, shape
+from shapely.ops import polylabel
+
+from .files import ISO3, OUTPUT, download, write_json
+
+FILENAME = "ne_50m_admin_0_countries.geojson"
+URL = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/"
+SNAPSHOT = {"id": "ne-modern", "from": 1900, "to": 2100, "file": "ne-modern.geojson"}
+
+
+def country_code(properties: dict) -> str:
+    if properties["ADM0_A3"] == "KOS":
+        code, field = "XKX", "Kosovo override"
+    else:
+        for field in ("ISO_A3", "ISO_A3_EH", "ADM0_A3"):
+            code = properties[field]
+            if ISO3.fullmatch(code):
+                break
+        else:
+            raise ValueError(f"No usable code for {properties['NAME']}")
+    if field != "ISO_A3":
+        print(f"Fallback: {properties['NAME']} -> {code} ({field})")
+    return code
+
+
+def ring_area(ring: LinearRing) -> float:
+    # Integrate sin(latitude) over longitude on a sphere of mean radius 6371 km.
+    # Natural Earth splits polygons at the antimeridian.
+    integral = fsum(
+        radians(x2 - x1) * (sin(radians(y1)) + sin(radians(y2)))
+        for (x1, y1), (x2, y2) in pairwise(ring.coords)
+    )
+    return abs(integral) * 6371.0088**2 / 2
+
+
+def area_km2(polygon: Polygon) -> float:
+    return ring_area(polygon.exterior) - sum(map(ring_area, polygon.interiors))
+
+
+def polygon_parts(geometry):
+    if geometry.is_empty:
+        return
+    if isinstance(geometry, Polygon):
+        yield geometry
+    elif geometry.geom_type in ("GeometryCollection", "MultiPolygon"):
+        for part in geometry.geoms:
+            yield from polygon_parts(part)
+
+
+def rounded_geometry(geometry):
+    rounded = set_precision(geometry, 0.001, mode="pointwise")
+    if rounded.is_valid and not rounded.is_empty:
+        return rounded
+    # Repair may return collapsed lines and intersection points off the grid.
+    repaired = make_valid(rounded)
+    polygons = MultiPolygon(list(polygon_parts(repaired)))
+    result = set_precision(polygons, 0.001)
+    if result.is_empty or not result.is_valid:
+        raise ValueError("No valid polygon after rounding")
+    return result
+
+
+def build() -> None:
+    source = json.loads(download(URL + FILENAME, FILENAME).read_bytes())
+    countries = [
+        (country_code(feature["properties"]), feature)
+        for feature in source["features"]
+        if feature["properties"]["ADM0_A3"] != "ATA"
+    ]
+    counts = Counter(code for code, _ in countries)
+    features = []
+    for code, feature in countries:
+        props = feature["properties"]
+        entity_id = f"iso:{code}"
+        if counts[code] > 1:
+            if props["ADM0_A3"] != code:
+                entity_id += f"-{props['ADM0_A3']}"
+            print(f"Shared {code}: {props['NAME']} -> {entity_id}")
+
+        original = shape(feature["geometry"])
+        area = sum(map(area_km2, polygon_parts(original)))
+        geometry = rounded_geometry(original)
+        anchor = polylabel(max(polygon_parts(geometry), key=area_km2), tolerance=0.1)
+        features.append({
+            "type": "Feature",
+            "properties": {
+                "id": entity_id,
+                "name": props["NAME"],
+                "members": [{"iso3": code, "w": 1}],
+                "labelLon": round(anchor.x, 2),
+                "labelLat": round(anchor.y, 2),
+                "areaKm2": round(area),
+            },
+            "geometry": mapping(geometry),
+        })
+
+    folder = OUTPUT / "borders"
+    write_json(folder / SNAPSHOT["file"], {"type": "FeatureCollection", "features": features})
+    write_json(folder / "index.json", {"snapshots": [SNAPSHOT]})
