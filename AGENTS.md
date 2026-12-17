@@ -77,6 +77,7 @@ decades of border changes without duplicating unchanged geometry. Feature `prope
 | `id` | string | Unique in the file (MapLibre `promoteId: "id"`, used for feature-state). Prefix says the source: `iso:FRA`, `gw:220:19190628` (CShapes: gwcode + version start date), `hb:<slug>`. |
 | `entity` | string, optional | The political entity this polygon version belongs to, shared across its versions (`gw:220`). Defaults to `id`. |
 | `name` | string | Display name as of that period (e.g. "Austria-Hungary"). |
+| `names` | `[[fromYear, name], ...]`, optional | Renames inside one border version, sorted by year (e.g. `[[1900,"Persia"],[1935,"Iran"]]`). The name shown in year Y is the last entry with `fromYear ≤ Y`; `name` is the fallback. |
 | `from`, `to` | number, optional | Inclusive years this polygon version is shown. Omitted = whole snapshot range. |
 | `entityFrom`, `entityTo` | number, optional | First/last year the entity exists in the source data (for "existed 1918–1991"). A value equal to the source's coverage edge means "at least since/until". |
 | `members` | `[{ "iso3": string, "w": number, "s": number }]` | Crosswalk to modern ISO 3166-1 alpha-3 codes used by metric files. `w`: the estimated share of this polygon's **population** living in the part that is today that country (population-weighted where population data exists, else area share); weights sum to ≤ 1. `s`: the share of that modern country's area that lies inside this polygon. Empty array if nothing maps. |
