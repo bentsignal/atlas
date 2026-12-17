@@ -4,13 +4,27 @@ from collections import defaultdict
 from collections.abc import Iterator
 from dataclasses import dataclass
 from functools import cache
+from io import TextIOWrapper
 from pathlib import Path
 from typing import Literal
+from zipfile import ZipFile
 
 from .files import ISO3, OUTPUT, download, write_json
 
 QUERY = "?v=1&csvType=full&useColumnShortNames=true"
 FAST_TRACK = "1f82fd693b2cf3cdba4e55c1a3770350d01b6c30"
+WDI_LITERACY = "SE.ADT.LITR.ZS"
+
+# Reviewed against UIS LR.AG15T99 footnotes, November 2026. See README for exceptions.
+LITERACY_EXCLUSIONS = {
+    ("ARM", 2024), ("CYM", 2021), ("CYM", 2025), ("CZE", 2016),
+    ("HUN", 2001), ("HUN", 2022), ("ZAF", 2022),  # Schooling proxies
+    ("KIR", 2010), ("PAK", 2025), ("SLE", 2025),  # Restricted language or reading only
+}
+LITERACY_ESTIMATES = {
+    ("ARG", 2025), ("CRI", 2025), ("ETH", 2024), ("IRQ", 2025),
+    ("MWI", 2024), ("RWA", 2025), ("TUV", 2019),
+}
 
 
 @dataclass(frozen=True)
@@ -195,6 +209,45 @@ def observations_for(slug: str, column: str, start_year: int | None, decimals: i
     return observations
 
 
+def fill_literacy(metric: Metric, observations: dict[str, dict[int, float]]) -> dict[str, set[int]]:
+    url = f"https://api.worldbank.org/v2/en/indicator/{WDI_LITERACY}?downloadformat=csv"
+    path = download(url, f"wdi-{WDI_LITERACY}.zip")
+    estimated: dict[str, set[int]] = defaultdict(set)
+    added = 0
+    with ZipFile(path) as archive:
+        def table(prefix: str) -> TextIOWrapper:
+            name, = (n for n in archive.namelist() if n.startswith(prefix) and n.endswith(".csv"))
+            return TextIOWrapper(archive.open(name), encoding="utf-8-sig", newline="")
+
+        # WDI regions and income groups also have three-letter codes but no Region.
+        with table("Metadata_Country_") as file:
+            countries = {row["Country Code"] for row in csv.DictReader(file) if row["Region"]}
+        with table("API_") as file:
+            for _ in range(4):  # Source, update date and blank lines
+                next(file)
+            for row in csv.DictReader(file):
+                if row["Indicator Code"] != WDI_LITERACY:
+                    raise ValueError(f"Unexpected literacy indicator: {row['Indicator Code']}")
+                code = row["Country Code"]
+                if code not in countries:
+                    continue
+                for field, value in row.items():
+                    if not value or not field.isdigit():
+                        continue
+                    year = int(field)
+                    if year < metric.start_year or (code, year) in LITERACY_EXCLUSIONS:
+                        continue
+                    series = observations.setdefault(code, {})
+                    if year in series:
+                        continue
+                    series[year] = round(float(value), metric.decimals)
+                    if (code, year) in LITERACY_ESTIMATES:
+                        estimated[code].add(year)
+                    added += 1
+    print(f"literacy: filled {added} country-years from WDI")
+    return estimated
+
+
 def fast_track_file(path: str) -> Path:
     url = f"https://raw.githubusercontent.com/open-numbers/ddf--gapminder--fasttrack/{FAST_TRACK}/{path}"
     return download(url, f"gapminder-{FAST_TRACK[:12]}-{Path(path).name}")
@@ -340,21 +393,27 @@ def build_metric(metric: Metric) -> dict:
             "license": "CC BY 4.0; original source terms apply",
             "citation": metadata["chart"]["citation"],
         }
-    # The app opens on endYear, so end where country coverage is still substantial. Trailing
-    # years with only a handful of countries (nowcasts, partial releases) would open on a gray map.
+        if metric.id == "literacy":
+            estimated = fill_literacy(metric, observations)
+            source["name"] = "Our World in Data and World Bank"
+            source["citation"] += (
+                " via Our World in Data. Gaps filled from World Bank, World Development Indicators "
+                f"({WDI_LITERACY}), UNESCO Institute for Statistics (2026)."
+            )
+    # Sparse releases remain available on the timeline even when we open on an earlier year.
     counts = defaultdict(int)
     for series in observations.values():
         for year in series:
             counts[year] += 1
     peak = max(counts.values())
-    end_year = max(year for year, count in counts.items() if count >= peak / 4)
-    start_year = min(min(series) for series in observations.values())
+    default_year = max(year for year, count in counts.items() if count >= peak / 4)
+    start_year, end_year = min(counts), max(counts)
     years = range(start_year, end_year + 1)
     values = {
         code: [series.get(year) for year in years]
         for code, series in sorted(observations.items())
     }
-    for year in sorted({1900, 1920, 1940, 1950, 2000, end_year}):
+    for year in sorted({1900, 1920, 1940, 1950, 2000, default_year, end_year}):
         print(f"{metric.id} in {year}: {counts[year]} countries")
 
     filename = f"{metric.id}.json"
@@ -372,6 +431,7 @@ def build_metric(metric: Metric) -> dict:
     write_json(OUTPUT / "metrics" / filename, data)
     return {
         **fields,
+        **({"defaultYear": default_year} if default_year != end_year else {}),
         "kind": "numeric",
         "title": metric.title,
         "unit": metric.unit,

@@ -149,6 +149,7 @@ Use July 1 and the active border key (`entity ?? id`) within the inclusive cover
 - `src/metric.ts` selects the map, legend and tooltip behavior by `kind`. Older entries default to `numeric`.
 - `domain` is the fixed color range across all years (fixed, so colors compare across time). Values outside are clamped.
 - `scale` is `"linear"` or `"log"`.
+- Optional `defaultYear` opens the metric at the last year with ≥25% of peak country coverage. It defaults to `endYear`, the last stored year.
 - `tolerance` is the max number of years the app may borrow a value from the nearest observed year.
 
 `public/data/metrics/<id>.json`

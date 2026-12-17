@@ -51,6 +51,7 @@ export function initialSelection(metrics: MetricMeta[]) {
   const meta = metrics.find(metric => metric.id === params.get('metric')) ?? metrics[0]
   if (!meta) throw new Error('Empty metric index')
   const max = Math.min(MAX_YEAR, meta.endYear)
+  const defaultYear = Math.min(max, meta.defaultYear ?? max)
   const year = Number(params.get('year'))
   const range = /^(\d+)-(\d+)$/.exec(params.get('loop') ?? '')
   const start = Number(range?.[1])
@@ -58,7 +59,7 @@ export function initialSelection(metrics: MetricMeta[]) {
   const loop = start >= MIN_YEAR && start <= end && end <= max
   return {
     meta, max,
-    year: Number.isInteger(year) && year >= MIN_YEAR && year <= max ? year : max,
+    year: Number.isInteger(year) && year >= MIN_YEAR && year <= max ? year : defaultYear,
     playback: { speed: initialSpeed(), loop, start: loop ? start : MIN_YEAR, end: loop ? end : max },
   }
 }

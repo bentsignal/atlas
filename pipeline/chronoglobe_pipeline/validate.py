@@ -179,6 +179,13 @@ def validate() -> None:
                 raise ValueError(f"Invalid series for {entry['id']} / {code}")
             if entry["unit"] == "%" and any(v is not None and not 0 <= v <= 100 for v in series):
                 raise ValueError(f"Invalid percentage for {entry['id']} / {code}")
+        counts = [sum(v is not None for v in column) for column in zip(*data["values"].values())]
+        if not counts or not counts[-1]:
+            raise ValueError(f"Missing final country data for {entry['id']}")
+        peak = max(counts)
+        opening = max(year for year, n in enumerate(counts, data["startYear"]) if n >= peak / 4)
+        if entry.get("defaultYear", entry["endYear"]) != opening:
+            raise ValueError(f"Invalid defaultYear for {entry['id']}")
         validate_estimated(data)
         print(f"Validated {entry['id']}: {len(data['values'])} countries, {length} years")
 

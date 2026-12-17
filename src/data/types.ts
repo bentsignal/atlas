@@ -32,6 +32,7 @@ interface MetricBase {
   source: { name: string; url: string; license: string; citation: string }
   startYear: number
   endYear: number
+  defaultYear?: number
   file: string
 }
 

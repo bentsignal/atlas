@@ -93,9 +93,11 @@ before publishing. The app makes no requests to Wikimedia.
 ## Metrics
 
 Run `uv run python -m chronoglobe_pipeline metrics` to report exact-year country
-counts before any tooltip tolerance. Each numeric metric uses one provider for
-all countries and the provider's own world series when available. The pipeline
-does no interpolation or averaging across countries.
+counts before any tooltip tolerance. Numeric series keep every eligible year
+through the last country value (`endYear`). When coverage falls below a quarter
+of its peak, the index sets `defaultYear` to the last year meeting that threshold.
+An explicit year in the URL takes priority. World series come from the provider.
+The pipeline does no interpolation or averaging across countries.
 
 Four long-run series use [Gapminder Fast Track](https://github.com/open-numbers/ddf--gapminder--fasttrack).
 Many early values are modeled or interpolated by Gapminder. Tolerance is zero.
@@ -127,6 +129,52 @@ surveys. Each country's `estimated` list marks the remaining projections and
 nowcasts, including model estimates for countries without surveys. To refresh,
 update the PIP release in [metrics.py](chronoglobe_pipeline/metrics.py) and
 the [source links](../docs/DATA_SOURCES.md), then rerun `metrics` and `validate`.
+
+### Literacy
+
+Keep every OWID value and its world series. Fill only empty country-years with
+World Bank WDI `SE.ADT.LITR.ZS` (adult literacy, both sexes, ages 15+, percent).
+The WDI country metadata's Region field excludes aggregates. The app applies
+the same ±10-year tolerance after the merge.
+
+The 2026-12-16 [WDI archive](https://api.worldbank.org/v2/en/indicator/SE.ADT.LITR.ZS?downloadformat=csv)
+added 65 candidates against the full OWID CSV. All matched the November 2026
+[UIS adult series](https://api.uis.unesco.org/api/public/data/indicators?indicator=LR.AG15T99&footnotes=true&indicatorMetadata=true).
+Of the ten potential gains around 2022, BRN, HKG, KAZ, PRT and TJK are census
+figures. LCA and GNQ are household surveys. LCA asked the question from age
+three, but UIS tabulates the adult rate for ages 15+. CRI is a UIS estimate.
+
+Exclude CZE 2016, HUN 2001 and 2022, ARM 2024, ZAF 2022 and CYM 2021 because
+they use schooling as a proxy. Also omit the identical CYM 2025 estimate,
+whose basis is unclear. KIR 2010 covers Kiribati language only. PAK and SLE
+2025 document reading alone. Preserve all existing OWID rows.
+
+The 55 WDI additions are listed below. An asterisk marks a UIS estimate,
+including surveys where UIS modeled older ages.
+
+| Year | ISO3 |
+| --- | --- |
+| 2000 | TUR |
+| 2006 | LBY |
+| 2007 | SWZ |
+| 2008 | LBR MWI |
+| 2009 | MLI |
+| 2010 | TJK |
+| 2011 | HRV |
+| 2016 | HKG LCA |
+| 2019 | TUV\* UGA |
+| 2020 | PAK TJK |
+| 2021 | BRN HKG KAZ MAC NPL PRT RWA TON |
+| 2022 | MUS |
+| 2023 | EGY GNQ PAK RWA |
+| 2024 | CHL COM EGY ETH\* IRN MWI\* OMN PAK |
+| 2025 | ARE ARG\* BOL BRA COL CRI\* DOM ECU GMB GTM IND IRQ\* JOR MEX PAN PRY PSE RWA\* SLV THA |
+
+To refresh, replace `data/raw/wdi-SE.ADT.LITR.ZS.zip` and the OWID CSV and
+metadata together. The reviewed WDI data CSV has SHA-256
+`889a249445e143fc84c4630a4e1aab4f867b10dc67e6997d0e38dded6b69accc`.
+Compare new country-years with UIS footnotes and WDI's `footnote=y` API.
+Update `LITERACY_EXCLUSIONS`, `LITERACY_ESTIMATES` and the table above.
 
 ## Conflicts
 
