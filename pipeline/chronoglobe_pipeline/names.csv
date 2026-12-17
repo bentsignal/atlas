@@ -1,0 +1,107 @@
+gwcode,from,to,name,note
+80,1900,1972,British Honduras,Renamed Belize in 1973
+110,1900,1965,British Guiana,Independent as Guyana in 1966
+115,1900,1954,Dutch Guiana,English colonial name before autonomy in 1954
+115,1976,2019,Suriname,Independent republic since November 1975
+120,1900,2019,French Guiana,English spelling of the French territory
+255,1900,1918,German Empire,Monarchy ended in November 1918
+255,1919,1944,Germany,Common name after the empire
+260,1945,1949,Germany,Western occupation zones before separate state versions
+260,1950,1990,West Germany,First July snapshot after formation through last before reunification
+260,1991,2019,Germany,Reunified in October 1990
+265,1945,1949,Germany,Soviet occupation zone before the GDR
+265,1950,1990,East Germany,GDR from October 1949 to October 1990
+325,1900,2019,Italy,Unified before the first displayed year
+343,1992,2018,Macedonia,Renamed North Macedonia in 2019
+345,1918,1929,"Kingdom of Serbs, Croats and Slovenes",Renamed Yugoslavia in October 1929
+345,1930,2002,Yugoslavia,Renamed Serbia and Montenegro in 2003
+360,1926,2019,Romania,Common English spelling for the later versions
+365,1900,1917,Russian Empire,Imperial period predominates through the 1914-1917 version
+365,1918,1922,Soviet Russia,USSR formed in December 1922
+365,1923,1991,Soviet Union,Dissolved in December 1991
+365,1992,2019,Russia,Post-Soviet state
+370,1992,2019,Belarus,Independent name adopted in 1991
+380,1900,1905,Sweden and Norway,Polygon includes both kingdoms before separation
+404,1900,1974,Portuguese Guinea,Portuguese recognition of Guinea-Bissau in September 1974
+411,1900,1968,Spanish Guinea,Independent as Equatorial Guinea in October 1968
+432,1905,1920,Upper Senegal and Niger,Colony renamed French Sudan in late 1920
+432,1921,1958,French Sudan,Became the Sudanese Republic in late 1958
+432,1959,1959,Mali Federation,Combined polygon includes Senegal
+432,1960,1960,Sudanese Republic,Federation member without Senegal in this polygon
+434,1900,1975,Dahomey,Renamed Benin in November 1975
+437,1900,1984,Ivory Coast,English name before the 1985 UN notification
+437,1985,2019,Côte d'Ivoire,Name requested for international use in 1985
+438,1900,1958,French Guinea,Colony until October 1958
+439,1919,1984,Upper Volta,Renamed Burkina Faso in August 1984
+439,1985,2019,Burkina Faso,Majority of the 1961-2019 version
+452,1900,1956,Gold Coast,Independent as Ghana in March 1957
+460,1915,1918,Togoland,Former German territory under Allied occupation
+460,1919,1922,British Togoland,Western portion only in this version
+461,1923,1959,French Togoland,French mandate and trust territory
+471,1919,1959,French Cameroon,French portion separate from British Cameroons
+482,1906,1958,Ubangi-Shari,Renamed Central African Republic in December 1958
+484,1900,1903,French Congo,Early polygons also include Ubangi-Shari
+484,1904,1958,Middle Congo,French colony before the autonomous republic
+490,1900,1908,Congo Free State,Belgian annexation in late 1908
+490,1909,1959,Belgian Congo,Colony until June 1960
+490,1960,2019,Democratic Republic of the Congo,30 July snapshots versus 25 for Zaire and 5 for Republic of the Congo
+501,1900,1920,East Africa Protectorate,Kenya Colony established after July 1 in 1920
+510,1900,1919,German East Africa,Undivided territory includes Ruanda and Urundi
+510,1920,1963,Tanganyika,Mainland territory before union with Zanzibar
+510,1964,2019,Tanzania,Union with Zanzibar in 1964
+515,1920,1961,Ruanda-Urundi,Historical spelling of the Belgian-administered territory
+521,1900,1959,British Somaliland,British protectorate before union in 1960
+522,1900,1967,French Somaliland,Renamed Territory of the Afars and the Issas in 1967
+531,1900,1940,Italian Eritrea,Italian colony before British occupation
+551,1912,1964,Northern Rhodesia,Renamed Zambia at independence in October 1964
+552,1900,1965,Southern Rhodesia,Before unilateral independence in November 1965
+552,1980,2019,Zimbabwe,Majority of the 1966-2019 version after Rhodesia
+553,1907,1964,Nyasaland,Independent as Malawi on July 6 1964
+564,1902,1909,Orange River Colony,British colony for most of the 1900-1909 version
+565,1900,1915,German South West Africa,German surrender in July 1915
+565,1916,1967,South West Africa,South African administration before UN renaming
+570,1900,1966,Basutoland,Independent as Lesotho in October 1966
+571,1900,1966,Bechuanaland,Independent as Botswana in September 1966
+572,1900,2017,Swaziland,Renamed Eswatini in 2018
+580,1900,2019,Madagascar,Common English short name throughout
+600,1913,1955,French Morocco,French protectorate separate from Spanish Morocco
+615,1900,1962,French Algeria,Independence in July 1962 after the snapshot date
+620,1935,1942,Italian Libya,Unified Italian colony from late 1934
+625,1900,1955,Anglo-Egyptian Sudan,Condominium until independence in 1956
+630,1935,2019,Iran,International name changed from Persia in 1935
+640,1900,1922,Ottoman Empire,Sultanate abolished in November 1922
+640,1923,2019,Turkey,Republic proclaimed in 1923
+663,1920,1948,Transjordan,Territory east of the Jordan before the 1949 rename
+678,1919,1989,North Yemen,Northern polity before unification in 1990
+678,1990,2019,Yemen,Unified in May 1990
+680,1968,1989,South Yemen,Southern state until unification in 1990
+696,1900,1971,Trucial States,Federation established in December 1971
+698,1900,1969,Muscat and Oman,Renamed Oman in 1970
+731,1946,2019,North Korea,Northern zone and subsequent state
+732,1946,2019,South Korea,Southern zone and subsequent state
+750,1900,1947,British India,Pre-partition territory through July 1947
+775,1937,1988,Burma,English name changed in 1989
+775,1989,2019,Myanmar,Post-1989 English name
+780,1900,1971,Ceylon,Renamed Sri Lanka in May 1972
+780,1972,2019,Sri Lanka,Majority of the 1948-2019 version
+800,1900,1938,Siam,First renamed Thailand in June 1939
+811,1900,1953,Cambodia,French protectorate before independence
+811,1954,2019,Cambodia,Majority of one version spanning the Kampuchea period
+815,1900,1953,"Tonkin, Annam and Cochinchina",Combined Vietnamese territories excluding Laos and Cambodia
+816,1954,1974,North Vietnam,Northern polygon during division
+816,1975,2019,Vietnam,Combined polygon from 1975
+817,1954,1974,South Vietnam,Southern polygon during division
+820,1946,1963,Malaya,Peninsular territory before formation of Malaysia in September 1963
+823,1900,1963,North Borneo,Became Sabah in September 1963
+850,1900,1945,Dutch East Indies,Colonial territory before the August 1945 declaration
+851,1950,1962,Dutch New Guinea,Dutch administration ended in October 1962
+851,1963,1969,West Irian,Indonesian administration from May 1963
+860,1900,1975,Portuguese Timor,Portuguese colony for most of the 1900-1976 version
+910,1949,1971,Papua and New Guinea,Name of the combined Australian territory
+911,1900,1905,British New Guinea,Renamed Papua in 1906
+912,1900,1914,German New Guinea,Before Australian occupation in late 1914
+912,1915,1948,New Guinea,Australian occupation and subsequent mandated territory
+940,1900,1974,British Solomon Islands,Protectorate before the 1975 name change
+5200,1941,1949,Somalia,British military administration of former Italian Somaliland
+5200,1950,1959,Trust Territory of Somaliland,UN trusteeship administered by Italy
+7708,1948,1948,Pakistan-administered Kashmir,Polygon includes both northern and Azad areas

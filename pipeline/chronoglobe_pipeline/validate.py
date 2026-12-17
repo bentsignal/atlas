@@ -1,10 +1,40 @@
+import csv
 import json
 from collections import defaultdict
 from math import fsum, isfinite
+from pathlib import Path
 
 from shapely.geometry import Point, shape
 
 from .files import ISO3, OUTPUT
+
+
+def name_overrides(features: list[dict]) -> dict[str, str]:
+    """Match curated names to the midpoint of each displayed CShapes version."""
+    versions = defaultdict(list)
+    for feature in features:
+        p = feature["properties"]
+        versions[p["entity"]].append(((p["from"] + p["to"]) // 2, p["id"]))
+
+    overrides = {}
+    unused = []
+    with Path(__file__).with_name("names.csv").open(encoding="utf-8", newline="") as file:
+        for row in csv.DictReader(file):
+            entity = f"gw:{row['gwcode']}"
+            first, last = int(row["from"]), int(row["to"])
+            name = row["name"].strip()
+            if not name or not row["note"].strip() or first > last:
+                raise ValueError(f"Invalid names.csv row: {row}")
+            matches = [version for year, version in versions[entity] if first <= year <= last]
+            if not matches:
+                unused.append(f"{entity} {first}-{last} {name}")
+            for version in matches:
+                if version in overrides:
+                    raise ValueError(f"Multiple names.csv matches for {version}")
+                overrides[version] = name
+    if unused:
+        raise ValueError("Unused names.csv rows:\n" + "\n".join(unused))
+    return overrides
 
 
 def check_versions(snapshot: dict, features: list[dict]) -> None:
@@ -21,6 +51,8 @@ def check_versions(snapshot: dict, features: list[dict]) -> None:
         if not snapshot["from"] <= first <= last <= snapshot["to"]:
             raise ValueError(f"Invalid years for {version}: {first}-{last}")
         if snapshot["id"] == "cshapes":
+            if not props["name"].strip() or any(c in props["name"] for c in "()/"):
+                raise ValueError(f"Invalid name for {version}: {props['name']}")
             if props.get("status") not in ("independent", "dependency"):
                 raise ValueError(f"Missing or invalid status for {version}")
             entity = version.rsplit(":", 1)[0]
@@ -45,9 +77,12 @@ def validate() -> None:
         previous_end = snapshot["to"]
         data = json.loads((borders / snapshot["file"]).read_bytes())
         check_versions(snapshot, data["features"])
+        overrides = name_overrides(data["features"]) if snapshot["id"] == "cshapes" else {}
         for feature in data["features"]:
             props = feature["properties"]
             entity_id = props["id"]
+            if entity_id in overrides and props["name"] != overrides[entity_id]:
+                raise ValueError(f"Expected {overrides[entity_id]} for {entity_id}")
             members = props["members"]
             if any(not ISO3.fullmatch(m["iso3"]) for m in members):
                 raise ValueError(f"Invalid member code for {entity_id}")

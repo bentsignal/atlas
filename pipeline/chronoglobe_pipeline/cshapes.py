@@ -16,7 +16,7 @@ from .borders import (
 )
 from .files import ROOT, download
 from .metrics import observations_for
-from .validate import check_versions
+from .validate import check_versions, name_overrides
 
 FILENAME = "CShapes-2.0.geojson"
 URL = "https://icr.ethz.ch/data/cshapes/" + FILENAME
@@ -60,6 +60,22 @@ def report_status(features: list[dict], unmatched: dict[int, str]) -> None:
             status = next((p["status"] for p in properties
                            if p["name"] == name and p["from"] <= year <= p["to"]), "no separate version")
             print(f"{name} {year}: {status}")
+
+
+def apply_names(features: list[dict]) -> None:
+    overrides = name_overrides(features)
+    fallbacks = set()
+    for feature in features:
+        p = feature["properties"]
+        if p["id"] in overrides:
+            p["name"] = overrides[p["id"]]
+        else:
+            raw = p["name"]
+            p["name"] = raw.partition("(")[0].partition("/")[0].strip()
+            fallbacks.add((int(p["entity"][3:]), raw, p["name"]))
+    print(f"Name fallbacks ({len(fallbacks)} distinct):")
+    for code, raw, name in sorted(fallbacks):
+        print(f"  {code} {raw}" + (f" -> {name}" if raw != name else ""))
 
 
 def versions(features: list[dict]) -> list[dict]:
@@ -108,8 +124,10 @@ def versions(features: list[dict]) -> list[dict]:
             },
             "geometry": feature["geometry"],
         })
-    check_versions(CSHAPES, selected)
+    # The status diagnostics look up countries by their original source names.
     report_status(selected, unmatched)
+    apply_names(selected)
+    check_versions(CSHAPES, selected)
     return selected
 
 
