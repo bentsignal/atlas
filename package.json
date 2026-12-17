@@ -17,5 +17,6 @@
     "mapshaper": "^0.8.23",
     "typescript": "~7.0.2",
     "vite": "^8.4.4"
-  }
+  },
+  "packageManager": "pnpm@10.34.9"
 }

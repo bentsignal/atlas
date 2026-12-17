@@ -34,6 +34,9 @@ docs/DATA_SOURCES.md Every dataset: source URL, license, citation, how it is use
 ```
 
 Commands: `pnpm install`, `pnpm dev`, `pnpm build`, `pnpm typecheck`. Pipeline: `cd pipeline && uv run python -m chronoglobe_pipeline <step>`.
+Deploy: every push to `main` builds and publishes to GitHub Pages (`.github/workflows/pages.yml`) at
+https://bentsignal.github.io/chronoglobe/. Shawn tests from another machine, so finish each piece of work by pushing
+and confirming the Pages run succeeded; that link is how he reviews.
 Visual check without a browser session: `node scripts/screenshot.mjs http://localhost:5173/ out.png [waitMs] [w] [h] [js]`
 (headless Chrome via CDP; the optional `js` runs before capture, e.g. to set the year or projection).
 
