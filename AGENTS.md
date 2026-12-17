@@ -1,0 +1,129 @@
+# chronoglobe — agent guide
+
+Read this before changing anything. Keep it current when architecture or conventions change.
+
+## Vision
+
+A clean, minimal website for seeing how the state of the Earth and its people has changed over time, so people can
+settle "was it better or worse back then?" by looking. Two views (3D globe, flat Mercator), metrics drawn as
+choropleths, a timeline you scrub, and borders that change with the year. The UI stays out of the way: no chrome
+beyond a metric picker, the timeline, a legend, and info for whatever the pointer is on.
+
+Non-negotiables:
+
+- **No data is gray, always.** A missing value must never look like a low value. The metric palette contains no grays.
+- **Honesty over coverage.** Never invent values. Filling a gap from a nearby year is allowed only within the metric's
+  `tolerance`, and the tooltip must say which year the value actually comes from.
+- **One color language.** Every metric uses the same bad → good ramp, flipped per metric via `higherIsBetter`, so
+  "redder = worse" holds everywhere.
+- **Static site.** No server, no API keys. Everything the app needs is a static file under `public/data/`.
+- **Time range is config, not code.** Year limits live in `src/config.ts`. Today the cap is ~1900–present; the design
+  must extend to ~1000 CE by adding data, not by rewriting.
+
+## Layout
+
+```
+pipeline/            Python (uv) preprocessing. Downloads raw data, writes public/data/.
+  pyproject.toml
+  chronoglobe_pipeline/...
+data/raw/            Downloaded source files. Gitignored. Re-created by the pipeline.
+public/data/         Pipeline output. Committed. Loaded lazily by the app.
+src/                 Vite + TypeScript frontend (MapLibre GL JS).
+docs/PLAN.md         Milestones and status.
+docs/DATA_SOURCES.md Every dataset: source URL, license, citation, how it is used.
+```
+
+Commands: `pnpm install`, `pnpm dev`, `pnpm build`, `pnpm typecheck`. Pipeline: `cd pipeline && uv run python -m chronoglobe_pipeline <step>`.
+
+## Stack
+
+- **MapLibre GL JS** (v6) for both projections (`globe` and `mercator`), toggled at runtime.
+- **Basemap:** OpenFreeMap vector tiles (`https://tiles.openfreemap.org/planet`, OpenMapTiles schema), drawn with our
+  own minimal style in `src/map/style.ts`. Fonts from `https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf`.
+  The basemap supplies water, land, and city/town/village labels only. **Country borders and country labels come from
+  our own border data**, never from the basemap, because they must change with the year.
+- **Frontend:** Vite + TypeScript, no UI framework. Plain DOM modules. Keep dependencies few.
+- **Pipeline:** Python 3.13 via `uv`, with shapely for geometry. Deterministic output; rounding keeps files small.
+
+## Data contract (`public/data/`)
+
+All files are JSON/GeoJSON, UTF-8, WGS84. Round coordinates to 3 decimals in border files and 2 for label points.
+
+### Border snapshots
+
+`public/data/borders/index.json`
+
+```json
+{ "snapshots": [ { "id": "ne-modern", "from": 1900, "to": 2100, "file": "ne-modern.geojson" } ] }
+```
+
+- Snapshots cover inclusive year ranges and must not overlap. The app picks the snapshot whose range contains the
+  current year; a year with no snapshot shows no borders.
+- `id` is stable and file-safe.
+
+`public/data/borders/<id>.geojson`: a FeatureCollection of (Multi)Polygons. Feature `properties`:
+
+| key | type | meaning |
+|---|---|---|
+| `id` | string | Stable entity id, unique in the file. Prefix says the source: `iso:FRA`, `gw:220`, `hb:<slug>`. Also set as the feature's top-level `id`-compatible key via MapLibre `promoteId: "id"`. |
+| `name` | string | Display name as of that period (e.g. "Austria-Hungary"). |
+| `members` | `[{ "iso3": string, "w": number }]` | Crosswalk to modern ISO 3166-1 alpha-3 codes used by metric files. `w` is the share of this polygon's area covered by that modern country (weights sum to ≤ 1). Empty array if nothing maps. |
+| `labelLon`, `labelLat` | number | Label anchor inside the polygon (pole of inaccessibility). |
+| `areaKm2` | number | For label priority (bigger first) and filtering tiny islands at low zoom. |
+| `status` | string, optional | `"independent"`, `"dependency"`, etc., when the source says so. |
+
+### Metrics
+
+`public/data/metrics/index.json`
+
+```json
+{
+  "metrics": [{
+    "id": "life-expectancy",
+    "title": "Life expectancy",
+    "unit": "years",
+    "decimals": 1,
+    "higherIsBetter": true,
+    "domain": [20, 85],
+    "scale": "linear",
+    "tolerance": 5,
+    "description": "Period life expectancy at birth.",
+    "source": { "name": "Our World in Data", "url": "https://ourworldindata.org/grapher/life-expectancy", "license": "CC BY 4.0", "citation": "..." },
+    "startYear": 1900,
+    "endYear": 2023,
+    "file": "life-expectancy.json"
+  }]
+}
+```
+
+- `domain` is the fixed color range across all years (fixed, so colors compare across time). Values outside are clamped.
+- `scale` is `"linear"` or `"log"`.
+- `tolerance` is the max number of years the app may borrow a value from the nearest observed year.
+
+`public/data/metrics/<id>.json`
+
+```json
+{ "id": "life-expectancy", "startYear": 1900, "endYear": 2023,
+  "world": [32.0, null, ...],
+  "values": { "FRA": [47.1, null, ...], "IND": [...] } }
+```
+
+- Arrays are dense, indexed by `year - startYear`, `null` where there is no observation. Only raw observations; no
+  interpolation in the file.
+- Keys of `values` are modern ISO3 codes only. Regional aggregates (OWID codes starting `OWID_`, continents, income
+  groups) are dropped, except the world series, which goes in `world`.
+
+### Mapping metric values onto a polygon
+
+For polygon P in year Y: for each `members` entry with a value (after tolerance lookup), take the `w`-weighted mean.
+Show a value only when the members that have data cover at least 50% of P's area (sum of their `w` ≥ 0.5); otherwise
+P is gray. The tooltip flags values that come from a different year or that are built from several modern countries.
+
+## Conventions
+
+- Record every new dataset in `docs/DATA_SOURCES.md` (URL, license, citation, what we use it for) in the same change.
+- Never commit `data/raw/`. Pipeline output under `public/data/` is committed and should stay small (aim < 5 MB per file,
+  gzip-friendly).
+- TypeScript strict mode. No `any` without a comment saying why.
+- UI: minimal and quiet. Dark theme. No modal dialogs, no toolbars. Info appears on hover/click and disappears after.
+- Commits: small and coherent, imperative subject line.
