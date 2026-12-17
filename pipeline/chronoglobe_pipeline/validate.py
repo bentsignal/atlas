@@ -137,3 +137,51 @@ def validate() -> None:
             if len(series) != length or any(v is not None and not isfinite(v) for v in series):
                 raise ValueError(f"Invalid series for {entry['id']} / {code}")
         print(f"Validated {entry['id']}: {len(data['values'])} countries, {length} years")
+
+    validate_conflicts()
+
+
+def validate_conflicts() -> None:
+    from .conflicts import END, ISO_BY_GW, START, UCDP_START, UCDP_TYPES, active_entities
+
+    data = json.loads((OUTPUT / "conflicts.json").read_bytes())
+    active = active_entities()
+    # COW years (before UCDP_START) are only present in local builds with CHRONOGLOBE_INCLUDE_COW=1.
+    first = data["startYear"]
+    if (first not in (START, UCDP_START) or data["endYear"] != END
+            or set(data["years"]) != {str(y) for y in active if y >= first}):
+        raise ValueError("Invalid conflict year coverage")
+    mapping = data["gwByIso3"]
+    if (any(type(code) is not int for code in mapping.values())
+            or mapping != {iso: gw for gw, iso in ISO_BY_GW.items()}):
+        raise ValueError("Invalid conflict GW mapping")
+
+    wars = data["conflicts"]
+    if not wars or wars != sorted(wars, key=lambda w: (w["from"], w["name"])):
+        raise ValueError("Missing or unordered conflicts")
+    for i, war in enumerate(wars):
+        if (not war["name"].strip() or len(war["name"]) > 60 or war["type"] not in UCDP_TYPES.values()
+                or not START <= war["from"] <= war["to"] <= END
+                or war["source"] != ("cow" if war["from"] < UCDP_START else "ucdp")
+                or war["from"] < UCDP_START <= war["to"]):
+            raise ValueError(f"Invalid conflict {i}: {war}")
+
+    for key, entities in data["years"].items():
+        year = int(key)
+        if list(entities) != sorted(entities):
+            raise ValueError(f"Unordered conflict entities in {year}")
+        for entity, pairs in entities.items():
+            if entity not in active[year] or (entity.startswith("iso:") and entity[4:] not in mapping):
+                raise ValueError(f"No active conflict entity {entity} in {year}")
+            seen = set()
+            for index, level in pairs:
+                if type(index) is not int or not 0 <= index < len(wars) or index in seen:
+                    raise ValueError(f"Invalid or duplicate conflict {index} for {entity} in {year}")
+                seen.add(index)
+                if not wars[index]["from"] <= year <= wars[index]["to"]:
+                    raise ValueError(f"Conflict {index} outside its range for {entity} in {year}")
+                if type(level) is not int or level not in (1, 2) or (year < UCDP_START and level != 2):
+                    raise ValueError(f"Invalid conflict level {level} for {entity} in {year}")
+            if not pairs or pairs != sorted(pairs, key=lambda p: (-p[1], p[0])):
+                raise ValueError(f"Empty or unordered conflicts for {entity} in {year}")
+    print(f"Validated {len(wars)} conflicts, {len(active)} years, {len(mapping)} modern GW codes")
