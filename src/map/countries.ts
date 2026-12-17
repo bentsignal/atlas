@@ -1,7 +1,7 @@
 import type { FeatureCollection, Point } from 'geojson'
 import type { ExpressionSpecification, GeoJSONSource, LngLat, Map } from 'maplibre-gl'
 import { NO_DATA_COLOR } from '../config'
-import { loadBorders, snapshotForYear } from '../data/borders'
+import { displayName, loadBorders, snapshotForYear } from '../data/borders'
 import type { BorderCollection, BorderSnapshot } from '../data/types'
 import { FONT, PLACES } from './style'
 
@@ -14,13 +14,13 @@ const HOVER = 'countries-hover'
 const labelSize: ExpressionSpecification = ['>=', ['get', 'areaKm2'],
   ['step', ['zoom'], 1500000, 2, 600000, 3, 150000, 4, 25000, 5, 2500, 6, 0]]
 
-function labelPoints(data: BorderCollection): FeatureCollection<Point> {
+function labelPoints(features: BorderCollection['features'], year: number): FeatureCollection<Point> {
   return {
     type: 'FeatureCollection',
-    features: data.features.map(({ properties: { name, areaKm2, labelLon, labelLat, from, to } }) => ({
+    features: features.map(({ properties: p }) => ({
       type: 'Feature',
-      properties: { name, areaKm2, from, to },
-      geometry: { type: 'Point', coordinates: [labelLon, labelLat] },
+      properties: { name: displayName(p, year), areaKm2: p.areaKm2 },
+      geometry: { type: 'Point', coordinates: [p.labelLon, p.labelLat] },
     })),
   }
 }
@@ -57,7 +57,7 @@ function addLayers(map: Map) {
     },
   }, PLACES)
 
-  map.addSource(LABELS, { type: 'geojson', data: labelPoints(EMPTY) })
+  map.addSource(LABELS, { type: 'geojson', data: EMPTY })
   map.addLayer({
     id: LABELS,
     type: 'symbol',
@@ -90,7 +90,9 @@ export class Countries {
   private data = EMPTY
   private active = EMPTY.features
   private request = 0
-  private pending?: Promise<void[]>
+  private pendingBorders?: Promise<void>
+  private pendingLabels?: Promise<void>
+  private labelYear = -Infinity
   private hovered?: string
 
   constructor(private map: Map, private snapshots: BorderSnapshot[]) {
@@ -121,27 +123,26 @@ export class Countries {
     const active = data.features.filter(({ properties: { from, to } }) =>
       (from ?? -Infinity) <= year && year <= (to ?? Infinity))
     // Cached GeoJSON preserves object identity and order across years.
-    if (data === this.data && active.length === this.active.length &&
-      active.every((feature, i) => feature === this.active[i])) {
-      await this.pending
-      return
-    }
-
-    this.active = active
+    const bordersChanged = data !== this.data || active.length !== this.active.length ||
+      active.some((feature, i) => feature !== this.active[i])
     if (data !== this.data) {
       // Keep the outgoing tiles colored while MapLibre prepares their replacements.
       this.data = data
-      this.pending = Promise.all([
-        this.map.getSource<GeoJSONSource>(SOURCE)!.setData(data),
-        this.map.getSource<GeoJSONSource>(LABELS)!.setData(labelPoints(data)),
-      ])
+      this.pendingBorders = this.map.getSource<GeoJSONSource>(SOURCE)!.setData(data)
     }
-    const filter: ExpressionSpecification = ['all',
-      ['<=', ['coalesce', ['get', 'from'], year], year],
-      ['>=', ['coalesce', ['get', 'to'], year], year]]
-    for (const layer of [FILL, LINE, HOVER]) this.map.setFilter(layer, filter)
-    this.map.setFilter(LABELS, ['all', filter, labelSize])
-    await this.pending
+    if (bordersChanged) {
+      this.active = active
+      const filter: ExpressionSpecification = ['all',
+        ['<=', ['coalesce', ['get', 'from'], year], year],
+        ['>=', ['coalesce', ['get', 'to'], year], year]]
+      for (const layer of [FILL, LINE, HOVER]) this.map.setFilter(layer, filter)
+    }
+    if (bordersChanged || active.some(({ properties: p }) =>
+      p.names && displayName(p, year) !== displayName(p, this.labelYear))) {
+      this.labelYear = year
+      this.pendingLabels = this.map.getSource<GeoJSONSource>(LABELS)!.setData(labelPoints(active, year))
+    }
+    await Promise.all([this.pendingBorders, this.pendingLabels])
   }
 
   setColor(id: string, color: string | null) {

@@ -67,8 +67,10 @@ def apply_names(features: list[dict]) -> None:
     fallbacks = set()
     for feature in features:
         p = feature["properties"]
-        if p["id"] in overrides:
-            p["name"] = overrides[p["id"]]
+        if names := overrides.get(p["id"]):
+            p["name"] = names[0][1]
+            if len(names) > 1:
+                p["names"] = names
         else:
             raw = p["name"]
             p["name"] = raw.partition("(")[0].partition("/")[0].strip()

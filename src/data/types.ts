@@ -11,6 +11,7 @@ export interface BorderFeatureProps {
   id: string
   entity?: string
   name: string
+  names?: [number, string][]
   from?: number
   to?: number
   entityFrom?: number

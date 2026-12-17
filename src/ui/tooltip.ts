@@ -1,6 +1,7 @@
 import type { Map as MapLibreMap } from 'maplibre-gl'
 import { colorFor } from '../color'
 import { NO_DATA_COLOR } from '../config'
+import { displayName } from '../data/borders'
 import { polygonValue } from '../data/metrics'
 import type { BorderCollection, BorderFeatureProps } from '../data/types'
 import type { Choropleth, MetricView } from '../map/choropleth'
@@ -111,7 +112,7 @@ export function createTooltip(map: MapLibreMap, countries: Countries, choropleth
       rendered = view
       const { meta, year } = view
       const result = choropleth.valueFor(target.id)
-      name.textContent = country.name
+      name.textContent = displayName(country, year)
       history.textContent = historyLine(country)
       chip.style.background = result ? colorFor(meta, result.value) : NO_DATA_COLOR
       reading.textContent = result ? formatValue(meta, result.value) : `No data for ${year}`

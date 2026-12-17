@@ -1,5 +1,5 @@
 import { DATA_BASE } from '../config'
-import type { BorderCollection, BorderSnapshot } from './types'
+import type { BorderCollection, BorderFeatureProps, BorderSnapshot } from './types'
 
 // Asking explicitly for JSON keeps Vite's HTML fallback from hiding a 404.
 const headers = { Accept: 'application/json' }
@@ -17,6 +17,15 @@ export async function loadBorderIndex(): Promise<BorderSnapshot[]> {
 
 export function snapshotForYear(snapshots: BorderSnapshot[], year: number) {
   return snapshots.find(({ from, to }) => from <= year && year <= to)
+}
+
+export function displayName({ name, names }: BorderFeatureProps, year: number) {
+  if (!names) return name
+  for (const [from, label] of names) {
+    if (from > year) break
+    name = label
+  }
+  return name
 }
 
 const cache = new Map<string, Promise<BorderCollection>>()

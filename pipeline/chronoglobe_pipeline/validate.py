@@ -1,6 +1,7 @@
 import csv
 import json
 from collections import defaultdict
+from itertools import pairwise
 from math import fsum, isfinite
 from pathlib import Path
 
@@ -9,31 +10,44 @@ from shapely.geometry import Point, shape
 from .files import ISO3, OUTPUT
 
 
-def name_overrides(features: list[dict]) -> dict[str, str]:
-    """Match curated names to the midpoint of each displayed CShapes version."""
-    versions = defaultdict(list)
-    for feature in features:
-        p = feature["properties"]
-        versions[p["entity"]].append(((p["from"] + p["to"]) // 2, p["id"]))
-
-    overrides = {}
-    unused = []
+def name_overrides(features: list[dict]) -> dict[str, list[list[int | str]]]:
+    """Clip curated name periods to each displayed CShapes version."""
+    periods = defaultdict(list)
     with Path(__file__).with_name("names.csv").open(encoding="utf-8", newline="") as file:
         for row in csv.DictReader(file):
             entity = f"gw:{row['gwcode']}"
             first, last = int(row["from"]), int(row["to"])
             name = row["name"].strip()
-            if not name or not row["note"].strip() or first > last:
+            if not name or any(c in name for c in "()/") or not row["note"].strip() or first > last:
                 raise ValueError(f"Invalid names.csv row: {row}")
-            matches = [version for year, version in versions[entity] if first <= year <= last]
-            if not matches:
-                unused.append(f"{entity} {first}-{last} {name}")
-            for version in matches:
-                if version in overrides:
-                    raise ValueError(f"Multiple names.csv matches for {version}")
-                overrides[version] = name
+            periods[entity].append((first, last, name))
+
+    unused = set()
+    for entity, rows in periods.items():
+        rows.sort()
+        for (_, end, _), (start, _, _) in pairwise(rows):
+            if start <= end:
+                raise ValueError(f"Overlapping names.csv rows for {entity} at {start}")
+        unused.update((entity, row) for row in rows)
+
+    overrides = {}
+    for feature in features:
+        p = feature["properties"]
+        entity = p["entity"]
+        names = []
+        for row in periods.get(entity, []):
+            first, last, name = row
+            if first > p["to"] or last < p["from"]:
+                continue
+            unused.discard((entity, row))
+            if not names or names[-1][1] != name:
+                names.append([max(first, p["from"]), name])
+        if len(names) > 1 and names[0][0] != p["from"]:
+            raise ValueError(f"Missing initial name for {p['id']}")
+        if names:
+            overrides[p["id"]] = names
     if unused:
-        raise ValueError("Unused names.csv rows:\n" + "\n".join(unused))
+        raise ValueError(f"Unused names.csv rows: {sorted(unused)}")
     return overrides
 
 
@@ -53,6 +67,16 @@ def check_versions(snapshot: dict, features: list[dict]) -> None:
         if snapshot["id"] == "cshapes":
             if not props["name"].strip() or any(c in props["name"] for c in "()/"):
                 raise ValueError(f"Invalid name for {version}: {props['name']}")
+            if "names" in props:
+                names = props["names"]
+                if len(names) < 2 or names[0] != [first, props["name"]]:
+                    raise ValueError(f"Invalid initial name for {version}")
+                previous_year, previous_name = names[0]
+                for year, name in names[1:]:
+                    if (not isinstance(year, int) or not previous_year < year <= last
+                            or not name.strip() or any(c in name for c in "()/") or name == previous_name):
+                        raise ValueError(f"Invalid rename for {version}: {year} {name}")
+                    previous_year, previous_name = year, name
             if props.get("status") not in ("independent", "dependency"):
                 raise ValueError(f"Missing or invalid status for {version}")
             entity = version.rsplit(":", 1)[0]
@@ -81,8 +105,11 @@ def validate() -> None:
         for feature in data["features"]:
             props = feature["properties"]
             entity_id = props["id"]
-            if entity_id in overrides and props["name"] != overrides[entity_id]:
-                raise ValueError(f"Expected {overrides[entity_id]} for {entity_id}")
+            if snapshot["id"] == "cshapes":
+                names = overrides.get(entity_id, [])
+                expected = names if len(names) > 1 else None
+                if (names and props["name"] != names[0][1]) or props.get("names") != expected:
+                    raise ValueError(f"Expected names {names} for {entity_id}")
             members = props["members"]
             if any(not ISO3.fullmatch(m["iso3"]) for m in members):
                 raise ValueError(f"Invalid member code for {entity_id}")
