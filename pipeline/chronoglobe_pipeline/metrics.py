@@ -21,8 +21,8 @@ class Metric:
     domain: tuple[float, float]
     scale: Literal["linear", "log"]
     tolerance: int
-    license: str
-    start_year: int
+    license: str = "CC BY 4.0; original source terms apply"
+    start_year: int = 1900
     # By default, take both texts from the matching Grapher metadata.
     description: str | None = None
     citation: str | None = None
@@ -41,7 +41,102 @@ METRICS = [
         scale="linear",
         tolerance=5,
         license="CC BY 4.0",
-        start_year=1900,
+    ),
+    Metric(
+        id="child-mortality",
+        slug="child-mortality",
+        column="child_mortality_rate",
+        title="Child mortality",
+        unit="%",
+        decimals=1,
+        higher_is_better=False,
+        domain=(0.2, 50),
+        scale="log",
+        tolerance=5,
+    ),
+    Metric(
+        id="extreme-poverty",
+        slug="share-of-population-living-in-extreme-poverty-lines-cbn",
+        column="headcount_ratio_cbn",
+        title="Extreme poverty (long-run)",
+        unit="%",
+        decimals=1,
+        higher_is_better=False,
+        domain=(0, 100),
+        scale="linear",
+        tolerance=5,
+    ),
+    Metric(
+        id="extreme-poverty-3",
+        slug="share-of-population-in-extreme-poverty",
+        column="headcount_ratio__ppp_version_2021__poverty_line_300__welfare_type_income_or_consumption__table_income_or_consumption_consolidated__survey_comparability_no_spells",
+        title="Extreme poverty ($3/day)",
+        unit="%",
+        decimals=1,
+        higher_is_better=False,
+        domain=(0, 100),
+        scale="linear",
+        tolerance=3,
+    ),
+    Metric(
+        id="undernourishment",
+        slug="prevalence-of-undernourishment",
+        column="_2_1_1_prevalence_of_undernourishment__000000000024000__value__006121__percent",
+        title="Undernourishment",
+        unit="%",
+        decimals=1,
+        higher_is_better=False,
+        domain=(2.5, 50),
+        scale="linear",
+        tolerance=3,
+    ),
+    Metric(
+        id="gdp-per-capita",
+        slug="gdp-per-capita-maddison-project-database",
+        column="gdp_per_capita",
+        title="GDP per capita",
+        unit="int-$",
+        decimals=0,
+        higher_is_better=True,
+        domain=(500, 60000),
+        scale="log",
+        tolerance=5,
+    ),
+    Metric(
+        id="literacy",
+        slug="cross-country-literacy-rates",
+        column="literacy_rate",
+        title="Literacy",
+        unit="%",
+        decimals=1,
+        higher_is_better=True,
+        domain=(5, 100),
+        scale="linear",
+        tolerance=10,
+    ),
+    Metric(
+        id="democracy",
+        slug="electoral-democracy-index",
+        column="electdem_vdem__estimate_best",
+        title="Democracy (0–1)",
+        unit="",
+        decimals=2,
+        higher_is_better=True,
+        domain=(0, 1),
+        scale="linear",
+        tolerance=2,
+    ),
+    Metric(
+        id="happiness",
+        slug="happiness-cantril-ladder",
+        column="cantril_ladder_score",
+        title="Happiness (0–10)",
+        unit="",
+        decimals=2,
+        higher_is_better=True,
+        domain=(3, 8),
+        scale="linear",
+        tolerance=2,
     ),
 ]
 
@@ -68,9 +163,19 @@ def build_metric(metric: Metric) -> dict:
     meta_path = download(url + ".metadata.json" + QUERY, metric.slug + ".metadata.json")
     metadata = json.loads(meta_path.read_bytes())
     column = metadata["columns"][metric.column]
-    end_year = max(max(series) for series in observations.values())
-    years = range(metric.start_year, end_year + 1)
+    # The 1950 Netherlands Antilles literacy estimate has no single modern ISO3.
+    observations.pop("ANT", None)
     world = observations.pop("OWID_WRL", {})
+    # The app opens on endYear, so end where country coverage is still substantial. Trailing
+    # years with only a handful of countries (nowcasts, partial releases) would open on a gray map.
+    counts = defaultdict(int)
+    for series in observations.values():
+        for year in series:
+            counts[year] += 1
+    peak = max(counts.values())
+    end_year = max(year for year, count in counts.items() if count >= peak / 4)
+    start_year = min(min(series) for series in observations.values())
+    years = range(start_year, end_year + 1)
     values = {
         code: [series.get(year) for year in years]
         for code, series in sorted(observations.items())
@@ -81,7 +186,7 @@ def build_metric(metric: Metric) -> dict:
             print(f"{metric.id} in {year}: {count} countries")
 
     filename = f"{metric.id}.json"
-    fields = {"id": metric.id, "startYear": metric.start_year, "endYear": end_year}
+    fields = {"id": metric.id, "startYear": start_year, "endYear": end_year}
     write_json(OUTPUT / "metrics" / filename, {
         **fields,
         "world": [world.get(year) for year in years],

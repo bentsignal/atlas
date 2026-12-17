@@ -3,7 +3,7 @@ import { NO_DATA_COLOR } from '../config'
 import { worldValue } from '../data/metrics'
 import type { MetricMeta } from '../data/types'
 import type { MetricView } from '../map/choropleth'
-import { formatValue, sparkline } from './sparkline'
+import { formatUnit, formatValue, sparkline } from './sparkline'
 
 function createPicker(metrics: MetricMeta[], select: (metric: MetricMeta) => void) {
   const picker = document.querySelector<HTMLElement>('#picker')!
@@ -91,7 +91,7 @@ export function createLegend(metrics: MetricMeta[], select: (metric: MetricMeta)
       if (!meta.higherIsBetter) ticks.reverse()
       domain.replaceChildren(...ticks.map(value => {
         const label = document.createElement('span')
-        label.textContent = `${Number(value.toPrecision(4))} ${meta.unit}`
+        label.textContent = formatUnit(meta, Number(value.toPrecision(4)).toLocaleString('en-US'))
         return label
       }))
       source.textContent = meta.source.name

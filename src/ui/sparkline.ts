@@ -1,7 +1,14 @@
 import type { MetricMeta } from '../data/types'
 
+export function formatUnit(meta: MetricMeta, number: string) {
+  if (!meta.unit) return number
+  return meta.unit === '%' ? `${number}%` : `${number} ${meta.unit}`
+}
+
 export function formatValue(meta: MetricMeta, value: number) {
-  return `${value.toFixed(meta.decimals)} ${meta.unit}`.trim()
+  return formatUnit(meta, value.toLocaleString('en-US', {
+    minimumFractionDigits: meta.decimals, maximumFractionDigits: meta.decimals,
+  }))
 }
 
 // The line and dots are built once from observations. Scrubbing only moves the guides.
