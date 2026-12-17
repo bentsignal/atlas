@@ -153,8 +153,12 @@ features are matched through `gwByIso3`), so no crosswalk is needed.
 - `years[Y][entity]` = list of `[conflictIndex, level]`; level `2` = war (≥ 1,000 battle deaths that year, or a COW war),
   `1` = minor armed conflict (25–999 battle deaths, UCDP only, so only from 1946). Entities absent from a year were not
   recorded in any conflict that year.
-- Sources: Correlates of War (inter-, intra-, extra-state wars) for 1900–1945; UCDP/PRIO Armed Conflict Dataset for
-  1946+. A country counts when it is a primary or secondary warring party, not merely the location.
+- Sources: UCDP/PRIO Armed Conflict Dataset for 1946+ (published). Correlates of War for 1900–1945 is built only
+  locally (`CHRONOGLOBE_INCLUDE_COW=1`) until COW grants redistribution permission, so the published file starts at 1946
+  and the app must treat years before `startYear` as no data (gray), never as peace.
+- A country counts when it is a primary warring party at the conflict's intensity. Secondary parties count at the
+  conflict's intensity in interstate conflicts, as level 1 in internationalized civil conflicts, and not at all when
+  10+ states are secondary on one side (UN missions, large coalitions). Not merely being the location.
 - In the app, the conflict layer is a metric with `"kind": "conflict"` in `metrics/index.json`: polygons are colored
   by the highest level that year using the shared ramp (no conflict = good end, minor = middle, war = bad end), gray
   only where the year has no border data.
