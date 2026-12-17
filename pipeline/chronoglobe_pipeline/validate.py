@@ -125,6 +125,9 @@ def validate() -> None:
                 raise ValueError(f"Label outside {entity_id}")
         print(f"Validated {snapshot['id']}: {len(data['features'])} features")
 
+    from .sovereignty import validate_sovereignty
+    validate_sovereignty(json.loads((OUTPUT / "sovereignty.json").read_bytes()))
+
     metrics = OUTPUT / "metrics"
     entries = json.loads((metrics / "index.json").read_bytes())["metrics"]
     if (OUTPUT / "conflicts.json").exists() and entries[-1]["id"] != "war":
@@ -140,12 +143,21 @@ def validate() -> None:
             continue
         if entry.get("kind", "numeric") != "numeric" or data["id"] != entry["id"]:
             raise ValueError(f"Index mismatch for {entry['id']}")
+        if entry["source"]["name"] == "Gapminder":
+            from .metrics import METRICS, Gapminder
+
+            source = next(metric.source for metric in METRICS if metric.id == entry["id"])
+            if (not isinstance(source, Gapminder) or data["endYear"] != source.through
+                    or entry["tolerance"] != 0 or None in data["world"]):
+                raise ValueError(f"Invalid Gapminder coverage for {entry['id']}")
         length = data["endYear"] - data["startYear"] + 1
         if any(not ISO3.fullmatch(code) for code in data["values"]):
             raise ValueError(f"Invalid country code for {entry['id']}")
         for code, series in {"world": data["world"], **data["values"]}.items():
             if len(series) != length or any(v is not None and not isfinite(v) for v in series):
                 raise ValueError(f"Invalid series for {entry['id']} / {code}")
+            if entry["unit"] == "%" and any(v is not None and not 0 <= v <= 100 for v in series):
+                raise ValueError(f"Invalid percentage for {entry['id']} / {code}")
         print(f"Validated {entry['id']}: {len(data['values'])} countries, {length} years")
 
 

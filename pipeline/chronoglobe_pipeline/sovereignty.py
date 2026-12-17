@@ -1,0 +1,457 @@
+"""July 1 sovereignty, reviewed flag periods and licensed Commons images."""
+
+import csv
+import json
+import re
+import subprocess
+import sys
+from collections import Counter, defaultdict
+from hashlib import sha1, sha256
+from html import escape, unescape
+from io import BytesIO
+from itertools import batched
+from pathlib import Path
+from time import sleep
+from urllib.error import HTTPError
+from urllib.parse import unquote, urlencode
+from urllib.request import Request, urlopen
+
+from .borders import CSHAPES, MODERN
+from .conflicts import ISO_BY_GW
+from .files import OUTPUT, RAW, ROOT, write_json
+
+START, END = CSHAPES["from"], 2024
+FLAGS = OUTPUT / "flags"
+
+
+def table(name):
+    path = Path(__file__).with_name(f"sovereignty_{name}.csv")
+    with path.open(encoding="utf-8", newline="") as f:
+        return list(csv.DictReader(f))
+
+
+def flag_candidates():
+    """Refresh source statements for manual review without changing the table."""
+    from .wikidata import query, table as wikidata_table
+
+    sparql = """
+    SELECT ?item ?flag ?start ?end WHERE {
+      VALUES ?item { ITEMS }
+      { ?item p:P41 ?statement . ?statement ps:P41 ?flag }
+      UNION {
+        # North Korea's country item now gives only a post-coverage design.
+        VALUES ?item { wd:Q103064 }
+        ?item p:P18 ?statement . ?statement ps:P18 ?flag
+      }
+      ?statement wikibase:rank ?rank .
+      FILTER(?rank != wikibase:DeprecatedRank)
+      OPTIONAL { ?statement pq:P580 ?start }
+      OPTIONAL { ?statement pq:P582 ?end }
+    }
+    """
+    items = {r["qid"] for r in table("flags")} | {r["qid"] for r in wikidata_table("states")}
+    found = set()
+    for group in batched(sorted(items), 60):
+        for r in query(sparql.replace("ITEMS", " ".join("wd:" + q for q in group))):
+            name = unquote(r["flag"].split("FilePath/")[-1])
+            found.add((r["item"], name))
+            print(r["item"], r.get("start", "")[:10], r.get("end", "")[:10], name)
+    for r in table("flags"):
+        if (r["qid"], r["file"]) not in found:
+            print(f"Review changed statement: {r}")
+
+
+def cached(url):
+    path = RAW / ("flag-" + sha256(url.encode()).hexdigest())
+    if not path.exists():
+        RAW.mkdir(parents=True, exist_ok=True)
+        request = Request(url, headers={
+            "User-Agent": "Chronoglobe/0.1 (https://github.com/bentsignal/chronoglobe)",
+        })
+        for attempt in range(4):
+            try:
+                with urlopen(request, timeout=60) as response:
+                    content = response.read()
+                path.write_bytes(content)
+                break
+            except HTTPError as exc:
+                if attempt == 3 or exc.code not in (429, 502, 503, 504):
+                    raise
+                delay = exc.headers.get("Retry-After", "")
+                sleep(int(delay) if delay.isdigit() else 15 * (attempt + 1))
+    return path.read_bytes()
+
+
+def metadata(names):
+    result = {}
+    for group in batched(sorted(set(names)), 25):
+        url = "https://commons.wikimedia.org/w/api.php?" + urlencode({
+            "action": "query", "format": "json", "prop": "imageinfo", "redirects": 1,
+            "iiprop": "extmetadata|url|size|sha1", "iiurlwidth": 64,
+            "iiextmetadatafilter": "LicenseShortName|LicenseUrl|Artist|Copyrighted|License",
+            "titles": "|".join("File:" + name for name in group),
+        })
+        data = json.loads(cached(url))["query"]
+        pages = {p["title"]: p for p in data["pages"].values()}
+        redirects = {r["from"]: r["to"] for key in ("normalized", "redirects") for r in data.get(key, [])}
+        for name in group:
+            title = "File:" + name
+            for _ in range(3):
+                title = redirects.get(title, title)
+            result[name] = pages[title].get("imageinfo", [{}])[0]
+    return result
+
+
+def field(info, key):
+    return info.get("extmetadata", {}).get(key, {}).get("value", "")
+
+
+def allowed(info):
+    license = field(info, "LicenseShortName")
+    return license in ("Public domain", "CC0") or bool(re.fullmatch(r"CC BY (?:[1-4]\.0|2\.5)", license))
+
+
+def image(info):
+    svg = info["size"] < 20_000
+    url = info["url" if svg else "thumburl"].partition("?")[0]
+    content = cached(url)
+    if svg:
+        if sha1(content).hexdigest() != info["sha1"]:
+            raise ValueError(f"Commons revision changed since license review: {url}")
+        if re.search(rb"""<(?:script|foreignObject)|\son[a-z]+\s*=|(?:href|src)\s*=\s*["'](?!#)|<!ENTITY""",
+                     content, re.I):
+            raise ValueError(f"Unexpected active or external content: {url}")
+        return "svg", content
+    if not content.startswith(b"\x89PNG\r\n\x1a\n"):
+        raise ValueError(f"Expected a PNG thumbnail for {url}")
+    return "png", content
+
+
+# Natural Earth ADM0 sovereignty groups. Free association (NIU, COK) does not
+# imply administration by NZ. Keep separate de facto units separate.
+MODERN_GROUPS = {
+    "USA": "MNP VIR GUM ASM PRI",
+    "GBR": "SGS IOT SHN PCN AIA FLK CYM BMU VGB TCA MSR JEY GGY IMN",
+    "NLD": "ABW CUW SXM",
+    "FRA": "SPM WLF MAF BLM PYF NCL ATF",
+    "FIN": "ALA",
+    "DNK": "GRL FRO",
+    "CHN": "MAC HKG",
+    "AUS": "AUS-IOA HMD NFK AUS-ATC",
+}
+UNASSIGNED = {"iso:ESH": "Western Sahara disputed", "iso:KAS": "Siachen Glacier disputed"}
+GW = {"iso:" + iso: str(code) for code, iso in ISO_BY_GW.items()}
+
+
+def code(key):
+    """Share colors and flag history across the 2019/20 border change."""
+    return GW.get(key, key.split(":")[1])
+
+
+def borders():
+    active = {year: {} for year in range(START, END + 1)}
+    features = []
+    for snapshot in (CSHAPES, MODERN):
+        path = OUTPUT / "borders" / snapshot["file"]
+        for f in json.loads(path.read_bytes())["features"]:
+            p = f["properties"]
+            key = p.get("entity", p["id"])
+            first = p.get("from", snapshot["from"])
+            last = min(END, p.get("to", snapshot["to"]))
+            features.append((key, first, last, f["geometry"]))
+            for year in range(first, last + 1):
+                active[year][key] = p
+    return active, features
+
+
+# Independent GW states that a reviewed owner row may still assign: pre-1932
+# British dominions, whose foreign policy and war declarations London held.
+DOMINIONS = {"gw:20", "gw:900", "gw:920", "gw:560"}
+
+
+def ownership(active, report=False):
+    owners = defaultdict(list)
+    reviewed = {}
+    unknown = []
+    for row in table("owners"):
+        key = "gw:" + row["gwcode"]
+        owner = "gw:" + row["owner_gwcode"] if row["owner_gwcode"] else None
+        first, last = int(row["from"]), int(row["to"])
+        if not row["note"].strip() or not START <= first <= last <= CSHAPES["to"]:
+            raise ValueError(f"Invalid owner review {row}")
+        for y in range(first, last + 1):
+            status = active[y].get(key, {}).get("status")
+            if (y, key) in reviewed or not (status == "dependency" or (key in DOMINIONS and status)):
+                raise ValueError(f"Overlapping or inactive dependency {key} in {y}")
+            reviewed[y, key] = owner
+        if not owner:
+            unknown.append(f"{key} {first}-{last} {row['note']}")
+
+    # A dominion's own dependencies (e.g. Papua under Australia) go to its owner.
+    for (y, key), owner in reviewed.items():
+        if owner in DOMINIONS and (y, owner) in reviewed:
+            reviewed[y, key] = reviewed[y, owner]
+    for (y, key), owner in sorted(reviewed.items(), key=lambda item: (item[0][1], item[0][0])):
+        spans = owners[key]
+        if not owner:
+            continue
+        if spans and spans[-1][1] == y - 1 and spans[-1][2] == owner:
+            spans[-1][1] = y
+        else:
+            spans.append([y, y, owner])
+
+    for owner, group in MODERN_GROUPS.items():
+        for territory in group.split():
+            key = "iso:" + territory
+            owners[key].append([MODERN["from"], END, "iso:" + owner])
+            for y in range(MODERN["from"], END + 1):
+                if key not in active[y] or (y, key) in reviewed:
+                    raise ValueError(f"Invalid modern dependency {key}")
+                reviewed[y, key] = "iso:" + owner
+    unknown.extend(f"{key} {MODERN['from']}-{END} {note}" for key, note in UNASSIGNED.items())
+
+    states, controllers = {}, {}
+    versions = set()
+    for y, entities in active.items():
+        for key, p in entities.items():
+            if p.get("status") == "dependency":
+                versions.add(p["id"])
+                if (y, key) not in reviewed:
+                    raise ValueError(f"Missing dependency review {key} in {y}")
+            owner = reviewed.get((y, key), None if key in UNASSIGNED else key)
+            if owner and (owner not in entities or (y, owner) in reviewed or owner in UNASSIGNED):
+                raise ValueError(f"Invalid sovereign {owner} for {key} in {y}")
+            controllers[y, key] = owner
+            if key == owner:
+                states[key] = p.get("names", [[y, p["name"]]])[-1][1]
+    if report:
+        print(f"{len(versions)} dependency versions reviewed. Unknown:")
+        print("\n".join(unknown))
+    return {k: sorted(v) for k, v in sorted(owners.items())}, controllers, states
+
+
+# Fixed major powers. Germany's separate GW codes retain a common color.
+MAJOR = {
+    "200": "#e76c86", "220": "#548ee8", "230": "#f0c448", "235": "#31ada4",
+    "210": "#f28a3c", "211": "#ab81dc", "325": "#98c555", "255": "#65cadf",
+    "260": "#65cadf", "740": "#df96d6", "2": "#7570c8", "365": "#b24d37",
+    "640": "#478964", "710": "#c99a51",
+}
+PALETTE = (
+    "#658bce", "#be6d65", "#cda75d", "#86ad77", "#a478c2", "#59b0ab",
+    "#bd7398", "#7d75ae", "#6e9cae", "#d19269", "#95afce", "#a6aa62",
+    "#ca9bb6", "#64b786", "#b88860", "#52857b", "#7d93bd", "#8a6991",
+)
+
+
+def colors(features, controllers, states):
+    from shapely import STRtree
+    from shapely.geometry import shape
+
+    # A pair is adjacent if its polygons touch in at least one shared year.
+    # Include overseas territories and retain the assignment across years.
+    neighbors = {code(k): set() for k in states}
+    tree = STRtree([shape(g) for _, _, _, g in features])
+    for i, (a, start, end, _) in enumerate(features):
+        for j in tree.query(tree.geometries[i], predicate="intersects"):
+            if j >= i:
+                continue
+            b, first, last, _ = features[j]
+            for y in range(max(first, start), min(last, end) + 1):
+                x, z = controllers[y, a], controllers[y, b]
+                if x and z and x != z:
+                    neighbors[code(x)].add(code(z))
+                    neighbors[code(z)].add(code(x))
+
+    rgb = {c: bytes.fromhex(c[1:]) for c in (*PALETTE, *MAJOR.values())}
+    result = dict(MAJOR)
+    used = Counter()
+    for k in sorted(neighbors, key=lambda key: (-len(neighbors[key]), key)):
+        if k in result:
+            continue
+        nearby = [rgb[result[n]] for n in neighbors[k] if n in result]
+
+        def score(c):
+            distances = [sum((x - y) ** 2 for x, y in zip(rgb[c], other)) for other in nearby]
+            return min(distances, default=0), -used[c]
+
+        result[k] = max(PALETTE, key=score)
+        used[result[k]] += 1
+    return result
+
+
+def resize_thumbnails():
+    """Commons rounds 64px requests up to 120px. Area-average in premultiplied RGBA."""
+    import numpy as np
+    import png
+
+    def weights(src, dst):
+        edges = np.linspace(0, src, dst + 1)[:, None]
+        starts = np.arange(src)
+        ends = np.minimum(edges[1:], starts + 1)
+        return np.maximum(0, ends - np.maximum(edges[:-1], starts)) * dst / src
+
+    for name in json.load(sys.stdin):
+        path = FLAGS / name
+        width, height, pixels, _ = png.Reader(bytes=path.read_bytes()).asRGBA8()
+        rgba = np.array(list(pixels), dtype=float).reshape(height, width, 4)
+        rgba[:, :, :3] *= rgba[:, :, 3:]
+        h = round(64 * height / width)
+        reduced = np.einsum("ij,jkc,lk->ilc", weights(height, h), rgba, weights(width, 64), optimize=True)
+        reduced[:, :, :3] /= np.maximum(1e-9, reduced[:, :, 3:])
+        out = BytesIO()
+        png.Writer(64, h, alpha=True, greyscale=False).write(out, reduced.round().astype("uint8").reshape(h, -1))
+        path.write_bytes(out.getvalue())
+
+
+def flag_stem(row):
+    prefix = "gw" if row["gwcode"].isdigit() else "iso"
+    return f"{prefix}{row['gwcode']}-{row['from']}"
+
+
+def flag_files(rows):
+    FLAGS.mkdir(parents=True, exist_ok=True)
+    files = metadata(r["file"] for r in rows)
+    paths, skipped, thumbnails = {}, Counter(), []
+    credits = [
+        "# Sovereign flags", "",
+        "Wikimedia Commons contributors. SVG originals and PNG thumbnails resized to 64 pixels wide.",
+        "Dates and file selection come from Wikidata (CC0) and the pipeline review table.", "",
+        "| Local file | Commons source | Author | License |", "|---|---|---|---|",
+    ]
+    for r in rows:
+        name = r["file"]
+        if name in paths:
+            continue
+        info = files[name]
+        license = field(info, "LicenseShortName") or "missing license"
+        if not allowed(info):
+            skipped[license] += 1
+            print(f"Skip {name} ({license})")
+            paths[name] = None
+            continue
+        ext, content = image(info)
+        filename = f"{flag_stem(r)}.{ext}"
+        paths[name] = "flags/" + filename
+        (FLAGS / filename).write_bytes(content)
+        if ext == "png":
+            thumbnails.append(filename)
+        artist = unescape(re.sub("<[^>]+>", "", field(info, "Artist")))
+        author = escape(" ".join(artist.split())).replace("|", "&#124;") or "Unspecified"
+        link = field(info, "LicenseUrl")
+        if link:
+            license = f"[{license}]({link})"
+        source = f"[{name}](<{info['descriptionurl']}>)"
+        credits.append(f"| {filename} | {source} | {author} | {license} |")
+    if thumbnails:
+        # Keep the pure Python PNG codec local to this optional build step.
+        subprocess.run(["uv", "run", "--with", "pypng==0.20220715.0",
+                        "python", "-m", "chronoglobe_pipeline.sovereignty"],
+                       input=json.dumps(thumbnails).encode(), check=True, cwd=ROOT / "pipeline")
+    (FLAGS / "ATTRIBUTION.md").write_text("\n".join(credits) + "\n", encoding="utf-8")
+    print(f"Flags: {len(files) - skipped.total()} files ({len(thumbnails)} PNG), skipped {dict(skipped)}")
+    return paths
+
+
+def flag_history(rows, paths, controllers, states):
+    by_year = {}
+    for r in rows:
+        first, last = int(r["from"]), int(r["to"])
+        k = r["gwcode"]
+        if not START <= first <= last <= END or not re.fullmatch(r"Q\d+", r["qid"]):
+            raise ValueError(f"Invalid flag period {r}")
+        for y in range(first, last + 1):
+            entity = "gw:" + k if y < MODERN["from"] else "iso:" + (ISO_BY_GW[int(k)] if k.isdigit() else k)
+            if entity in DOMINIONS and controllers.get((y, entity)) != entity:
+                continue  # Flag rows also cover dominion years, shown under the owner's flag.
+            if controllers.get((y, entity)) != entity or (y, entity) in by_year:
+                raise ValueError(f"Overlapping or inactive flag {r} in {y}")
+            by_year[y, entity] = paths[r["file"]]
+
+    history = {key: [] for key in states}
+    for (year, key), owner in controllers.items():
+        if key != owner:
+            continue
+        periods = history[key]
+        path = by_year.get((year, key))
+        # An explicit gap prevents the previous flag persisting into a period
+        # without an eligible file. Leading gaps need no marker.
+        if path != (periods[-1][1] if periods else None):
+            periods.append([year, path])
+    return history
+
+
+def report_areas(active, controllers):
+    for year in (1900, 1920, 1938, 1950, 1960, 1970):
+        area = Counter()
+        for key, p in active[year].items():
+            area[controllers[year, key]] += p["areaKm2"]
+        total = area.total()
+        print(f"{year} mapped {total:,} km², UK {area['gw:200']/total:.3%}, France {area['gw:220']/total:.3%}")
+        if year in (1920, 1960):
+            for k, size in [(k, v) for k, v in area.most_common() if k][:8]:
+                p = active[year][k]
+                name = next((n for y, n in reversed(p.get("names", [])) if y <= year), p["name"])
+                print(f"  {name} {size:,} km² ({size/total:.3%})")
+
+
+def validate_sovereignty(data):
+    active, features = borders()
+    owners, controllers, states = ownership(active)
+    if (data["startYear"], data["endYear"]) != (START, END) or data["owners"] != owners:
+        raise ValueError("Sovereignty dates or owners disagree with the review")
+    if data["states"].keys() != states.keys():
+        raise ValueError("Missing or unexpected sovereign states")
+    palette = colors(features, controllers, states)
+    credits = (FLAGS / "ATTRIBUTION.md").read_text(encoding="utf-8")
+    rows = table("flags")
+    paths = {}
+    for r in rows:
+        name = r["file"]
+        if name in paths:
+            continue
+        paths[name] = None
+        for ext in ("svg", "png"):
+            file = FLAGS / f"{flag_stem(r)}.{ext}"
+            if not file.is_file():
+                continue
+            if paths[name] or f"| {file.name} | [{name}]" not in credits:
+                raise ValueError(f"Duplicate or unattributed flag {file.name}")
+            if ext == "png" and int.from_bytes(file.read_bytes()[16:20]) != 64:
+                raise ValueError(f"Expected 64px thumbnail {file.name}")
+            if ext == "svg" and file.stat().st_size >= 20_000:
+                raise ValueError(f"Oversized SVG {file.name}")
+            paths[name] = "flags/" + file.name
+    flags = flag_history(rows, paths, controllers, states)
+    for k, state in data["states"].items():
+        if state["name"] != states[k] or state["color"] != palette[code(k)]:
+            raise ValueError(f"Invalid sovereign {k}")
+        if state["flags"] != flags[k]:
+            raise ValueError(f"Missing flag or incorrect flag history for {k}")
+    assets = {path for path in paths.values() if path}
+    if assets != {"flags/" + p.name for p in FLAGS.iterdir() if p.suffix in (".svg", ".png")}:
+        raise ValueError("Unreferenced flag files. Review obsolete assets before publishing.")
+    size = sum((OUTPUT / path).stat().st_size for path in assets)
+    if not assets or size >= 3_000_000:
+        raise ValueError(f"Unexpected flag size {size}")
+    print(f"Validated sovereignty: {len(states)} state keys, {len(assets)} flags ({size:,} bytes)")
+
+
+def build():
+    active, features = borders()
+    owners, controllers, states = ownership(active, report=True)
+    report_areas(active, controllers)
+    palette = colors(features, controllers, states)
+    rows = table("flags")
+    flags = flag_history(rows, flag_files(rows), controllers, states)
+    data = {
+        "startYear": START, "endYear": END,
+        "states": {k: {"name": states[k], "color": palette[code(k)], "flags": flags[k]} for k in sorted(states)},
+        "owners": owners,
+    }
+    validate_sovereignty(data)
+    write_json(OUTPUT / "sovereignty.json", data)
+
+
+if __name__ == "__main__":
+    resize_thumbnails()

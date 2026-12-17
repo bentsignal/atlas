@@ -7,6 +7,7 @@ uv manages Python 3.13 and the Python dependencies.
 | Step | Result |
 | --- | --- |
 | `borders` | Writes Natural Earth countries except Antarctica to `public/data/borders/ne-modern.geojson` for 2020 onward. |
+| `sovereignty` | After both border steps, writes `public/data/sovereignty.json`, licensed flag files and attribution. Reports unknown periods, mapped land shares and skipped licenses. |
 | `cshapes` | Writes July 1 borders for 1900–2019 to `public/data/borders/cshapes.geojson`. Reports border changes, status counts, unmatched GW codes, mixed cases, spot checks, and any area weighting due to missing OWID population data. |
 | `metrics` | Writes published Gapminder and OWID series to `public/data/metrics/<id>.json` and metadata to `public/data/metrics/index.json`. Missing years stay null. |
 | `conflicts` | Writes annual state participation for 1900–2024 to `public/data/conflicts.json`. Reports code mappings, unmatched parties, war spot checks and distinct participants by decade. |
@@ -29,6 +30,65 @@ the original boundaries before mapshaper simplifies the geometry for display.
 Replace `all` with a step name to run it alone. Downloads are cached under
 `data/raw/` at the repository root. Remove a cached file to refresh it on
 the next build. Refresh each OWID CSV and its metadata together.
+
+## Sovereignty
+
+Run `uv run python -m chronoglobe_pipeline sovereignty` after both border steps.
+Run `uv run python -m chronoglobe_pipeline validate` for an offline check.
+
+[Owner review](chronoglobe_pipeline/sovereignty_owners.csv) covers every July 1
+that the displayed CShapes polygons mark as a dependency. The matching
+[CShapes R archive](https://icr.ethz.ch/data/cshapes/cshapes_2.0.tar.gz) includes
+`inst/extdata/cshapes_2_gw.topojson.xz`. Join its `gwcode` and inclusive
+`start`/`end` dates to those polygons and inspect `owner` and `status`. The
+GeoJSON distribution omits these fields. COLDAT v3 dyads in the notes corroborate
+the colonial power for at least part of an interval. Its national units and
+year-only dates cannot distinguish every occupation, partition or mandate.
+See [sources](../docs/DATA_SOURCES.md) for the three date corrections.
+
+- One power per polygon, including the mandatory power for mandates. Joint
+  occupations use the CShapes proxy in the notes. Britain represents the
+  Anglo-Egyptian condominium. New Hebrides has no historical polygon here.
+- This tracks the source's political units, with one exception: Canada,
+  Australia, New Zealand and South Africa count as British until 1931 (Statute
+  of Westminster), because London held their foreign policy and declared war for
+  them. `DOMINIONS` in `sovereignty.py` lists the only independent GW states an
+  owner row may assign; their own dependencies pass to Britain for those years,
+  and their flags start in 1932. Shares divide the controller's
+  summed `areaKm2` by all mapped area that year, including unassigned polygons.
+  Coverage varies and excludes Antarctica. Front lines, every temporary occupation
+  and legal recognition are outside the scope of this series.
+- A blank owner is deliberate. Danzig (1919–1938) has no single sovereign,
+  Morocco (1904–1911) has no identified external power, and the Mali Federation
+  (1960) lacks a matching sovereign polygon. Never infer an owner for these years.
+- For 2020–2024 the reviewed Natural Earth groups use separate feature IDs.
+  Western Sahara and Siachen Glacier remain unassigned. Cook Islands and Niue
+  are self-governing in free association. Separately drawn Palestine, Somaliland
+  and Northern Cyprus retain their own keys.
+- Major powers have fixed colors. For the others, build one graph of states
+  whose polygons touch during overlapping years, including dependencies.
+  In descending degree order maximize distance to the nearest assigned neighbor
+  in RGB, preferring less-used colors on ties. GW and ISO counterparts share colors.
+
+[Flag review](chronoglobe_pipeline/sovereignty_flags.csv) lists inclusive July
+years, Wikidata item and Commons filename. Modern state items use Natural Earth's
+`WIKIDATAID` and the GW/ISO crosswalk. Historical items reuse the reviewed
+Wikidata state table and add predecessor or successor items where necessary.
+To check P41 statements and P580/P582 dates, run
+`uv run python -c "from chronoglobe_pipeline.sovereignty import flag_candidates; flag_candidates()"`.
+Review conflicting variants and undated statements against flag inception
+(P163/P571) and the displayed polity's dates. The 1948–2026 North Korean
+design uses P18 on the flag item because the country item only gives a later
+design. Unknown periods stay blank, including Austria-Hungary without a single
+reviewed P41 flag. A null transition stops an earlier flag carrying forward.
+
+The build checks Commons `imageinfo` metadata in batches. Only public domain,
+CC0 and CC BY are eligible. SVGs under 20,000 bytes retain their original
+content. For larger files Commons rounds a 64-pixel thumbnail request up to
+120 pixels. A separate `uv run --with pypng` step resizes those PNGs to 64
+pixels wide. Repeated designs share one file. Refresh the `data/raw/flag-*`
+cache together and review skipped licenses and [attribution](../public/data/flags/ATTRIBUTION.md)
+before publishing. The app makes no requests to Wikimedia.
 
 ## Metrics
 

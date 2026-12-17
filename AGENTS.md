@@ -93,6 +93,30 @@ decades of border changes without duplicating unchanged geometry. Feature `prope
 | `areaKm2` | number | For label priority (bigger first) and filtering tiny islands at low zoom. |
 | `status` | string, optional | `"independent"`, `"dependency"`, etc., when the source says so. |
 
+### Sovereignty (`public/data/sovereignty.json`)
+
+Run `uv run python -m chronoglobe_pipeline sovereignty` after both border steps.
+Use July 1 and the active border key (`entity ?? id`) within the inclusive coverage years.
+
+```json
+{
+  "startYear": 1900, "endYear": 2024,
+  "states": {
+    "gw:200": {"name": "United Kingdom", "color": "#e76c86", "flags": [[1900, "flags/gw200-1900.svg"]]}
+  },
+  "owners": {"gw:750": [[1900, 1947, "gw:200"]], "iso:GRL": [[2020, 2024, "iso:DNK"]]}
+}
+```
+
+- Each `owners[key]` entry is `[from, to, controller]` inclusive. Resolve this first. Without a matching
+  entry a CShapes dependency is unknown. Otherwise use the feature's own key if present in `states`.
+  Missing controllers and years outside coverage are gray. Never infer control from statistical members.
+- Use the controller's active border name for that year, with `states[key].name` as fallback. Colors identify
+  controllers and stay stable across the GW/ISO switch. They carry no value judgment.
+- Use the last flag entry at or before the year. Paths are relative to `public/data/`. No entry or a
+  `null` path means hide the flag until the next entry. See `flags/ATTRIBUTION.md` for file credits.
+- See `pipeline/README.md` for review tables, unassigned territories and dominion treatment.
+
 ### Metrics
 
 `public/data/metrics/index.json`

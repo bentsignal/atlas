@@ -1,7 +1,7 @@
 import argparse
 import sys
 
-from . import borders, conflicts, cshapes, metrics
+from . import borders, conflicts, cshapes, metrics, sovereignty
 from .validate import validate
 
 
@@ -10,12 +10,14 @@ def main() -> None:
     if sys.platform == "win32" and not sys.stdout.isatty():
         sys.stdout.reconfigure(encoding="utf-8")
     parser = argparse.ArgumentParser(description="Build or validate Chronoglobe data")
-    parser.add_argument("step", choices=("borders", "cshapes", "metrics", "conflicts", "all", "validate"))
+    parser.add_argument("step", choices=("borders", "cshapes", "sovereignty", "metrics", "conflicts", "all", "validate"))
     step = parser.parse_args().step
     if step in ("borders", "all"):
         borders.build()
     if step in ("cshapes", "all"):
         cshapes.build()
+    if step in ("sovereignty", "all"):
+        sovereignty.build()
     if step in ("conflicts", "all"):
         conflicts.build()
     if step in ("metrics", "all"):
