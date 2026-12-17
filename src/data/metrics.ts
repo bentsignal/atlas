@@ -46,6 +46,7 @@ export interface PolygonValue {
   years: number[]
   approx: boolean
   composite: boolean
+  contributors: number
   coverage: number
 }
 
@@ -72,6 +73,7 @@ export function polygonValue(
     years,
     approx: years.some(y => y !== year),
     composite: contributors > 1,
+    contributors,
     coverage,
   }
 }

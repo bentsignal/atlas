@@ -86,14 +86,14 @@ function hit(event: MapLayerMouseEvent): CountryHit | null {
   return typeof id === 'string' ? { id, lngLat: event.lngLat } : null
 }
 
-type HoverListener = (country: CountryHit | null) => void
+type CountryListener = (country: CountryHit | null) => void
 
 export class Countries {
   private data = EMPTY
   private selected?: BorderSnapshot
   private pending = Promise.resolve()
   private hovered?: string
-  private hoverListeners = new Set<HoverListener>()
+  private hoverListeners = new Set<CountryListener>()
 
   constructor(private map: Map, private snapshots: BorderSnapshot[]) {
     addLayers(map)
@@ -143,15 +143,15 @@ export class Countries {
     this.map.setFeatureState({ source: SOURCE, id }, { color })
   }
 
-  onClick(listener: (country: CountryHit) => void) {
-    const subscription = this.map.on('click', FILL, event => {
-      const country = hit(event)
-      if (country) listener(country)
+  onClick(listener: CountryListener) {
+    const subscription = this.map.on('click', event => {
+      const id = this.map.queryRenderedFeatures(event.point, { layers: [FILL] })[0]?.id
+      listener(typeof id === 'string' ? { id, lngLat: event.lngLat } : null)
     })
     return () => subscription.unsubscribe()
   }
 
-  onHover(listener: HoverListener) {
+  onHover(listener: CountryListener) {
     this.hoverListeners.add(listener)
     return () => this.hoverListeners.delete(listener)
   }

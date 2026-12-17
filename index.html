@@ -9,6 +9,28 @@
   </head>
   <body>
     <main id="map" aria-label="World map"></main>
+    <section id="legend" aria-label="Metric" hidden>
+      <div id="picker">
+        <button type="button" id="metric-title" aria-expanded="false" aria-controls="metric-options">
+          <span></span>
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 6 5 5 5-5" /></svg>
+        </button>
+        <div id="metric-options" hidden></div>
+      </div>
+      <div class="direction"><span>worse</span><span>better</span></div>
+      <div class="gradient"></div>
+      <div class="domain"></div>
+      <div class="missing"><span class="chip"></span>No data</div>
+      <div class="world"></div>
+      <div class="trend"></div>
+      <div class="source">Source: <a target="_blank" rel="noopener"></a></div>
+    </section>
+    <div id="tooltip" role="tooltip" hidden>
+      <div class="country"></div>
+      <div class="reading"><span class="chip"></span><span class="value"></span></div>
+      <div class="notes"></div>
+      <div class="trend"></div>
+    </div>
     <section id="timeline" aria-label="Timeline" hidden>
       <div class="year" aria-hidden="true"></div>
       <button type="button" aria-label="Play" aria-keyshortcuts="Space">

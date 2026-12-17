@@ -1,6 +1,7 @@
 import { MIN_YEAR } from '../config'
 
 function addTicks(track: HTMLElement, max: number) {
+  track.replaceChildren()
   const span = max - MIN_YEAR
   if (!span) return
   const labels = new Map<number, HTMLElement>()
@@ -11,14 +12,16 @@ function addTicks(track: HTMLElement, max: number) {
     if (year % 20 === 0) labels.set(year, tick)
   }
 
-  new ResizeObserver(([entry]) => {
+  const observer = new ResizeObserver(([entry]) => {
     const spacing = entry.contentRect.width * 20 / span
     const interval = 20 * Math.max(1, Math.ceil(44 / spacing))
     const first = Math.ceil(MIN_YEAR / 20) * 20
     for (const [year, tick] of labels) {
       tick.textContent = (year - first) % interval === 0 ? String(year) : ''
     }
-  }).observe(track)
+  })
+  observer.observe(track)
+  return observer
 }
 
 export function createTimeline(year: number, max: number, onChange: (year: number) => void) {
@@ -28,7 +31,8 @@ export function createTimeline(year: number, max: number, onChange: (year: numbe
   const slider = panel.querySelector('input')!
   slider.min = String(MIN_YEAR)
   slider.max = String(max)
-  addTicks(panel.querySelector<HTMLElement>('.ticks')!, max)
+  const ticks = panel.querySelector<HTMLElement>('.ticks')!
+  let observer = addTicks(ticks, max)
 
   let timer: number | undefined
   function pause() {
@@ -68,7 +72,8 @@ export function createTimeline(year: number, max: number, onChange: (year: numbe
   window.addEventListener('keydown', event => {
     if (event.ctrlKey || event.metaKey || event.altKey) return
     const target = event.target
-    if (target instanceof HTMLElement && (target.isContentEditable ||
+    if (target instanceof HTMLElement && (target.isContentEditable || target.closest('#metric-options') ||
+      (event.key === ' ' && target.matches('#metric-title')) ||
       target.matches('textarea, select, input:not([type=range])'))) return
 
     const step = event.shiftKey ? 10 : 1
@@ -88,4 +93,17 @@ export function createTimeline(year: number, max: number, onChange: (year: numbe
 
   render()
   panel.hidden = false
+
+  return function setMax(next: number) {
+    if (next !== max) {
+      max = next
+      slider.max = String(max)
+      observer?.disconnect()
+      observer = addTicks(ticks, max)
+      year = Math.min(year, max)
+      if (year === max) pause()
+      render()
+    }
+    return year
+  }
 }

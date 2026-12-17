@@ -40,6 +40,7 @@ body {
 }
 
 #projection:focus-visible,
+#legend :focus-visible,
 #timeline :focus-visible {
   outline: 2px solid #accff4;
   outline-offset: 3px;
@@ -74,24 +75,222 @@ body {
   filter: invert(1);
 }
 
+#timeline, #legend, #tooltip, #metric-options {
+  box-sizing: border-box;
+  border-radius: 20px;
+  background: #101c2be6;
+  color: #e2ebf4;
+  font-variant-numeric: tabular-nums;
+  box-shadow: 0 2px 14px #0003;
+}
+
+#legend {
+  position: fixed;
+  top: max(16px, env(safe-area-inset-top));
+  left: max(16px, env(safe-area-inset-left));
+  width: 280px;
+  padding: 0 15px 13px;
+  font-size: 11px;
+  line-height: 1.4;
+  color: #a9bed2;
+  z-index: 1;
+}
+
+#picker {
+  position: relative;
+}
+
+#picker button {
+  width: 100%;
+  cursor: pointer;
+  border: none;
+  background: transparent;
+  border-radius: 8px;
+  text-align: left;
+  color: #e2ebf4;
+  font: 500 14px/20px system-ui, sans-serif;
+}
+
+#metric-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 0 10px;
+  gap: 8px;
+}
+
+#metric-title span, #metric-options small {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+#metric-title svg {
+  flex: none;
+  width: 16px;
+  fill: none;
+  stroke: #a9bed2;
+  stroke-width: 1.5;
+}
+
+#metric-title:hover svg {
+  stroke: white;
+}
+
+#metric-title[aria-expanded="true"] svg {
+  transform: rotate(180deg);
+}
+
+#metric-options {
+  position: absolute;
+  inset: 100% -9px auto;
+  max-height: min(50vh, 360px);
+  overflow-y: auto;
+  padding: 6px;
+  border-radius: 12px;
+  border: 1px solid #c6ddf33b;
+  background: #142336;
+}
+
+#metric-options button {
+  padding: 8px;
+}
+
+#metric-options button:is(:hover, [aria-current="true"]) {
+  background: #c6ddf31a;
+}
+
+#metric-options small {
+  display: block;
+  color: #a9bed2;
+  font-weight: 400;
+}
+
+.direction, .domain {
+  display: flex;
+  justify-content: space-between;
+}
+
+.domain span {
+  flex: 1;
+}
+
+.domain span:nth-child(2) {
+  text-align: center;
+}
+
+.domain span:last-child {
+  text-align: right;
+}
+
+.gradient {
+  height: 7px;
+  margin: 4px 0;
+  border-radius: 4px;
+}
+
+.missing, .reading {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 5px;
+}
+
+.chip {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  flex: none;
+}
+
+.world {
+  border-top: 1px solid #c6ddf324;
+  margin-top: 11px;
+  padding-top: 10px;
+  color: #e2ebf4;
+  font-size: 13px;
+}
+
+.sparkline {
+  display: block;
+  margin-top: 8px;
+  width: 100%;
+  color: #d2e4f5;
+  fill: currentColor;
+}
+
+.source {
+  margin-top: 9px;
+}
+
+.source a {
+  color: inherit;
+  text-underline-offset: 2px;
+}
+
+#tooltip {
+  position: fixed;
+  pointer-events: none;
+  width: max-content;
+  max-width: min(240px, 100vw - 16px);
+  padding: 12px 14px;
+  border-radius: 14px;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.country {
+  font-weight: 500;
+  font-size: 14px;
+}
+
+.notes, .muted {
+  color: #a9bed2;
+}
+
+.notes:not(:empty) {
+  margin-top: 4px;
+  white-space: pre-line;
+  font-size: 11px;
+}
+
+#tooltip .sparkline {
+  width: 140px;
+}
+
+@media (max-width: 600px), (max-height: 500px) {
+  #legend {
+    padding-bottom: 12px;
+    border-radius: 16px;
+  }
+
+  #legend > :not(#picker, .gradient) {
+    display: none;
+  }
+
+  .gradient {
+    margin: 0;
+  }
+}
+
+@media (max-width: 600px) {
+  #legend {
+    width: calc(100% - 32px);
+  }
+}
+
 #timeline {
   position: fixed;
+  backdrop-filter: blur(10px);
   left: 50%;
   bottom: max(16px, env(safe-area-inset-bottom));
   transform: translateX(-50%);
-  box-sizing: border-box;
   /* Leave room for the expanded attribution beside the timeline. */
   width: min(720px, 100% - 700px);
   padding: 10px 24px 22px 14px;
   grid-template-columns: 40px 1fr;
   column-gap: 12px;
   align-items: center;
-  border-radius: 20px;
-  background: #101c2be6;
-  color: #e2ebf4;
-  font-variant-numeric: tabular-nums;
-  box-shadow: 0 2px 14px #0003;
-  backdrop-filter: blur(10px);
 }
 
 #timeline:not([hidden]) {

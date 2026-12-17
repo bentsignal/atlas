@@ -7,7 +7,9 @@ import { Choropleth } from './map/choropleth'
 import { Countries } from './map/countries'
 import { createMap, overviewZoom } from './map/map'
 import { initialProjection, initialSelection, saveProjection, syncHash } from './state'
+import { createLegend } from './ui/legend'
 import { createTimeline } from './ui/timeline'
+import { createTooltip } from './ui/tooltip'
 
 let projection = initialProjection()
 let selection: ReturnType<typeof initialSelection> | undefined
@@ -38,6 +40,7 @@ map.once('style.load', async () => {
   button.addEventListener('click', toggleProjection)
   window.addEventListener('keydown', event => {
     if (event.repeat || event.ctrlKey || event.metaKey || event.altKey) return
+    if (event.target instanceof Element && event.target.closest('#metric-options')) return
     if (event.key.toLowerCase() === 'p') toggleProjection()
   })
 
@@ -50,16 +53,27 @@ map.once('style.load', async () => {
   }
 
   try {
-    const state = initialSelection(await loadMetricIndex())
+    const metrics = await loadMetricIndex()
+    const state = initialSelection(metrics)
     selection = state
     const choropleth = new Choropleth(countries)
     const show = (year: number) => {
       state.year = year
       syncHash(year, state.meta.id, projection)
-      choropleth.show(state.meta, year).catch(error => console.warn('Metric unavailable.', error))
+      choropleth.show(state.meta, year).then(view => {
+        if (!view) return
+        updateLegend(view)
+        updateTooltip()
+      }).catch(error => console.warn('Metric unavailable.', error))
     }
+    const setMax = createTimeline(state.year, state.max, show)
+    const updateTooltip = createTooltip(map, countries, choropleth)
+    const updateLegend = createLegend(metrics, meta => {
+      state.meta = meta
+      state.max = Math.min(MAX_YEAR, meta.endYear)
+      show(setMax(state.max))
+    })
     show(state.year)
-    createTimeline(state.year, state.max, show)
   } catch (error) {
     console.warn('Metric index unavailable. Showing borders only.', error)
     await countries.setBorderYear(MAX_YEAR)

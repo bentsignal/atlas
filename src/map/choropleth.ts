@@ -3,8 +3,14 @@ import { loadMetric, polygonValue, type PolygonValue } from '../data/metrics'
 import type { MetricFile, MetricMeta } from '../data/types'
 import type { Countries } from './countries'
 
+export interface MetricView {
+  meta: MetricMeta
+  file: MetricFile
+  year: number
+}
+
 export class Choropleth {
-  current: { meta: MetricMeta; file: MetricFile; year: number } | null = null
+  current: MetricView | null = null
   private request = 0
   private values = new Map<string, PolygonValue>()
 
@@ -22,6 +28,7 @@ export class Choropleth {
       if (result) this.values.set(id, result)
       this.countries.setColor(id, result ? colorFor(meta, result.value) : null)
     }
+    return this.current
   }
 
   valueFor(featureId: string): PolygonValue | null {
