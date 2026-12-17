@@ -46,5 +46,5 @@ timeline with non-linear scale (more room for recent centuries).
 - [x] M2 — CShapes borders by year, dependency status, lifespans, period-correct names and renames
 - [x] M3 — 9 metrics (OWID, Gapminder, V-Dem, WHR) + War (Wikidata 1900–1945, UCDP/PRIO 1946+)
 - [x] Feedback round 1 — larger timeline, instant scrubbing (`pnpm perf`), playback speed and loop range, stars
-- [~] Sovereignty view — controller per territory and year with flags (data done, map mode in progress)
+- [x] Sovereignty view — controller per territory and year, ranked legend with flags
 - [ ] M4
