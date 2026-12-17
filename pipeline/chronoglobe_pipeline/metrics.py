@@ -46,13 +46,8 @@ METRICS = [
 ]
 
 
-def build_metric(metric: Metric) -> dict:
-    url = f"https://ourworldindata.org/grapher/{metric.slug}"
-    csv_path = download(url + ".csv" + QUERY, metric.slug + ".csv")
-    meta_path = download(url + ".metadata.json" + QUERY, metric.slug + ".metadata.json")
-    metadata = json.loads(meta_path.read_bytes())
-    column = metadata["columns"][metric.column]
-
+def observations_for(slug: str, column: str, start_year: int | None, decimals: int) -> dict:
+    csv_path = download(f"https://ourworldindata.org/grapher/{slug}.csv" + QUERY, slug + ".csv")
     observations: dict[str, dict[int, float]] = defaultdict(dict)
     with csv_path.open(encoding="utf-8-sig", newline="") as file:
         for row in csv.DictReader(file):
@@ -62,9 +57,17 @@ def build_metric(metric: Metric) -> dict:
             elif code != "OWID_WRL" and not ISO3.fullmatch(code):
                 continue
             year = int(row["year"])
-            if year >= metric.start_year and row[metric.column]:
-                observations[code][year] = round(float(row[metric.column]), metric.decimals)
+            if (start_year is None or year >= start_year) and row[column]:
+                observations[code][year] = round(float(row[column]), decimals)
+    return observations
 
+
+def build_metric(metric: Metric) -> dict:
+    url = f"https://ourworldindata.org/grapher/{metric.slug}"
+    observations = observations_for(metric.slug, metric.column, metric.start_year, metric.decimals)
+    meta_path = download(url + ".metadata.json" + QUERY, metric.slug + ".metadata.json")
+    metadata = json.loads(meta_path.read_bytes())
+    column = metadata["columns"][metric.column]
     end_year = max(max(series) for series in observations.values())
     years = range(metric.start_year, end_year + 1)
     world = observations.pop("OWID_WRL", {})

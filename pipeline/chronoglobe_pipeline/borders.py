@@ -1,5 +1,5 @@
 import json
-from collections import Counter
+from collections import Counter, defaultdict
 from itertools import pairwise
 from math import fsum, radians, sin
 
@@ -13,7 +13,15 @@ FILENAME = "ne_50m_admin_0_countries.geojson"
 URL = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/"
 # Breakaway areas Natural Earth draws separately but statistics report inside the parent country.
 MEMBER_OVERRIDES = {"SOL": "SOM", "CYN": "CYP"}
-SNAPSHOT = {"id": "ne-modern", "from": 1900, "to": 2100, "file": "ne-modern.geojson"}
+CSHAPES = {"id": "cshapes", "from": 1900, "to": 2019, "file": "cshapes.geojson"}
+MODERN = {"id": "ne-modern", "from": 2020, "to": 2100, "file": "ne-modern.geojson"}
+
+
+def write_snapshot(snapshot: dict, features: list[dict]) -> None:
+    folder = OUTPUT / "borders"
+    write_json(folder / snapshot["file"], {"type": "FeatureCollection", "features": features})
+    snapshots = [s for s in (CSHAPES, MODERN) if (folder / s["file"]).is_file()]
+    write_json(folder / "index.json", {"snapshots": snapshots})
 
 
 def country_code(properties: dict) -> str:
@@ -55,6 +63,10 @@ def polygon_parts(geometry):
             yield from polygon_parts(part)
 
 
+def total_area(geometry) -> float:
+    return sum(map(area_km2, polygon_parts(geometry)))
+
+
 def rounded_geometry(geometry):
     rounded = set_precision(geometry, 0.001, mode="pointwise")
     if rounded.is_valid and not rounded.is_empty:
@@ -68,40 +80,50 @@ def rounded_geometry(geometry):
     return result
 
 
-def build() -> None:
+def border_feature(properties: dict, geometry, area: float) -> dict:
+    geometry = rounded_geometry(geometry)
+    anchor = polylabel(max(polygon_parts(geometry), key=area_km2), tolerance=0.1)
+    return {
+        "type": "Feature",
+        "properties": {
+            **properties,
+            "labelLon": round(anchor.x, 2),
+            "labelLat": round(anchor.y, 2),
+            "areaKm2": round(area),
+        },
+        "geometry": mapping(geometry),
+    }
+
+
+def modern_countries():
     source = json.loads(download(URL + FILENAME, FILENAME).read_bytes())
-    countries = [
-        (country_code(feature["properties"]), feature)
-        for feature in source["features"]
-        if feature["properties"]["ADM0_A3"] != "ATA"
-    ]
-    counts = Counter(code for code, _ in countries)
-    features = []
-    for code, feature in countries:
+    for feature in source["features"]:
         props = feature["properties"]
+        if props["ADM0_A3"] != "ATA":
+            code = country_code(props)
+            yield code, MEMBER_OVERRIDES.get(code, code), props, shape(feature["geometry"])
+
+
+def build() -> None:
+    countries = list(modern_countries())
+    counts = Counter(code for code, _, _, _ in countries)
+    # Multiple Natural Earth features can report under one statistical code.
+    areas = defaultdict(float)
+    for _, iso3, _, geometry in countries:
+        areas[iso3] += total_area(geometry)
+    features = []
+    for code, iso3, props, original in countries:
         entity_id = f"iso:{code}"
         if counts[code] > 1:
             if props["ADM0_A3"] != code:
                 entity_id += f"-{props['ADM0_A3']}"
             print(f"Shared {code}: {props['NAME']} -> {entity_id}")
 
-        original = shape(feature["geometry"])
-        area = sum(map(area_km2, polygon_parts(original)))
-        geometry = rounded_geometry(original)
-        anchor = polylabel(max(polygon_parts(geometry), key=area_km2), tolerance=0.1)
-        features.append({
-            "type": "Feature",
-            "properties": {
-                "id": entity_id,
-                "name": props["NAME"],
-                "members": [{"iso3": MEMBER_OVERRIDES.get(code, code), "w": 1}],
-                "labelLon": round(anchor.x, 2),
-                "labelLat": round(anchor.y, 2),
-                "areaKm2": round(area),
-            },
-            "geometry": mapping(geometry),
-        })
+        area = total_area(original)
+        features.append(border_feature({
+            "id": entity_id,
+            "name": props["NAME"],
+            "members": [{"iso3": iso3, "w": 1, "s": round(area / areas[iso3], 3)}],
+        }, original, area))
 
-    folder = OUTPUT / "borders"
-    write_json(folder / SNAPSHOT["file"], {"type": "FeatureCollection", "features": features})
-    write_json(folder / "index.json", {"snapshots": [SNAPSHOT]})
+    write_snapshot(MODERN, features)

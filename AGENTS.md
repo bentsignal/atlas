@@ -45,7 +45,9 @@ Visual check without a browser session: `node scripts/screenshot.mjs http://loca
   The basemap supplies water, land, and city/town/village labels only. **Country borders and country labels come from
   our own border data**, never from the basemap, because they must change with the year.
 - **Frontend:** Vite + TypeScript, no UI framework. Plain DOM modules. Keep dependencies few.
-- **Pipeline:** Python 3.13 via `uv`, with shapely for geometry. Deterministic output; rounding keeps files small.
+- **Pipeline:** Python 3.13 via `uv`, with shapely for geometry. Run `pnpm install` at the root first for mapshaper.
+  The `borders` step builds Natural Earth and `cshapes` builds July 1 historical borders. Each updates the snapshot
+  index. Historical crosswalks use unsimplified geometry. Mapshaper simplifies all versions together for display.
 
 ## Data contract (`public/data/`)
 
@@ -56,7 +58,10 @@ All files are JSON/GeoJSON, UTF-8, WGS84. Round coordinates to 3 decimals in bor
 `public/data/borders/index.json`
 
 ```json
-{ "snapshots": [ { "id": "ne-modern", "from": 1900, "to": 2100, "file": "ne-modern.geojson" } ] }
+{ "snapshots": [
+  { "id": "cshapes", "from": 1900, "to": 2019, "file": "cshapes.geojson" },
+  { "id": "ne-modern", "from": 2020, "to": 2100, "file": "ne-modern.geojson" }
+] }
 ```
 
 - Snapshots cover inclusive year ranges and must not overlap. The app picks the snapshot whose range contains the
