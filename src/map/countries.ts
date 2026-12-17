@@ -95,7 +95,7 @@ export class Countries {
   private labelYear = -Infinity
   private hovered?: string
 
-  constructor(private map: Map, private snapshots: BorderSnapshot[]) {
+  constructor(private map: Map, readonly snapshots: BorderSnapshot[]) {
     addLayers(map)
   }
 

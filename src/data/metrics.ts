@@ -1,33 +1,18 @@
 import { DATA_BASE } from '../config'
-import type { BorderFeatureProps, MetricFile, MetricMeta } from './types'
+import type { BorderFeatureProps, MetricFile, MetricMeta, NumericMeta } from './types'
 
 const headers = { Accept: 'application/json' }
-const cache = new Map<string, Promise<MetricFile>>()
 
 export async function loadMetricIndex(): Promise<MetricMeta[]> {
   const response = await fetch(DATA_BASE + 'metrics/index.json', { headers })
   if (!response.ok) throw new Error(`${response.url} returned ${response.status}`)
 
-  const { metrics }: { metrics: MetricMeta[] } = await response.json()
+  const { metrics }: { metrics: (MetricMeta | Omit<NumericMeta, 'kind'>)[] } = await response.json()
   return metrics.map(metric => ({
+    kind: 'numeric' as const,
     ...metric,
     file: new URL(metric.file, response.url).href,
   }))
-}
-
-export function loadMetric({ id, file }: MetricMeta): Promise<MetricFile> {
-  const cached = cache.get(id)
-  if (cached) return cached
-
-  const pending = fetch(file, { headers }).then(response => {
-    if (!response.ok) throw new Error(`${file} returned ${response.status}`)
-    return response.json() as Promise<MetricFile>
-  }).catch(error => {
-    cache.delete(id)
-    throw error
-  })
-  cache.set(id, pending)
-  return pending
 }
 
 export function lookup(series: MetricFile['world'], startYear: number, year: number, tolerance: number) {
@@ -51,7 +36,7 @@ export interface PolygonValue {
 }
 
 export function polygonValue(
-  meta: MetricMeta, file: MetricFile, members: BorderFeatureProps['members'], year: number,
+  meta: NumericMeta, file: MetricFile, members: BorderFeatureProps['members'], year: number,
 ): PolygonValue | null {
   let sum = 0
   let coverage = 0
@@ -78,6 +63,6 @@ export function polygonValue(
   }
 }
 
-export function worldValue(meta: MetricMeta, file: MetricFile, year: number) {
+export function worldValue(meta: NumericMeta, file: MetricFile, year: number) {
   return lookup(file.world, file.startYear, year, meta.tolerance)
 }

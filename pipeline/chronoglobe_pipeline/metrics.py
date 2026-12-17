@@ -194,6 +194,7 @@ def build_metric(metric: Metric) -> dict:
     })
     return {
         **fields,
+        "kind": "numeric",
         "title": metric.title,
         "unit": metric.unit,
         "decimals": metric.decimals,
@@ -214,4 +215,26 @@ def build_metric(metric: Metric) -> dict:
 
 def build() -> None:
     entries = [build_metric(metric) for metric in METRICS]
+    path = OUTPUT / "conflicts.json"
+    if path.exists():
+        conflicts = json.loads(path.read_bytes())
+        entries.append({
+            "id": "war",
+            "kind": "conflict",
+            "title": "War",
+            "file": "../conflicts.json",
+            "startYear": conflicts["startYear"],
+            "endYear": conflicts["endYear"],
+            "description": "Countries taking part in armed conflicts with at least 25 battle deaths "
+                           "in a year. War: 1,000 or more.",
+            "source": {
+                "name": "UCDP/PRIO",
+                "url": "https://ucdp.uu.se/downloads/",
+                "license": "CC BY 4.0",
+                "citation": "Davies, Pettersson & Öberg (2026), “Organized violence 1989–2025, "
+                            "and violent political protests” and Gleditsch, Wallensteen, Eriksson, "
+                            "Sollenberg & Strand (2002), “Armed Conflict 1946–2001: A New Dataset”, "
+                            "Journal of Peace Research",
+            },
+        })
     write_json(OUTPUT / "metrics" / "index.json", {"metrics": entries})

@@ -126,9 +126,19 @@ def validate() -> None:
         print(f"Validated {snapshot['id']}: {len(data['features'])} features")
 
     metrics = OUTPUT / "metrics"
-    for entry in json.loads((metrics / "index.json").read_bytes())["metrics"]:
+    entries = json.loads((metrics / "index.json").read_bytes())["metrics"]
+    if (OUTPUT / "conflicts.json").exists() and entries[-1]["id"] != "war":
+        raise ValueError("Expected War last in the metric index. Run metrics after conflicts.")
+    for entry in entries:
         data = json.loads((metrics / entry["file"]).read_bytes())
-        if any(data[key] != entry[key] for key in ("id", "startYear", "endYear")):
+        if any(data[key] != entry[key] for key in ("startYear", "endYear")):
+            raise ValueError(f"Index mismatch for {entry['id']}")
+        if entry.get("kind") == "conflict":
+            if entry["id"] != "war" or entry["file"] != "../conflicts.json":
+                raise ValueError("Invalid conflict metric")
+            validate_conflicts(data)
+            continue
+        if entry.get("kind", "numeric") != "numeric" or data["id"] != entry["id"]:
             raise ValueError(f"Index mismatch for {entry['id']}")
         length = data["endYear"] - data["startYear"] + 1
         if any(not ISO3.fullmatch(code) for code in data["values"]):
@@ -138,13 +148,10 @@ def validate() -> None:
                 raise ValueError(f"Invalid series for {entry['id']} / {code}")
         print(f"Validated {entry['id']}: {len(data['values'])} countries, {length} years")
 
-    validate_conflicts()
 
-
-def validate_conflicts() -> None:
+def validate_conflicts(data: dict) -> None:
     from .conflicts import END, ISO_BY_GW, START, UCDP_START, UCDP_TYPES, active_entities
 
-    data = json.loads((OUTPUT / "conflicts.json").read_bytes())
     active = active_entities()
     # COW years (before UCDP_START) are only present in local builds with CHRONOGLOBE_INCLUDE_COW=1.
     first = data["startYear"]
@@ -184,4 +191,4 @@ def validate_conflicts() -> None:
                     raise ValueError(f"Invalid conflict level {level} for {entity} in {year}")
             if not pairs or pairs != sorted(pairs, key=lambda p: (-p[1], p[0])):
                 raise ValueError(f"Empty or unordered conflicts for {entity} in {year}")
-    print(f"Validated {len(wars)} conflicts, {len(active)} years, {len(mapping)} modern GW codes")
+    print(f"Validated {len(wars)} conflicts, {len(data['years'])} years, {len(mapping)} modern GW codes")

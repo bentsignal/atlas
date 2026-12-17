@@ -12,10 +12,10 @@ def main() -> None:
         borders.build()
     if step in ("cshapes", "all"):
         cshapes.build()
-    if step in ("metrics", "all"):
-        metrics.build()
     if step in ("conflicts", "all"):
         conflicts.build()
+    if step in ("metrics", "all"):
+        metrics.build()
     if step in ("validate", "all"):
         validate()
 

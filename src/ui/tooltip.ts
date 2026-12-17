@@ -1,12 +1,10 @@
 import type { Map as MapLibreMap } from 'maplibre-gl'
-import { colorFor } from '../color'
 import { NO_DATA_COLOR } from '../config'
 import { displayName } from '../data/borders'
-import { polygonValue } from '../data/metrics'
 import type { BorderCollection, BorderFeatureProps } from '../data/types'
 import type { Choropleth, MetricView } from '../map/choropleth'
 import type { Countries, CountryHit } from '../map/countries'
-import { formatValue, sparkline } from './sparkline'
+import type { Metric } from '../metric'
 
 function historyLine({ entityFrom, entityTo, status }: BorderFeatureProps) {
   const facts = []
@@ -19,22 +17,19 @@ function historyLine({ entityFrom, entityTo, status }: BorderFeatureProps) {
 }
 
 // At most one chart per polygon version, even after switching metrics.
-type Chart = ReturnType<typeof sparkline>
+type Chart = ReturnType<Metric['chartFor']>
 const charts = new WeakMap<BorderCollection, Map<string, { metric: string; chart: Chart }>>()
 
-function chartFor(snapshot: BorderCollection, country: BorderFeatureProps, { meta, file }: MetricView) {
+function chartFor(snapshot: BorderCollection, country: BorderFeatureProps, metric: Metric) {
   let cache = charts.get(snapshot)
   if (!cache) {
     cache = new Map()
     charts.set(snapshot, cache)
   }
   const cached = cache.get(country.id)
-  if (cached?.metric === meta.id) return cached.chart
-  const exact = { ...meta, tolerance: 0 }
-  const values = file.world.map((_, i) =>
-    polygonValue(exact, file, country.members, file.startYear + i)?.value ?? null)
-  const chart = sparkline(values, file.startYear, 140, 32, meta.domain)
-  cache.set(country.id, { metric: meta.id, chart })
+  if (cached?.metric === metric.meta.id) return cached.chart
+  const chart = metric.chartFor(country)
+  cache.set(country.id, { metric: metric.meta.id, chart })
   return chart
 }
 
@@ -110,21 +105,20 @@ export function createTooltip(map: MapLibreMap, countries: Countries, choropleth
       }
       featureId = target.id
       rendered = view
-      const { meta, year } = view
+      const { metric, year } = view
       const result = choropleth.valueFor(target.id)
+      const details = result?.describe()
       name.textContent = displayName(country, year)
       history.textContent = historyLine(country)
-      chip.style.background = result ? colorFor(meta, result.value) : NO_DATA_COLOR
-      reading.textContent = result ? formatValue(meta, result.value) : `No data for ${year}`
+      chip.style.background = result?.color ?? NO_DATA_COLOR
+      reading.textContent = details?.label ?? `No data for ${year}`
       reading.classList.toggle('muted', !result)
-      const details = []
-      if (result?.approx) {
-        const years = [...result.years].sort((a, b) => a - b)
-        details.push(`Data from ${years.length < 3 ? years.join('–') : years.join(', ')}`)
-      }
-      if (result?.composite) details.push(`Combined from ${result.contributors} modern countries`)
-      notes.textContent = details.join('\n')
-      const chart = chartFor(countries.snapshot, country, view)
+      notes.replaceChildren(...(details?.notes ?? []).map(text => {
+        const line = document.createElement('div')
+        line.textContent = text
+        return line
+      }))
+      const chart = chartFor(countries.snapshot, country, metric)
       if (trend.firstChild !== chart.svg) trend.replaceChildren(chart.svg)
       chart.mark(year)
     }

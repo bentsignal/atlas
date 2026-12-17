@@ -166,9 +166,21 @@ body {
   font-weight: 400;
 }
 
-.direction, .domain {
+.direction, .domain, .swatches {
   display: flex;
   justify-content: space-between;
+}
+
+#legend.discrete :is(.direction, .gradient, .domain, .missing),
+#legend:not(.discrete) .swatches {
+  display: none;
+}
+
+.swatches > span {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
 }
 
 .domain span {
@@ -250,8 +262,21 @@ body {
 
 .notes:not(:empty) {
   margin-top: 4px;
-  white-space: pre-line;
   font-size: 11px;
+}
+
+#tooltip:has(.barcode) .notes > div {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.barcode {
+  display: block;
+  width: 190px;
+  max-width: 100%;
+  margin-top: 8px;
+  shape-rendering: crispEdges;
 }
 
 #tooltip .sparkline {
@@ -264,7 +289,7 @@ body {
     border-radius: 16px;
   }
 
-  #legend > :not(#picker, .gradient) {
+  #legend > :not(#picker, .gradient, .swatches) {
     display: none;
   }
 

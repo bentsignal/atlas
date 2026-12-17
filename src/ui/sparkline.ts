@@ -1,11 +1,12 @@
-import type { MetricMeta } from '../data/types'
+import { MIN_YEAR } from '../config'
+import type { NumericMeta } from '../data/types'
 
-export function formatUnit(meta: MetricMeta, number: string) {
+export function formatUnit(meta: NumericMeta, number: string) {
   if (!meta.unit) return number
   return meta.unit === '%' ? `${number}%` : `${number} ${meta.unit}`
 }
 
-export function formatValue(meta: MetricMeta, value: number) {
+export function formatValue(meta: NumericMeta, value: number) {
   return formatUnit(meta, value.toLocaleString('en-US', {
     minimumFractionDigits: meta.decimals, maximumFractionDigits: meta.decimals,
   }))
@@ -64,5 +65,20 @@ export function sparkline(
     }
   }
 
+  return { svg, mark }
+}
+
+export function barcode(colors: string[]) {
+  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg')
+  svg.setAttribute('viewBox', `0 0 ${colors.length} 14`)
+  svg.setAttribute('aria-hidden', 'true')
+  svg.classList.add('barcode')
+  svg.innerHTML = colors.map((color, i) =>
+    `<rect x="${i}" y="2" width="1" height="10" fill="${color}"/>`).join('') +
+    '<path class="cursor" stroke="currentColor" stroke-width="1"/>'
+  const cursor = svg.querySelector('.cursor')!
+  function mark(year: number) {
+    cursor.setAttribute('d', `M${year - MIN_YEAR + 0.5} 0V14`)
+  }
   return { svg, mark }
 }

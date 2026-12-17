@@ -1,9 +1,11 @@
-import type { MetricMeta } from './data/types'
+import type { NumericMeta } from './data/types'
 
 // Worst to best, evenly spaced in the normalized metric domain.
 export const STOPS = [
   '#a50f15', '#d6452a', '#f08c4a', '#f3cf72', '#9fcf8f', '#3fae9f', '#2b7bb9',
 ] as const
+
+export const CONFLICT_COLORS = [STOPS[STOPS.length - 1], STOPS[2], STOPS[0]] as const
 
 function linear(byte: number) {
   const c = byte / 255
@@ -43,7 +45,7 @@ function fromLab([lightness, a, b]: number[]) {
 
 const labs = STOPS.map(toLab)
 
-export function colorFor(meta: MetricMeta, value: number): string {
+export function colorFor(meta: NumericMeta, value: number): string {
   const [min, max] = meta.domain
   const clamped = Math.max(min, Math.min(max, value))
   const t = meta.scale === 'log'

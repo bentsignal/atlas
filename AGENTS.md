@@ -48,6 +48,7 @@ Visual check without a browser session: `node scripts/screenshot.mjs http://loca
 - **Pipeline:** Python 3.13 via `uv`, with shapely for geometry. Run `pnpm install` at the root first for mapshaper.
   The `borders` step builds Natural Earth and `cshapes` builds July 1 historical borders. Each updates the snapshot
   index. Historical crosswalks use unsimplified geometry. Mapshaper simplifies all versions together for display.
+  Run `conflicts` after both border steps, then `metrics` to register War if the conflict file exists.
 
 ## Data contract (`public/data/`)
 
@@ -93,6 +94,7 @@ decades of border changes without duplicating unchanged geometry. Feature `prope
 {
   "metrics": [{
     "id": "life-expectancy",
+    "kind": "numeric",
     "title": "Life expectancy",
     "unit": "years",
     "decimals": 1,
@@ -109,6 +111,7 @@ decades of border changes without duplicating unchanged geometry. Feature `prope
 }
 ```
 
+- `src/metric.ts` selects the map, legend and tooltip behavior by `kind`. Older entries default to `numeric`.
 - `domain` is the fixed color range across all years (fixed, so colors compare across time). Values outside are clamped.
 - `scale` is `"linear"` or `"log"`.
 - `tolerance` is the max number of years the app may borrow a value from the nearest observed year.
@@ -135,8 +138,8 @@ P is gray. The tooltip flags values that come from a different year or that are 
 ### Conflicts (`public/data/conflicts.json`)
 
 War is not a numeric choropleth: it is a per-year list of which political entities took part in which armed
-conflicts. Entities are keyed exactly like border features' `entity` (`gw:<code>` for CShapes; modern `iso:<ISO3>`
-features are matched through `gwByIso3`), so no crosswalk is needed.
+conflicts. Each year uses the active border keys (`entity ?? id`, e.g. `gw:369` or `iso:UKR`). The tooltip barcode
+joins modern and historical versions through `gwByIso3` and leaves years without a polygon gray.
 
 ```json
 {
@@ -160,8 +163,8 @@ features are matched through `gwByIso3`), so no crosswalk is needed.
   conflict's intensity in interstate conflicts, as level 1 in internationalized civil conflicts, and not at all when
   10+ states are secondary on one side (UN missions, large coalitions). Not merely being the location.
 - In the app, the conflict layer is a metric with `"kind": "conflict"` in `metrics/index.json`: polygons are colored
-  by the highest level that year using the shared ramp (no conflict = good end, minor = middle, war = bad end), gray
-  only where the year has no border data.
+  by the highest level that year using the shared ramp (no conflict = good end, minor = orange, war = bad end).
+  Outside conflict coverage, polygons are gray and the world series has a gap.
 
 ## Conventions
 

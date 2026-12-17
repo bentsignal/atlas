@@ -1,9 +1,7 @@
 import { STOPS } from '../color'
 import { NO_DATA_COLOR } from '../config'
-import { worldValue } from '../data/metrics'
 import type { MetricMeta } from '../data/types'
 import type { MetricView } from '../map/choropleth'
-import { formatUnit, formatValue, sparkline } from './sparkline'
 
 function createPicker(metrics: MetricMeta[], select: (metric: MetricMeta) => void) {
   const picker = document.querySelector<HTMLElement>('#picker')!
@@ -74,6 +72,7 @@ export function createLegend(metrics: MetricMeta[], select: (metric: MetricMeta)
   const panel = document.querySelector<HTMLElement>('#legend')!
   const setTitle = createPicker(metrics, select)
   const domain = panel.querySelector<HTMLElement>('.domain')!
+  const swatches = panel.querySelector<HTMLElement>('.swatches')!
   const world = panel.querySelector<HTMLElement>('.world')!
   const source = panel.querySelector('a')!
   const gradient = panel.querySelector<HTMLElement>('.gradient')!
@@ -81,34 +80,37 @@ export function createLegend(metrics: MetricMeta[], select: (metric: MetricMeta)
   panel.querySelector<HTMLElement>('.chip')!.style.background = NO_DATA_COLOR
 
   let current: MetricMeta | undefined
-  let chart: ReturnType<typeof sparkline>
-  return ({ meta, file, year }: MetricView) => {
+  return ({ metric, year }: MetricView) => {
+    const { meta, scale, worldChart } = metric
     if (current !== meta) {
       current = meta
       setTitle(meta)
-      const [min, max] = meta.domain
-      const ticks = meta.scale === 'log' ? [min, Math.sqrt(min * max), max] : [min, max]
-      if (!meta.higherIsBetter) ticks.reverse()
-      domain.replaceChildren(...ticks.map(value => {
-        const label = document.createElement('span')
-        label.textContent = formatUnit(meta, Number(value.toPrecision(4)).toLocaleString('en-US'))
-        return label
-      }))
+      panel.classList.toggle('discrete', 'swatches' in scale)
+      if ('swatches' in scale) {
+        swatches.replaceChildren(...scale.swatches.map(({ label, color }) => {
+          const item = document.createElement('span')
+          const chip = document.createElement('span')
+          chip.className = 'chip'
+          chip.style.background = color
+          item.append(chip, label)
+          return item
+        }))
+      } else {
+        domain.replaceChildren(...scale.ticks.map(value => {
+          const label = document.createElement('span')
+          label.textContent = value
+          return label
+        }))
+      }
       source.textContent = meta.source.name
       source.href = meta.source.url
       source.title = `${meta.source.citation} · ${meta.source.license}`
-      chart = sparkline(file.world, file.startYear, 250, 40, meta.domain)
-      panel.querySelector('.trend')!.replaceChildren(chart.svg)
+      panel.querySelector('.trend')!.replaceChildren(worldChart.svg)
       panel.hidden = false
     }
 
-    const estimate = worldValue(meta, file, year)
-    if (estimate) {
-      const date = estimate.year === year ? year : `(${estimate.year})`
-      world.textContent = `World ${date}: ${formatValue(meta, estimate.value)}`
-    } else {
-      world.textContent = `World ${year}: no data`
-    }
-    chart.mark(year, estimate?.value)
+    const { label, value } = metric.world(year)
+    world.textContent = label
+    worldChart.mark(year, value)
   }
 }

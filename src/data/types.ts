@@ -25,15 +25,9 @@ export interface BorderFeatureProps {
 
 export type BorderCollection = FeatureCollection<Polygon | MultiPolygon, BorderFeatureProps>
 
-export interface MetricMeta {
+interface MetricBase {
   id: string
   title: string
-  unit: string
-  decimals: number
-  higherIsBetter: boolean
-  domain: [number, number]
-  scale: 'linear' | 'log'
-  tolerance: number
   description: string
   source: { name: string; url: string; license: string; citation: string }
   startYear: number
@@ -41,10 +35,40 @@ export interface MetricMeta {
   file: string
 }
 
+export interface NumericMeta extends MetricBase {
+  kind: 'numeric'
+  unit: string
+  decimals: number
+  higherIsBetter: boolean
+  domain: [number, number]
+  scale: 'linear' | 'log'
+  tolerance: number
+}
+
+export interface ConflictMeta extends MetricBase {
+  kind: 'conflict'
+}
+
+export type MetricMeta = NumericMeta | ConflictMeta
+
 export interface MetricFile {
   id: string
   startYear: number
   endYear: number
   world: (number | null)[]
   values: Record<string, (number | null)[]>
+}
+
+export interface ConflictFile {
+  startYear: number
+  endYear: number
+  conflicts: {
+    name: string
+    type: 'interstate' | 'civil' | 'internationalized-civil' | 'extrastate'
+    from: number
+    to: number
+    source: 'cow' | 'ucdp'
+  }[]
+  years: Record<number, Record<string, [index: number, level: 1 | 2][]>>
+  gwByIso3: Record<string, number>
 }
