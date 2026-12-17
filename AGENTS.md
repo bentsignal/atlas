@@ -63,13 +63,18 @@ All files are JSON/GeoJSON, UTF-8, WGS84. Round coordinates to 3 decimals in bor
   current year; a year with no snapshot shows no borders.
 - `id` is stable and file-safe.
 
-`public/data/borders/<id>.geojson`: a FeatureCollection of (Multi)Polygons. Feature `properties`:
+`public/data/borders/<id>.geojson`: a FeatureCollection of (Multi)Polygons. A snapshot may hold several versions of
+the same country over time: features with `from`/`to` are shown only in years inside that range, so one file can cover
+decades of border changes without duplicating unchanged geometry. Feature `properties`:
 
 | key | type | meaning |
 |---|---|---|
-| `id` | string | Stable entity id, unique in the file. Prefix says the source: `iso:FRA`, `gw:220`, `hb:<slug>`. Also set as the feature's top-level `id`-compatible key via MapLibre `promoteId: "id"`. |
+| `id` | string | Unique in the file (MapLibre `promoteId: "id"`, used for feature-state). Prefix says the source: `iso:FRA`, `gw:220:19190628` (CShapes: gwcode + version start date), `hb:<slug>`. |
+| `entity` | string, optional | The political entity this polygon version belongs to, shared across its versions (`gw:220`). Defaults to `id`. |
 | `name` | string | Display name as of that period (e.g. "Austria-Hungary"). |
-| `members` | `[{ "iso3": string, "w": number }]` | Crosswalk to modern ISO 3166-1 alpha-3 codes used by metric files. `w` is the share of this polygon's area covered by that modern country (weights sum to ≤ 1). Empty array if nothing maps. |
+| `from`, `to` | number, optional | Inclusive years this polygon version is shown. Omitted = whole snapshot range. |
+| `entityFrom`, `entityTo` | number, optional | First/last year the entity exists in the source data (for "existed 1918–1991"). A value equal to the source's coverage edge means "at least since/until". |
+| `members` | `[{ "iso3": string, "w": number, "s": number }]` | Crosswalk to modern ISO 3166-1 alpha-3 codes used by metric files. `w`: the estimated share of this polygon's **population** living in the part that is today that country (population-weighted where population data exists, else area share); weights sum to ≤ 1. `s`: the share of that modern country's area that lies inside this polygon. Empty array if nothing maps. |
 | `labelLon`, `labelLat` | number | Label anchor inside the polygon (pole of inaccessibility). |
 | `areaKm2` | number | For label priority (bigger first) and filtering tiny islands at low zoom. |
 | `status` | string, optional | `"independent"`, `"dependency"`, etc., when the source says so. |
@@ -118,7 +123,7 @@ All files are JSON/GeoJSON, UTF-8, WGS84. Round coordinates to 3 decimals in bor
 ### Mapping metric values onto a polygon
 
 For polygon P in year Y: for each `members` entry with a value (after tolerance lookup), take the `w`-weighted mean.
-Show a value only when the members that have data cover at least 50% of P's area (sum of their `w` ≥ 0.5); otherwise
+Show a value only when the members that have data cover at least 50% of P's population (sum of their `w` ≥ 0.5); otherwise
 P is gray. The tooltip flags values that come from a different year or that are built from several modern countries.
 
 ## Conventions
@@ -128,4 +133,19 @@ P is gray. The tooltip flags values that come from a different year or that are 
   gzip-friendly).
 - TypeScript strict mode. No `any` without a comment saying why.
 - UI: minimal and quiet. Dark theme. No modal dialogs, no toolbars. Info appears on hover/click and disappears after.
+
+## UI rules (strict — the orchestrator rejects work that breaks these)
+
+This is a tool, not a product page. It shows data and gets out of the way.
+
+- **No marketing copy.** No taglines, headlines, welcome text, onboarding, "Explore how the world has changed…",
+  "Discover", "Insights", exclamation marks, or emoji. Text on screen is only data, units, names, years, and terse
+  labels ("No data", "World", "Source").
+- **No extra chrome.** The only persistent UI is: metric picker + legend (top-left), timeline (bottom), projection
+  toggle, attribution. Nothing else unless the orchestrator asks for it. No hero overlays, banners, badges, toasts,
+  splash screens, help panels, keyboard-shortcut cards, or decorative gradients/glows.
+- **Tooltip shows facts only**: name, value + unit, data year if different, the trend sparkline. No sentences.
+- **Styling:** flat, small, low-contrast panels; one font; no drop shadows beyond a faint one, no glassmorphism,
+  no animations beyond what is functional (≤150 ms fades). Numbers use tabular figures.
+- When unsure whether to add something: don't.
 - Commits: small and coherent, imperative subject line.
