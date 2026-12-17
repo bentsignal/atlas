@@ -31,7 +31,7 @@ function toggleProjection() {
   if (atOverview) map.setZoom(overviewZoom(container, projection))
   updateButton()
   saveProjection(projection)
-  if (selection) syncHash(selection.year, selection.meta.id, projection)
+  if (selection) syncHash(selection, projection)
 }
 
 map.once('style.load', async () => {
@@ -57,16 +57,18 @@ map.once('style.load', async () => {
     const state = initialSelection(metrics)
     selection = state
     const choropleth = new Choropleth(countries)
+    if (import.meta.env.DEV) Object.assign(window, { __chronoglobe: choropleth })
     const show = (year: number) => {
       state.year = year
-      syncHash(year, state.meta.id, projection)
-      choropleth.show(state.meta, year).then(view => {
-        if (!view) return
+      syncHash(state, projection)
+      choropleth.show(state.meta, year, view => {
         updateLegend(view)
         updateTooltip()
+        // Draw in this animation frame instead of scheduling a second one.
+        if (!map.isMoving()) map.redraw()
       }).catch(error => console.warn('Metric unavailable.', error))
     }
-    const setMax = createTimeline(state.year, state.max, show)
+    const setMax = createTimeline(state, show, () => syncHash(state, projection))
     const updateTooltip = createTooltip(map, countries, choropleth)
     const updateLegend = createLegend(metrics, meta => {
       state.meta = meta
@@ -76,6 +78,7 @@ map.once('style.load', async () => {
     show(state.year)
   } catch (error) {
     console.warn('Metric index unavailable. Showing borders only.', error)
-    await countries.setBorderYear(MAX_YEAR)
+    await countries.prepareYear(MAX_YEAR)
+    countries.setBorderYear(MAX_YEAR)
   }
 })

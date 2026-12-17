@@ -34,6 +34,8 @@ docs/DATA_SOURCES.md Every dataset: source URL, license, citation, how it is use
 ```
 
 Commands: `pnpm install`, `pnpm dev`, `pnpm build`, `pnpm typecheck`. Pipeline: `cd pipeline && uv run python -m chronoglobe_pipeline <step>`.
+Run `pnpm perf` before pushing UI/perf-sensitive changes. Start `pnpm dev` first (default `http://localhost:5173/`,
+or pass its URL to `pnpm perf`). Headless Chrome uses the available GPU. Software rendering can be much slower.
 Deploy: every push to `main` builds and publishes to GitHub Pages (`.github/workflows/pages.yml`) at
 https://bentsignal.github.io/chronoglobe/. Shawn tests from another machine, so finish each piece of work by pushing
 and confirming the Pages run succeeded; that link is how he reviews.
@@ -43,6 +45,8 @@ Visual check without a browser session: `node scripts/screenshot.mjs http://loca
 ## Stack
 
 - **MapLibre GL JS** (v6) for both projections (`globe` and `mercator`), toggled at runtime.
+- Keep snapshot polygons tiled while scrubbing. Feature state controls visibility and color. Hit tests must skip
+  inactive versions. Only active names enter the separate label source so hidden names cannot block placement.
 - **Basemap:** OpenFreeMap vector tiles (`https://tiles.openfreemap.org/planet`, OpenMapTiles schema), drawn with our
   own minimal style in `src/map/style.ts`. Fonts from `https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf`.
   The basemap supplies water, land, and city/town/village labels only. **Country borders and country labels come from

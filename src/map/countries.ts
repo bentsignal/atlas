@@ -1,23 +1,19 @@
 import type { FeatureCollection, Point } from 'geojson'
-import type { ExpressionSpecification, GeoJSONSource, LngLat, Map } from 'maplibre-gl'
-import { NO_DATA_COLOR } from '../config'
+import type { ExpressionSpecification, GeoJSONSource, LngLat, Map as MapLibreMap } from 'maplibre-gl'
+import { MAX_YEAR, MIN_YEAR, NO_DATA_COLOR } from '../config'
 import { displayName, loadBorders, snapshotForYear } from '../data/borders'
-import type { BorderCollection, BorderSnapshot } from '../data/types'
+import type { BorderCollection, BorderFeatureProps, BorderSnapshot } from '../data/types'
 import { FONT, PLACES } from './style'
 
 const EMPTY: BorderCollection = { type: 'FeatureCollection', features: [] }
-const SOURCE = 'countries'
 const LABELS = 'country-labels'
-const FILL = 'countries-fill'
-const LINE = 'countries-line'
-const HOVER = 'countries-hover'
 const labelSize: ExpressionSpecification = ['>=', ['get', 'areaKm2'],
   ['step', ['zoom'], 1500000, 2, 600000, 3, 150000, 4, 25000, 5, 2500, 6, 0]]
 
-function labelPoints(features: BorderCollection['features'], year: number): FeatureCollection<Point> {
+function labelPoints(features: BorderFeatureProps[], year: number): FeatureCollection<Point> {
   return {
     type: 'FeatureCollection',
-    features: features.map(({ properties: p }) => ({
+    features: features.map(p => ({
       type: 'Feature',
       properties: { name: displayName(p, year), areaKm2: p.areaKm2 },
       geometry: { type: 'Point', coordinates: [p.labelLon, p.labelLat] },
@@ -25,38 +21,41 @@ function labelPoints(features: BorderCollection['features'], year: number): Feat
   }
 }
 
-function addLayers(map: Map) {
-  map.addSource(SOURCE, { type: 'geojson', data: EMPTY, promoteId: 'id' })
+function addLayers(map: MapLibreMap, source: string, data: BorderCollection) {
+  map.addSource(source, { type: 'geojson', data, promoteId: 'id' })
+  const active: ExpressionSpecification = ['boolean', ['feature-state', 'active'], false]
   map.addLayer({
-    id: FILL,
+    id: source + '-fill',
     type: 'fill',
-    source: SOURCE,
+    source,
     paint: {
       'fill-color': ['coalesce', ['feature-state', 'color'], NO_DATA_COLOR],
-      'fill-opacity': 0.85,
+      'fill-opacity': ['case', active, 0.85, 0],
     },
   }, PLACES)
   map.addLayer({
-    id: LINE,
+    id: source + '-line',
     type: 'line',
-    source: SOURCE,
+    source,
     paint: {
       'line-color': '#c5d2df',
-      'line-opacity': 0.6,
+      'line-opacity': ['case', active, 0.6, 0],
       'line-width': ['interpolate', ['linear'], ['zoom'], 0, 0.4, 5, 0.9, 10, 1.6],
     },
   }, PLACES)
   map.addLayer({
-    id: HOVER,
+    id: source + '-hover',
     type: 'line',
-    source: SOURCE,
+    source,
     paint: {
       'line-color': '#f0f8ff',
       'line-width': 2,
-      'line-opacity': ['case', ['boolean', ['feature-state', 'hover'], false], 1, 0],
+      'line-opacity': ['case', ['all', active, ['boolean', ['feature-state', 'hover'], false]], 1, 0],
     },
   }, PLACES)
+}
 
+function addLabels(map: MapLibreMap) {
   map.addSource(LABELS, { type: 'geojson', data: EMPTY })
   map.addLayer({
     id: LABELS,
@@ -87,93 +86,109 @@ export interface CountryHit {
 type CountryListener = (country: CountryHit | null) => void
 
 export class Countries {
+  private loaded = new Map<BorderSnapshot, BorderCollection>()
+  private active = new Map<string, BorderFeatureProps>()
+  private colors = new Map<string, string | null>()
+  private source = ''
   private data = EMPTY
-  private active = EMPTY.features
-  private request = 0
-  private pendingBorders?: Promise<void>
-  private pendingLabels?: Promise<void>
   private labelYear = -Infinity
   private hovered?: string
 
-  constructor(private map: Map, readonly snapshots: BorderSnapshot[]) {
-    addLayers(map)
+  constructor(private map: MapLibreMap, readonly snapshots: BorderSnapshot[]) {
+    addLabels(map)
+    // Tile each snapshot once so crossing a file boundary is also a paint-only change.
+    for (const snapshot of snapshots) {
+      if (snapshot.from <= MAX_YEAR && snapshot.to >= MIN_YEAR) void this.prepare(snapshot)
+    }
+  }
+
+  private async prepare(snapshot: BorderSnapshot) {
+    try {
+      const data = await loadBorders(snapshot)
+      if (this.loaded.has(snapshot)) return
+      addLayers(this.map, 'countries-' + snapshot.id, data)
+      this.loaded.set(snapshot, data)
+    } catch (error) {
+      console.warn('Could not load borders.', error)
+    }
   }
 
   get features() {
-    return this.active
+    return this.active.values()
   }
 
   get snapshot() {
     return this.data
   }
 
-  async setBorderYear(year: number) {
-    const request = ++this.request
-    const snapshot = snapshotForYear(this.snapshots, year)
-    let data: BorderCollection
-    try {
-      data = snapshot ? await loadBorders(snapshot) : EMPTY
-    } catch (error) {
-      if (request !== this.request) return
-      console.warn('Could not load borders.', error)
-      data = EMPTY
-    }
-    if (request !== this.request) return
+  country(id: string) {
+    return this.active.get(id)
+  }
 
-    const active = data.features.filter(({ properties: { from, to } }) =>
-      (from ?? -Infinity) <= year && year <= (to ?? Infinity))
-    // Cached GeoJSON preserves object identity and order across years.
-    const bordersChanged = data !== this.data || active.length !== this.active.length ||
-      active.some((feature, i) => feature !== this.active[i])
-    if (data !== this.data) {
-      // Keep the outgoing tiles colored while MapLibre prepares their replacements.
-      this.data = data
-      this.pendingBorders = this.map.getSource<GeoJSONSource>(SOURCE)!.setData(data)
+  prepareYear(year: number) {
+    const snapshot = snapshotForYear(this.snapshots, year)
+    if (snapshot && !this.loaded.has(snapshot)) return this.prepare(snapshot)
+  }
+
+  setBorderYear(year: number) {
+    const snapshot = snapshotForYear(this.snapshots, year)
+    const data = snapshot ? this.loaded.get(snapshot) ?? EMPTY : EMPTY
+    const next = new Map<string, BorderFeatureProps>()
+    for (const { properties } of data.features) {
+      const { id, from, to } = properties
+      if ((from ?? -Infinity) <= year && year <= (to ?? Infinity)) next.set(id, properties)
     }
-    if (bordersChanged) {
-      this.active = active
-      const filter: ExpressionSpecification = ['all',
-        ['<=', ['coalesce', ['get', 'from'], year], year],
-        ['>=', ['coalesce', ['get', 'to'], year], year]]
-      for (const layer of [FILL, LINE, HOVER]) this.map.setFilter(layer, filter)
+
+    let changed = false
+    for (const [id, feature] of this.active) {
+      if (next.get(id) === feature) continue
+      changed = true
+      if (id === this.hovered) this.highlight(null)
+      this.map.setFeatureState({ source: this.source, id }, { active: false })
+      this.colors.delete(id)
     }
-    if (bordersChanged || active.some(({ properties: p }) =>
+    this.source = snapshot ? 'countries-' + snapshot.id : ''
+    this.data = data
+    for (const [id, feature] of next) {
+      if (this.active.get(id) === feature) continue
+      changed = true
+      this.map.setFeatureState({ source: this.source, id }, { active: true })
+    }
+    this.active = next
+
+    // Opacity-zero symbols still reserve collision boxes. Only active names go to
+    // the small, independent point source. Never gate polygon paint on its worker.
+    const features = [...next.values()]
+    if (changed || features.some(p =>
       p.names && displayName(p, year) !== displayName(p, this.labelYear))) {
       this.labelYear = year
-      this.pendingLabels = this.map.getSource<GeoJSONSource>(LABELS)!.setData(labelPoints(active, year))
+      void this.map.getSource<GeoJSONSource>(LABELS)!.setData(labelPoints(features, year))
     }
-    await Promise.all([this.pendingBorders, this.pendingLabels])
   }
 
   setColor(id: string, color: string | null) {
-    this.map.setFeatureState({ source: SOURCE, id }, { color })
+    if (this.colors.get(id) === color) return
+    this.colors.set(id, color)
+    this.map.setFeatureState({ source: this.source, id }, { color })
   }
 
-  hitAt(lngLat: LngLat): CountryHit | null {
-    const id = this.map.queryRenderedFeatures(this.map.project(lngLat), { layers: [FILL] })[0]?.id
-    return typeof id === 'string' ? { id, lngLat } : null
-  }
-
-  // A filter change can take several frames to reach the visible tiles.
-  whenRendered(listener: () => void) {
-    const subscription = this.map.on('render', () => {
-      if (!this.map.isSourceLoaded(SOURCE)) return
-      subscription.unsubscribe()
-      listener()
-    })
+  hitAt(lngLat: LngLat, point = this.map.project(lngLat)): CountryHit | null {
+    if (!this.active.size) return null
+    const hits = this.map.queryRenderedFeatures(point, { layers: [this.source + '-fill'] })
+    for (const { id } of hits) {
+      if (typeof id === 'string' && this.active.has(id)) return { id, lngLat }
+    }
+    return null
   }
 
   onClick(listener: CountryListener) {
-    const subscription = this.map.on('click', event => listener(this.hitAt(event.lngLat)))
+    const subscription = this.map.on('click', event => listener(this.hitAt(event.lngLat, event.point)))
     return () => subscription.unsubscribe()
   }
 
   onHover(listener: CountryListener) {
-    const move = this.map.on('mousemove', FILL, event => {
-      const id = event.features?.[0]?.id
-      listener(typeof id === 'string' ? { id, lngLat: event.lngLat } : null)
-    })
-    const leave = this.map.on('mouseleave', FILL, () => listener(null))
+    const move = this.map.on('mousemove', event => listener(this.hitAt(event.lngLat, event.point)))
+    const leave = this.map.on('mouseout', () => listener(null))
     return () => {
       move.unsubscribe()
       leave.unsubscribe()
@@ -182,9 +197,9 @@ export class Countries {
 
   highlight(country: CountryHit | null) {
     if (country?.id !== this.hovered) {
-      if (this.hovered) this.map.removeFeatureState({ source: SOURCE, id: this.hovered }, 'hover')
+      if (this.hovered) this.map.removeFeatureState({ source: this.source, id: this.hovered }, 'hover')
       this.hovered = country?.id
-      if (country) this.map.setFeatureState({ source: SOURCE, id: country.id }, { hover: true })
+      if (country) this.map.setFeatureState({ source: this.source, id: country.id }, { hover: true })
       this.map.getCanvas().style.cursor = country ? 'pointer' : ''
     }
   }

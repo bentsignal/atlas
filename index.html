@@ -8,6 +8,7 @@
     <title>Chronoglobe</title>
   </head>
   <body>
+    <canvas id="stars" aria-hidden="true" hidden></canvas>
     <main id="map" aria-label="World map"></main>
     <section id="legend" aria-label="Metric" hidden>
       <div id="picker">
@@ -35,14 +36,25 @@
     </div>
     <section id="timeline" aria-label="Timeline" hidden>
       <div class="year" aria-hidden="true"></div>
-      <button type="button" aria-label="Play" aria-keyshortcuts="Space">
+      <button type="button" class="playback" aria-label="Play" aria-keyshortcuts="Space" title="Play (Space)">
         <svg viewBox="0 0 20 20" aria-hidden="true">
           <path class="play" d="M5 3l12 7-12 7z" />
           <path class="pause" d="M4 3h4v14H4zM12 3h4v14h-4z" />
         </svg>
       </button>
+      <button type="button" class="speed" aria-keyshortcuts=", ." title="Speed (, / .)"></button>
+      <button type="button" class="loop" aria-label="Loop" aria-pressed="false" aria-keyshortcuts="L"
+        title="Loop (L) · Set start [ · Set end ]">
+        <svg viewBox="0 0 20 20" aria-hidden="true">
+          <path d="M3 9V8a3 3 0 0 1 3-3h10m-3-3 3 3-3 3m4 3v1a3 3 0 0 1-3 3H4m3 3-3-3 3-3" />
+        </svg>
+      </button>
       <div class="scrubber">
         <input type="range" aria-label="Year" step="1" />
+        <div class="bounds" hidden>
+          <div class="start" role="slider" tabindex="0" aria-label="Loop start" aria-keyshortcuts="["></div>
+          <div class="end" role="slider" tabindex="0" aria-label="Loop end" aria-keyshortcuts="]"></div>
+        </div>
         <div class="ticks" aria-hidden="true"></div>
       </div>
     </section>

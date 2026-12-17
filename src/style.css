@@ -8,9 +8,15 @@ body {
   margin: 0;
 }
 
-#map {
+#stars, #map {
   position: fixed;
   inset: 0;
+}
+
+#stars {
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
 }
 
 #projection {
@@ -306,15 +312,14 @@ body {
 
 #timeline {
   position: fixed;
-  backdrop-filter: blur(10px);
   left: 50%;
   bottom: max(16px, env(safe-area-inset-bottom));
   transform: translateX(-50%);
   /* Leave room for the expanded attribution beside the timeline. */
   width: min(720px, 100% - 700px);
   padding: 10px 24px 22px 14px;
-  grid-template-columns: 40px 1fr;
-  column-gap: 12px;
+  grid-template-columns: 40px 46px 40px minmax(0, 1fr);
+  column-gap: 4px;
   align-items: center;
 }
 
@@ -335,11 +340,36 @@ body {
   display: grid;
   place-items: center;
   height: 40px;
-  border: 1px solid #c6ddf33b;
+  padding: 0;
+  border: none;
   border-radius: 50%;
   background: transparent;
-  color: inherit;
+  color: #a9bed2;
+  font: 500 13px system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
   cursor: pointer;
+}
+
+#timeline .playback {
+  border: 1px solid #c6ddf33b;
+  color: inherit;
+}
+
+#timeline .speed {
+  border-radius: 10px;
+}
+
+#timeline .loop svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+#timeline .loop[aria-pressed="true"] {
+  color: #97e5e1;
+  background: #97e5e11a;
 }
 
 #timeline button:hover {
@@ -358,18 +388,22 @@ body {
 
 .scrubber {
   position: relative;
-  --radius: 7px;
+  isolation: isolate;
+  margin-left: 12px;
+  --radius: 10px;
+  background: linear-gradient(to right, #accff4 var(--progress), #50657a var(--progress))
+    center / calc(100% - 2 * var(--radius)) 5px no-repeat;
 }
 
 .scrubber input {
   display: block;
   width: 100%;
-  height: 40px;
+  height: 44px;
   margin: 0;
   appearance: none;
   cursor: pointer;
-  background: linear-gradient(to right, #accff4 var(--progress), #50657a var(--progress))
-    center / calc(100% - 2 * var(--radius)) 3px no-repeat;
+  touch-action: none;
+  background: transparent;
 }
 
 .scrubber input::-webkit-slider-thumb {
@@ -388,10 +422,61 @@ body {
   background: #e2ebf4;
 }
 
-.ticks {
+.bounds, .ticks {
   position: absolute;
-  inset: 28px var(--radius) auto;
+  inset: 0 var(--radius);
   pointer-events: none;
+}
+
+.bounds::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  top: calc(50% - 4px);
+  left: var(--start);
+  right: calc(100% - var(--end));
+  height: 8px;
+  background: #77e5db80;
+}
+
+.bounds > div {
+  position: absolute;
+  /* Keep both handles reachable when the loop is only a few pixels wide. */
+  width: min(28px, 14px + (var(--end) - var(--start)) / 2);
+  height: 28px;
+  bottom: calc(50% + 3px);
+  cursor: ew-resize;
+  pointer-events: auto;
+  touch-action: none;
+}
+
+.bounds .start {
+  left: calc(var(--start) - 14px);
+}
+
+.bounds .end {
+  right: calc(100% - var(--end) - 14px);
+  transform: scaleX(-1);
+}
+
+.bounds > div::after {
+  content: '';
+  position: absolute;
+  left: 13px;
+  bottom: 0;
+  width: min(6px, 100% - 13px);
+  height: 13px;
+  border: 2px solid #97e5e1;
+  border-right: none;
+  border-radius: 2px 0 0 2px;
+}
+
+.bounds > div:is(:hover, :active)::after {
+  border-color: white;
+}
+
+.ticks {
+  top: 33px;
   color: #a9bed2;
   font-size: 11px;
 }
@@ -414,5 +499,29 @@ body {
   #timeline {
     width: min(720px, 100% - 32px);
     bottom: calc(52px + max(16px, env(safe-area-inset-bottom)));
+  }
+}
+
+@media (max-width: 620px) {
+  #timeline {
+    padding: 8px 16px 20px;
+    row-gap: 6px;
+  }
+
+  #timeline .year {
+    grid-column: 4;
+    grid-row: 1;
+    padding: 0;
+    text-align: right;
+    font-size: 30px;
+  }
+
+  #timeline .scrubber {
+    grid-column: 1 / -1;
+    margin-left: 0;
+  }
+
+  #timeline .year.range {
+    font-size: clamp(17px, 5vw, 26px);
   }
 }

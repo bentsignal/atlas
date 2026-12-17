@@ -10,26 +10,33 @@ export interface MetricView {
 export class Choropleth {
   current: MetricView | null = null
   private request = 0
+  private frame = 0
   private values = new Map<string, Reading>()
 
   constructor(private countries: Countries) {}
 
-  async show(meta: MetricMeta, year: number) {
+  async show(meta: MetricMeta, year: number, onApply: (view: MetricView) => void) {
     const request = ++this.request
-    const [, metric] = await Promise.all([
-      this.countries.setBorderYear(year), loadMetric(meta, this.countries.snapshots),
-    ])
+    cancelAnimationFrame(this.frame)
+    const borders = this.countries.prepareYear(year)
+    const metric = this.current?.metric.meta === meta
+      ? this.current.metric
+      : await loadMetric(meta, this.countries.snapshots)
+    if (borders) await borders
     if (request !== this.request) return
 
-    this.current = { metric, year }
-    this.values.clear()
-    for (const { properties } of this.countries.features) {
-      const { id } = properties
-      const result = metric.read(properties, year)
-      if (result) this.values.set(id, result)
-      this.countries.setColor(id, result?.color ?? null)
-    }
-    return this.current
+    this.frame = requestAnimationFrame(() => {
+      this.countries.setBorderYear(year)
+      this.values.clear()
+      for (const country of this.countries.features) {
+        const { id } = country
+        const result = metric.read(country, year)
+        if (result) this.values.set(id, result)
+        this.countries.setColor(id, result?.color ?? null)
+      }
+      this.current = { metric, year }
+      onApply(this.current)
+    })
   }
 
   valueFor(featureId: string): Reading | null {

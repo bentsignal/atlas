@@ -62,21 +62,18 @@ export function createTooltip(map: MapLibreMap, countries: Countries, choropleth
   let hovered: CountryHit | null = null
   let rendered: MetricView | null = null
   let featureId: string | undefined
-  let refreshing = false
-
-  function refreshHits() {
-    refreshing = false
-    if (map.isMoving()) return
-    if (pinned) {
-      pinned = countries.hitAt(pinned.lngLat)
-      if (!pinned) hovered = null
-    }
-    if (hovered) hovered = countries.hitAt(hovered.lngLat)
-    countries.highlight(hovered)
-    update()
-  }
 
   function update() {
+    // All versions are already tiled, so a changed border can be re-picked immediately.
+    if (!map.isMoving()) {
+      if (pinned && !countries.country(pinned.id)) {
+        const samePoint = hovered === pinned
+        pinned = countries.hitAt(pinned.lngLat)
+        if (!pinned || samePoint) hovered = pinned
+      }
+      if (hovered && !countries.country(hovered.id)) hovered = countries.hitAt(hovered.lngLat)
+      countries.highlight(hovered)
+    }
     const target = pinned ?? hovered
     const view = choropleth.current
     if (!target || !view || map.isMoving()) {
@@ -93,12 +90,7 @@ export function createTooltip(map: MapLibreMap, countries: Countries, choropleth
     }
 
     if (target.id !== featureId || rendered !== view) {
-      const country = countries.features.find(f => f.properties.id === target.id)?.properties
-      const staleHover = pinned && hovered && !countries.features.some(f => f.properties.id === hovered?.id)
-      if ((!country || staleHover) && !refreshing) {
-        refreshing = true
-        countries.whenRendered(refreshHits)
-      }
+      const country = countries.country(target.id)
       if (!country) {
         card.hidden = true
         return
@@ -113,11 +105,12 @@ export function createTooltip(map: MapLibreMap, countries: Countries, choropleth
       chip.style.background = result?.color ?? NO_DATA_COLOR
       reading.textContent = details?.label ?? `No data for ${year}`
       reading.classList.toggle('muted', !result)
-      notes.replaceChildren(...(details?.notes ?? []).map(text => {
-        const line = document.createElement('div')
-        line.textContent = text
-        return line
-      }))
+      const lines = details?.notes ?? []
+      while (notes.childElementCount > lines.length) notes.lastElementChild!.remove()
+      lines.forEach((text, i) => {
+        const line = notes.children[i] ?? notes.appendChild(document.createElement('div'))
+        if (line.textContent !== text) line.textContent = text
+      })
       const chart = chartFor(countries.snapshot, country, metric)
       if (trend.firstChild !== chart.svg) trend.replaceChildren(chart.svg)
       chart.mark(year)
