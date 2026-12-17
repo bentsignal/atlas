@@ -131,6 +131,33 @@ For polygon P in year Y: for each `members` entry with a value (after tolerance 
 Show a value only when the members that have data cover at least 50% of P's population (sum of their `w` ≥ 0.5); otherwise
 P is gray. The tooltip flags values that come from a different year or that are built from several modern countries.
 
+### Conflicts (`public/data/conflicts.json`)
+
+War is not a numeric choropleth: it is a per-year list of which political entities took part in which armed
+conflicts. Entities are keyed exactly like border features' `entity` (`gw:<code>` for CShapes; modern `iso:<ISO3>`
+features are matched through `gwByIso3`), so no crosswalk is needed.
+
+```json
+{
+  "startYear": 1900, "endYear": 2024,
+  "conflicts": [
+    { "name": "World War I", "type": "interstate", "from": 1914, "to": 1918, "source": "cow" }
+  ],
+  "years": { "1914": { "gw:255": [[0, 2]], "gw:200": [[0, 2]] } },
+  "gwByIso3": { "DEU": 255, "FRA": 220 }
+}
+```
+
+- `conflicts[i].type`: `interstate`, `civil`, `internationalized-civil`, `extrastate` (colonial/imperial).
+- `years[Y][entity]` = list of `[conflictIndex, level]`; level `2` = war (≥ 1,000 battle deaths that year, or a COW war),
+  `1` = minor armed conflict (25–999 battle deaths, UCDP only, so only from 1946). Entities absent from a year were not
+  recorded in any conflict that year.
+- Sources: Correlates of War (inter-, intra-, extra-state wars) for 1900–1945; UCDP/PRIO Armed Conflict Dataset for
+  1946+. A country counts when it is a primary or secondary warring party, not merely the location.
+- In the app, the conflict layer is a metric with `"kind": "conflict"` in `metrics/index.json`: polygons are colored
+  by the highest level that year using the shared ramp (no conflict = good end, minor = middle, war = bad end), gray
+  only where the year has no border data.
+
 ## Conventions
 
 - Record every new dataset in `docs/DATA_SOURCES.md` (URL, license, citation, what we use it for) in the same change.
