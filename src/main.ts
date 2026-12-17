@@ -2,18 +2,15 @@ import 'maplibre-gl/dist/maplibre-gl.css'
 import './style.css'
 import { MAX_YEAR } from './config'
 import { loadBorderIndex } from './data/borders'
+import { loadMetricIndex } from './data/metrics'
+import { Choropleth } from './map/choropleth'
 import { Countries } from './map/countries'
 import { createMap, overviewZoom } from './map/map'
-import type { Projection } from './map/style'
+import { initialProjection, initialSelection, saveProjection, syncHash } from './state'
+import { createTimeline } from './ui/timeline'
 
-const storageKey = 'chronoglobe.projection'
-let projection: Projection = 'globe'
-try {
-  if (localStorage.getItem(storageKey) === 'mercator') projection = 'mercator'
-} catch {
-  // Storage may be unavailable in private browsing.
-}
-
+let projection = initialProjection()
+let selection: ReturnType<typeof initialSelection> | undefined
 const container = document.querySelector<HTMLElement>('#map')!
 const map = createMap(container, projection)
 const button = document.querySelector<HTMLButtonElement>('#projection')!
@@ -31,11 +28,8 @@ function toggleProjection() {
   map.setProjection({ type: projection })
   if (atOverview) map.setZoom(overviewZoom(container, projection))
   updateButton()
-  try {
-    localStorage.setItem(storageKey, projection)
-  } catch {
-    // The toggle still works for this session.
-  }
+  saveProjection(projection)
+  if (selection) syncHash(selection.year, selection.meta.id, projection)
 }
 
 map.once('style.load', async () => {
@@ -47,10 +41,27 @@ map.once('style.load', async () => {
     if (event.key.toLowerCase() === 'p') toggleProjection()
   })
 
+  let countries: Countries
   try {
-    const countries = new Countries(map, await loadBorderIndex())
-    await countries.setBorderYear(MAX_YEAR)
+    countries = new Countries(map, await loadBorderIndex())
   } catch (error) {
     console.warn('Borders unavailable. Showing the basemap only.', error)
+    return
+  }
+
+  try {
+    const state = initialSelection(await loadMetricIndex())
+    selection = state
+    const choropleth = new Choropleth(countries)
+    const show = (year: number) => {
+      state.year = year
+      syncHash(year, state.meta.id, projection)
+      choropleth.show(state.meta, year).catch(error => console.warn('Metric unavailable.', error))
+    }
+    show(state.year)
+    createTimeline(state.year, state.max, show)
+  } catch (error) {
+    console.warn('Metric index unavailable. Showing borders only.', error)
+    await countries.setBorderYear(MAX_YEAR)
   }
 })

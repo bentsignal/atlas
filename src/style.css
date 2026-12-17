@@ -39,7 +39,8 @@ body {
   background: #213247;
 }
 
-#projection:focus-visible {
+#projection:focus-visible,
+#timeline :focus-visible {
   outline: 2px solid #accff4;
   outline-offset: 3px;
 }
@@ -71,4 +72,123 @@ body {
 
 #map .maplibregl-ctrl-attrib-button {
   filter: invert(1);
+}
+
+#timeline {
+  position: fixed;
+  left: 50%;
+  bottom: max(16px, env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  box-sizing: border-box;
+  /* Leave room for the expanded attribution beside the timeline. */
+  width: min(720px, 100% - 700px);
+  padding: 10px 24px 22px 14px;
+  grid-template-columns: 40px 1fr;
+  column-gap: 12px;
+  align-items: center;
+  border-radius: 20px;
+  background: #101c2be6;
+  color: #e2ebf4;
+  font-variant-numeric: tabular-nums;
+  box-shadow: 0 2px 14px #0003;
+  backdrop-filter: blur(10px);
+}
+
+#timeline:not([hidden]) {
+  display: grid;
+}
+
+#timeline .year {
+  grid-column: 1 / -1;
+  padding-left: 10px;
+  text-align: center;
+  font-size: 36px;
+  font-weight: 300;
+  line-height: 1.1;
+}
+
+#timeline button {
+  display: grid;
+  place-items: center;
+  height: 40px;
+  border: 1px solid #c6ddf33b;
+  border-radius: 50%;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+#timeline button:hover {
+  background: #c6ddf31a;
+}
+
+#timeline svg {
+  width: 18px;
+  fill: currentColor;
+}
+
+#timeline .playing .play,
+#timeline button:not(.playing) .pause {
+  display: none;
+}
+
+.scrubber {
+  position: relative;
+  --radius: 7px;
+}
+
+.scrubber input {
+  display: block;
+  width: 100%;
+  height: 40px;
+  margin: 0;
+  appearance: none;
+  cursor: pointer;
+  background: linear-gradient(to right, #accff4 var(--progress), #50657a var(--progress))
+    center / calc(100% - 2 * var(--radius)) 3px no-repeat;
+}
+
+.scrubber input::-webkit-slider-thumb {
+  appearance: none;
+  width: calc(2 * var(--radius));
+  height: calc(2 * var(--radius));
+  border-radius: 50%;
+  background: #e2ebf4;
+}
+
+.scrubber input::-moz-range-thumb {
+  width: calc(2 * var(--radius));
+  height: calc(2 * var(--radius));
+  border: none;
+  border-radius: 50%;
+  background: #e2ebf4;
+}
+
+.ticks {
+  position: absolute;
+  inset: 28px var(--radius) auto;
+  pointer-events: none;
+  color: #a9bed2;
+  font-size: 11px;
+}
+
+.ticks span {
+  position: absolute;
+  transform: translateX(-50%);
+}
+
+.ticks span::before {
+  content: '';
+  display: block;
+  margin: 0 auto 2px;
+  width: 1px;
+  height: 5px;
+  background: #829ab2;
+}
+
+@media (max-width: 1160px) {
+  #timeline {
+    width: min(720px, 100% - 32px);
+    bottom: calc(52px + max(16px, env(safe-area-inset-bottom)));
+  }
 }

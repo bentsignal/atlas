@@ -11,6 +11,8 @@ from .files import ISO3, OUTPUT, download, write_json
 
 FILENAME = "ne_50m_admin_0_countries.geojson"
 URL = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/"
+# Breakaway areas Natural Earth draws separately but statistics report inside the parent country.
+MEMBER_OVERRIDES = {"SOL": "SOM", "CYN": "CYP"}
 SNAPSHOT = {"id": "ne-modern", "from": 1900, "to": 2100, "file": "ne-modern.geojson"}
 
 
@@ -92,7 +94,7 @@ def build() -> None:
             "properties": {
                 "id": entity_id,
                 "name": props["NAME"],
-                "members": [{"iso3": code, "w": 1}],
+                "members": [{"iso3": MEMBER_OVERRIDES.get(code, code), "w": 1}],
                 "labelLon": round(anchor.x, 2),
                 "labelLat": round(anchor.y, 2),
                 "areaKm2": round(area),

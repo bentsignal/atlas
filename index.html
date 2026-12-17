@@ -9,6 +9,19 @@
   </head>
   <body>
     <main id="map" aria-label="World map"></main>
+    <section id="timeline" aria-label="Timeline" hidden>
+      <div class="year" aria-hidden="true"></div>
+      <button type="button" aria-label="Play" aria-keyshortcuts="Space">
+        <svg viewBox="0 0 20 20" aria-hidden="true">
+          <path class="play" d="M5 3l12 7-12 7z" />
+          <path class="pause" d="M4 3h4v14H4zM12 3h4v14h-4z" />
+        </svg>
+      </button>
+      <div class="scrubber">
+        <input type="range" aria-label="Year" step="1" />
+        <div class="ticks" aria-hidden="true"></div>
+      </div>
+    </section>
     <button id="projection" type="button" aria-keyshortcuts="P" hidden>
       <svg viewBox="0 0 20 20" aria-hidden="true">
         <path class="flat" d="M2 5l5-2 6 2 5-2v12l-5 2-6-2-5 2zM7 3v12m6-10v12" />

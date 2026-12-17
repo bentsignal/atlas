@@ -1,5 +1,5 @@
 export const MIN_YEAR = 1900
-export const MAX_YEAR = 2024
+export const MAX_YEAR = new Date().getFullYear()
 export const DATA_BASE = import.meta.env.BASE_URL + 'data/'
 
 export const NO_DATA_COLOR = '#565b63'
