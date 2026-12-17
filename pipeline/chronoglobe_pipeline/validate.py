@@ -153,10 +153,8 @@ def validate_conflicts(data: dict) -> None:
     from .conflicts import END, ISO_BY_GW, START, UCDP_START, UCDP_TYPES, active_entities
 
     active = active_entities()
-    # COW years (before UCDP_START) are only present in local builds with CHRONOGLOBE_INCLUDE_COW=1.
-    first = data["startYear"]
-    if (first not in (START, UCDP_START) or data["endYear"] != END
-            or set(data["years"]) != {str(y) for y in active if y >= first}):
+    if (data["startYear"] != START or data["endYear"] != END
+            or set(data["years"]) != {str(y) for y in active}):
         raise ValueError("Invalid conflict year coverage")
     mapping = data["gwByIso3"]
     if (any(type(code) is not int for code in mapping.values())
@@ -166,10 +164,13 @@ def validate_conflicts(data: dict) -> None:
     wars = data["conflicts"]
     if not wars or wars != sorted(wars, key=lambda w: (w["from"], w["name"])):
         raise ValueError("Missing or unordered conflicts")
+    early = wars[0]["source"]
+    if early not in {"wikidata", "cow"}:
+        raise ValueError("Expected Wikidata or local COW before 1946")
     for i, war in enumerate(wars):
         if (not war["name"].strip() or len(war["name"]) > 60 or war["type"] not in UCDP_TYPES.values()
                 or not START <= war["from"] <= war["to"] <= END
-                or war["source"] != ("cow" if war["from"] < UCDP_START else "ucdp")
+                or war["source"] != (early if war["from"] < UCDP_START else "ucdp")
                 or war["from"] < UCDP_START <= war["to"]):
             raise ValueError(f"Invalid conflict {i}: {war}")
 

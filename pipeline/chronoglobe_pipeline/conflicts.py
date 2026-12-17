@@ -1,4 +1,4 @@
-"""Join COW and UCDP state participation to the borders displayed each year."""
+"""Join Wikidata (or local-only COW) and UCDP to the borders displayed each year."""
 
 import csv
 import os
@@ -236,9 +236,11 @@ def ucdp_conflicts() -> list[Conflict]:
 
 
 def report(years: dict, active: dict, wars: list[Conflict]) -> None:
-    for year, number in [(1914, 106), (1917, 106), (1943, 139), (1950, 235),
+    early = wars[0].source
+    wwi, wwii = (106, 139) if early == "cow" else (361, 362)
+    for year, number in [(1914, wwi), (1917, wwi), (1943, wwii), (1950, 235),
                          (1968, 293), (1991, 371), (2003, 420), (2022, 13243)]:
-        source = "cow" if year < UCDP_START else "ucdp"
+        source = early if year < UCDP_START else "ucdp"
         index = next(i for i, war in enumerate(wars) if war.source == source and war.number == number)
         at_war = {k: pairs for k, pairs in years[str(year)].items() if pairs[0][1] == 2}
         names = sorted(active[year][k] for k, pairs in at_war.items() if [index, 2] in pairs)
@@ -250,15 +252,15 @@ def report(years: dict, active: dict, wars: list[Conflict]) -> None:
 
 
 def build() -> None:
-    # COW terms require written permission to redistribute derived data, so the published
-    # file covers UCDP years only unless CHRONOGLOBE_INCLUDE_COW=1 (local use, or once granted).
+    from .wikidata import wikidata_conflicts
+
+    # Never mix restricted COW participants into the published Wikidata series.
     include_cow = os.environ.get("CHRONOGLOBE_INCLUDE_COW") == "1"
-    start = START if include_cow else UCDP_START
     active = active_entities()
     mapping = modern_codes(active[MODERN["from"]])
-    wars = (cow_conflicts() if include_cow else []) + ucdp_conflicts()
+    wars = (cow_conflicts() if include_cow else wikidata_conflicts(active)) + ucdp_conflicts()
     wars.sort(key=lambda w: (min(w.years), w.name, w.number))
-    years = {str(y): defaultdict(list) for y in active if y >= start}
+    years = {str(y): defaultdict(list) for y in active}
     dropped = 0
     for index, war in enumerate(wars):
         for year, participants in sorted(war.years.items()):
@@ -272,9 +274,8 @@ def build() -> None:
     for year, entities in years.items():
         years[year] = {k: sorted(pairs, key=lambda p: (-p[1], p[0])) for k, pairs in sorted(entities.items())}
     print(f"{len(wars)} conflicts, {dropped} participant records without borders")
-    if include_cow:
-        report(years, active, wars)
+    report(years, active, wars)
     write_json(OUTPUT / "conflicts.json", {
-        "startYear": start, "endYear": END, "conflicts": [w.metadata() for w in wars],
+        "startYear": START, "endYear": END, "conflicts": [w.metadata() for w in wars],
         "years": years, "gwByIso3": mapping,
     })

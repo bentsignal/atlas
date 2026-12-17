@@ -1,0 +1,90 @@
+qid,label,gwcode,from,to,note
+Q30,United States,2,1900,1945,
+Q16,Canada,20,1900,1945,GW lists dominions separately
+Q14905932,Republic of Cuba,40,1902,1945,
+Q96,Mexico,70,1900,1945,
+Q739,Colombia,100,1900,1945,
+Q736,Ecuador,130,1900,1945,
+Q419,Peru,135,1900,1945,
+Q2394474,Estado Novo,140,1937,1945,Vargas government of Brazil
+Q750,Bolivia,145,1900,1945,
+Q733,Paraguay,150,1900,1945,
+Q174193,United Kingdom of Great Britain and Ireland,200,1900,1922,
+Q145,United Kingdom,200,1900,1945,
+Q8680,British Empire,200,1900,1945,Metropole
+Q27,Ireland,205,1922,1945,Free State
+Q1140152,Irish Republic,205,1919,1921,No July 1 polygon until 1922
+Q29999,Kingdom of the Netherlands,210,1900,1945,
+Q55,Netherlands,210,1900,1945,
+Q31,Belgium,211,1900,1945,
+Q32,Luxembourg,212,1900,1945,
+Q70802,French Third Republic,220,1900,1940,
+Q179023,French colonial empire,220,1900,1945,Metropole
+Q142,France,220,1900,1945,
+Q69808,Vichy France,220,1940,1944,
+Q1044536,Spain under the Restoration,230,1900,1931,
+Q178038,Second Spanish Republic,230,1931,1939,
+Q45670,Kingdom of Portugal,235,1900,1910,
+Q200464,Portuguese Empire,235,1900,1945,Metropole
+Q167360,First Portuguese Republic,235,1910,1926,
+Q183,Germany,255,1900,1945,
+Q43287,German Empire,255,1900,1918,
+Q41304,Weimar Republic,255,1918,1933,
+Q7318,Nazi Germany,255,1933,1945,No July 1 polygon in 1945
+Q36,Poland,290,1918,1945,
+Q207272,Second Polish Republic,290,1918,1939,
+Q28513,Austria–Hungary,300,1900,1918,
+Q243652,Hungarian Soviet Republic,310,1919,1919,
+Q516160,First Hungarian Republic,310,1918,1919,
+Q171150,Kingdom of Hungary,310,1920,1945,
+Q28,Hungary,310,1918,1945,
+Q600018,Kingdom of Hungary,310,1920,1945,
+Q140359,First Czechoslovak Republic,315,1918,1938,
+Q33946,Czechoslovakia,315,1918,1945,
+Q430161,Czechoslovak government-in-exile,315,1940,1945,Recognized government with armed forces
+Q172579,Kingdom of Italy,325,1900,1945,
+Q48742118,Fascist Italy,325,1922,1943,
+Q777147,Albanian Kingdom,339,1928,1939,
+Q241748,Kingdom of Serbia,340,1900,1918,
+Q386496,Kingdom of Montenegro,341,1910,1918,
+Q191077,Kingdom of Yugoslavia,345,1918,1945,
+Q209065,Kingdom of Greece,350,1900,1945,
+Q147909,Kingdom of Bulgaria,355,1908,1945,
+Q203493,Kingdom of Romania,360,1900,1945,
+Q34266,Russian Empire,365,1900,1917,
+Q2184,Russian SFSR,365,1917,1922,Before formation of USSR
+Q15180,Soviet Union,365,1922,1945,
+Q191,Estonia,366,1918,1940,
+Q211,Latvia,367,1918,1940,
+Q37,Lithuania,368,1918,1940,
+Q8272919,Republic of Lithuania,368,1918,1940,
+Q33,Finland,375,1917,1945,
+Q20,Norway,385,1905,1945,
+Q35,Denmark,390,1900,1945,
+Q1014,Liberia,450,1900,1945,
+Q207521,Ethiopian Empire,530,1900,1945,
+Q193619,Union of South Africa,560,1910,1945,
+Q63158027,Qajar Iran,630,1900,1925,
+Q207991,Pahlavi dynasty,630,1925,1945,Iran
+Q12560,Ottoman Empire,640,1900,1922,
+Q2949827,Government of the Grand National Assembly,640,1920,1923,Ankara government
+Q43,Turkey,640,1923,1945,
+Q149805,Kingdom of Iraq,645,1932,1945,
+Q79,Egypt,651,1922,1945,
+Q146600,Arab Kingdom of Syria,652,1920,1920,Independent kingdom before French conquest
+Q851,Saudi Arabia,670,1932,1945,
+Q580188,Kingdom of Yemen,678,1918,1945,
+Q889,Afghanistan,700,1900,1945,
+Q1138904,Kingdom of Afghanistan,700,1926,1945,
+Q8733,Qing dynasty,710,1900,1912,
+Q13426199,Republic of China,710,1912,1945,Mainland China
+Q2444884,Tibet,711,1913,1945,GW lists Tibet separately
+Q212056,Mongolian People's Republic,712,1924,1945,
+Q28233,Korean Empire,730,1900,1905,Before protectorate
+Q188712,Empire of Japan,740,1900,1945,
+Q837,Nepal,790,1900,1945,
+Q869,Thailand,800,1900,1945,
+Q252,Indonesia,850,1945,1945,Independence proclaimed after July 1
+Q408,Australia,900,1901,1945,GW lists dominions separately
+Q664,New Zealand,920,1907,1945,
+Q2594990,Dominion of New Zealand,920,1907,1945,

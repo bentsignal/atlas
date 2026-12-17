@@ -1,10 +1,14 @@
 import argparse
+import sys
 
 from . import borders, conflicts, cshapes, metrics
 from .validate import validate
 
 
 def main() -> None:
+    # Redirected Windows logs otherwise lose names outside the local code page.
+    if sys.platform == "win32" and not sys.stdout.isatty():
+        sys.stdout.reconfigure(encoding="utf-8")
     parser = argparse.ArgumentParser(description="Build or validate Chronoglobe data")
     parser.add_argument("step", choices=("borders", "cshapes", "metrics", "conflicts", "all", "validate"))
     step = parser.parse_args().step

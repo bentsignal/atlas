@@ -33,23 +33,43 @@ the next build. Refresh each OWID CSV and its metadata together.
 ## Conflicts
 
 Run `uv run python -m chronoglobe_pipeline conflicts` after both border steps.
-**Check [COW terms](https://correlatesofwar.org/data-sets/) before distributing
-the output.** Commercial use is prohibited. Obtain permission before posting
-the derived data. See [data sources](../docs/DATA_SOURCES.md) for citations.
+Then run `uv run python -m chronoglobe_pipeline metrics` to refresh the War index
+before running `validate`.
 
-- For 1900–1945, COW inter-state and extra-state v4.0 and intra-state v4.1
-  supply both participation periods. Each year of state participation counts
-  as war. Intra-state wars with `Intnl = 1` are internationalized.
-- For 1946–2024, UCDP/PRIO v26.1 supplies primary and secondary state parties
-  on both sides. Location alone never counts. Level 1 means 25–999 battle
-  deaths and level 2 means at least 1,000 in that conflict-year.
-- Each source ID has one label and one type. Labels list up to three opponents
-  by number of years present, with ties in source order. A civil conflict with
-  any internationalized year is marked internationalized for its whole span.
-  Dates span the first and last in-range source years, including any gaps.
-  Only annual entries indicate participation.
+- **1900–1945** uses [Wikidata](https://www.wikidata.org/). See
+  [wikidata.py](chronoglobe_pipeline/wikidata.py) for the SPARQL. Queries use a
+  generic user agent, deterministic batches and a cache keyed by query text.
+  Refresh all `data/raw/wikidata-*.json` together and review the build log.
+- Select dated wars and conquests (including subclasses), plus rebellions,
+  revolts, armed conflicts, invasions and territorial disputes. Require an
+  English Wikipedia article and either at least 1,000 recorded deaths (P1120,
+  largest statement, not an annual count), two distinct mapped states, or
+  explicit inclusion in [the review](chronoglobe_pipeline/wikidata_wars.csv).
+  Its decision column specifies a type, a parent QID, or an exclusion. Omit
+  series and merge component wars, battles and campaigns into the parent
+  for overlapping years (P361 and reviewed indirect links). The Sino-Japanese
+  war appears separately in 1937–1938, then under World War II.
+- Use P710 participants and only named P527/P710 members of reviewed alliances.
+  [State mappings](chronoglobe_pipeline/wikidata_states.csv) select sovereign
+  parties and metropoles. GW lists several dominions separately. A participant
+  defaults to the war's date range, narrowed by P580/P582 statement qualifiers.
+  [Participation review](chronoglobe_pipeline/wikidata_participation.csv)
+  supplies corrections and missing parties, including government forces in
+  civil wars and named combatants from component events. Dates are inclusive,
+  repeated rows allow gaps and empty dates exclude a party. Never infer
+  combat from location, volunteers, aid or alliance affiliation alone.
+- All early participation is level 2. Coverage is selective, especially for
+  civil and colonial wars with missing dates, parties or English articles.
+  The pipeline reports exclusions and each dropped party by year.
+- **Local only**. Setting `CHRONOGLOBE_INCLUDE_COW=1` replaces the entire
+  early period with COW inter-state and extra-state v4.0 and intra-state v4.1.
+  Never publish that output without [permission](https://correlatesofwar.org/data-sets/).
+  Clear the variable and rerun both steps before publishing.
+- **1946–2024** uses UCDP/PRIO v26.1. Level 1 means 25–999 battle deaths
+  and level 2 means at least 1,000 in that conflict-year. Primary and
+  interstate secondary parties receive the conflict intensity. Small groups
+  of internationalized civil war secondary parties receive level 1, and
+  groups of ten or more on one side are omitted.
 - COW 345 through 1918 and UCDP 345 from 2006 identify Serbia (GW 340).
-  Other state codes match GW directly. Unmatched July 1 participants are
-  logged and omitted, even if this leaves a conflict with no mapped parties.
-  From 2020, a checked GW-to-ISO3 table identifies Natural Earth features.
-  Abkhazia and South Ossetia lack separate modern features.
+  Unmatched July 1 participants are logged and omitted. From 2020 a checked
+  GW-to-ISO3 table identifies Natural Earth features.

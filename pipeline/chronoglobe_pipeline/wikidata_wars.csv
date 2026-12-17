@@ -1,0 +1,72 @@
+qid,decision,note
+Q104640811,exclude,Whisky War was a nonviolent territorial dispute
+Q14947002,exclude,Chechen–Russian conflict spans multiple wars and peacetime
+Q124022858,exclude,Angoche is a series of campaigns with no continuous British participation
+Q3916827,exclude,Soviet-Finnish wars is a series
+Q2742886,exclude,Lithuanian wars is a series. Keep individual wars with their own dates
+Q130342467,exclude,Vilnius territorial dispute includes the Polish–Lithuanian War and years without fighting
+Q141649233,exclude,Intermittent Aden border clashes and diplomacy over sixteen years
+Q77458574,exclude,Duplicate Persian border incursion overlapping Ottoman-Qajar War
+Q1747429,interstate,Hungary and Czechoslovakia in the 1919 fighting
+Q13053166,exclude,Red Army operation. Armenia has no contemporary GW polygon and Turkey was not a Red Army belligerent
+Q141284500,exclude,Kru revolt. Foreign assistance and naval presence do not establish fighting by two states
+Q133821317,exclude,Chambelona revolt. US forces protected property rather than fighting rebels
+Q1327772,exclude,Dersim massacre. Fatalities include civilians and the item has no state participants
+Q133696330,extrastate,Anti-colonial fighting in Libya and Tunisia
+Q277450,extrastate,Aceh War against the Netherlands
+Q772814,civil,Caste War in Mexico
+Q214456,extrastate,Philippine–American War
+Q43378,civil,Thousand Days' War in Colombia
+Q215112,extrastate,Second Boer War. British imperial conquest
+Q150229,interstate,Boxer Rebellion and Eight-Nation intervention
+Q356920,extrastate,Anglo-Ashanti War of the Golden Stool
+Q4314901,extrastate,Portuguese colonial war in Angola
+Q1145682,civil,Ilinden–Preobrazhenie Uprising against Ottoman rule
+Q16512674,extrastate,Herero Wars against Germany
+Q705553,extrastate,Maji Maji rebellion against Germany
+Q5682791,civil,Hauran uprising against Ottoman rule
+Q4709163,civil,Albanian revolt against the Ottoman government
+Q4709161,civil,Albanian uprising against the Ottoman government
+Q1280245,civil,Albanian revolt against the Ottoman government
+Q214426,civil,Mexican Revolution
+Q766437,extrastate,Spanish and French colonial war
+Q8064768,extrastate,French colonial war in Morocco
+Q134700781,extrastate,Colonial revolt in Madagascar
+Q7517909,civil,Simko revolt in Persia
+Q842774,interstate,Polish–Ukrainian War. No separate West Ukrainian polygon
+Q208297,extrastate,Irish independence from the UK
+Q543042,Q79911,Latvian independence fighting within Russian Civil War
+Q211855,Q79911,Finnish Civil War has two P361 parents. Prefer Russian Civil War
+Q616851,extrastate,Iraqi revolt against British rule
+Q748042,civil,Irish Civil War
+Q619712,civil,Sheikh Said uprising against Turkey
+Q1968718,extrastate,Great Syrian Revolt against France
+Q279662,civil,Cristero War in Mexico
+Q626264,civil,Ararat uprising against Turkey
+Q179975,civil,Chinese Civil War
+Q10952572,civil,Afghan Civil War
+Q1536533,interstate,Leticia War
+Q46057,extrastate,Arab revolt against British rule in Palestine
+Q6082785,civil,Xinjiang rebellion and Soviet intervention
+Q1332160,extrastate,Indonesian independence from the Netherlands
+Q3365438,extrastate,French colonial war in southern Vietnam
+Q110536154,Q361,Cheikh Said via the South Arabia campaign
+Q150812,Q362,Invasion of Poland
+Q189266,Q362,Eastern Front
+Q172068,Q362,Yugoslavia theatre
+Q223604,Q362,Greco-Italian fighting in the Balkans theatre
+Q696848,Q362,Anglo-Iraqi War in the Middle East theatre
+Q698421,Q362,Italian invasion in the North African theatre
+Q83055,Q362,Operation Barbarossa via Eastern Front
+Q541369,Q362,Invasion of Iran in the Middle East theatre
+Q16471,Q362,Normandy landings
+Q221111,Q362,Operation Dragoon
+Q666414,Q362,Western Allied invasion of Germany
+Q163780,Q362,Slovak National Uprising
+Q104841141,Q362,Operation Alfa
+Q2888837,Q362,Battle of Greece
+Q717127,Q362,Yugoslav theatre
+Q12960723,Q362,Yugoslav theatre
+Q3118964,Q362,Italian theatre
+Q131724619,Q362,Albanian theatre
+Q714644,interstate,Italian invasion of Albania before the start of World War II

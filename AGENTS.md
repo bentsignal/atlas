@@ -148,7 +148,7 @@ joins modern and historical versions through `gwByIso3` and leaves years without
 {
   "startYear": 1900, "endYear": 2024,
   "conflicts": [
-    { "name": "World War I", "type": "interstate", "from": 1914, "to": 1918, "source": "cow" }
+    { "name": "World War I", "type": "interstate", "from": 1914, "to": 1918, "source": "wikidata" }
   ],
   "years": { "1914": { "gw:255": [[0, 2]], "gw:200": [[0, 2]] } },
   "gwByIso3": { "DEU": 255, "FRA": 220 }
@@ -156,13 +156,15 @@ joins modern and historical versions through `gwByIso3` and leaves years without
 ```
 
 - `conflicts[i].type`: `interstate`, `civil`, `internationalized-civil`, `extrastate` (colonial/imperial).
-- `years[Y][entity]` = list of `[conflictIndex, level]`; level `2` = war (≥ 1,000 battle deaths that year, or a COW war),
+- `years[Y][entity]` = list of `[conflictIndex, level]`; level `2` = war (selected war before 1946, ≥ 1,000 battle deaths that year thereafter),
   `1` = minor armed conflict (25–999 battle deaths, UCDP only, so only from 1946). Entities absent from a year were not
   recorded in any conflict that year.
-- Sources: UCDP/PRIO Armed Conflict Dataset for 1946+ (published). Correlates of War for 1900–1945 is built only
-  locally (`CHRONOGLOBE_INCLUDE_COW=1`) until COW grants redistribution permission, so the published file starts at 1946
-  and the app must treat years before `startYear` as no data (gray), never as peace.
-- A country counts when it is a primary warring party at the conflict's intensity. Secondary parties count at the
+- Published sources are Wikidata (CC0, 1900–1945) and UCDP/PRIO (1946+). Only local builds may replace the
+  Wikidata period with Correlates of War (`CHRONOGLOBE_INCLUDE_COW=1`). Never publish COW without permission.
+- Wikidata coverage is selective. Use reviewed state QIDs, participation dates and active July 1 GW entities.
+  Fold component conflicts into their parent for overlapping years. No minor level or annual death threshold applies.
+  See `pipeline/README.md` for the selection rules and review tables.
+- In UCDP a country counts when it is a primary warring party at the conflict's intensity. Secondary parties count at the
   conflict's intensity in interstate conflicts, as level 1 in internationalized civil conflicts, and not at all when
   10+ states are secondary on one side (UN missions, large coalitions). Not merely being the location.
 - In the app, the conflict layer is a metric with `"kind": "conflict"` in `metrics/index.json`: polygons are colored
