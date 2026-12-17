@@ -2,28 +2,38 @@ import type { Map as MapLibreMap } from 'maplibre-gl'
 import { colorFor } from '../color'
 import { NO_DATA_COLOR } from '../config'
 import { polygonValue } from '../data/metrics'
-import type { BorderFeatureProps } from '../data/types'
+import type { BorderCollection, BorderFeatureProps } from '../data/types'
 import type { Choropleth, MetricView } from '../map/choropleth'
 import type { Countries, CountryHit } from '../map/countries'
 import { formatValue, sparkline } from './sparkline'
 
-// Feature properties belong to one cached border snapshot, even when ids recur.
-const charts = new WeakMap<BorderFeatureProps, Map<string, ReturnType<typeof sparkline>>>()
+function historyLine({ entityFrom, entityTo, status }: BorderFeatureProps) {
+  const facts = []
+  // CShapes truncates lifetimes at its coverage edges.
+  if (entityTo != null && entityTo < 2019) {
+    facts.push(entityFrom == null || entityFrom === 1886 ? `until ${entityTo}` : `${entityFrom}–${entityTo}`)
+  }
+  if (status === 'dependency') facts.push('Dependency')
+  return facts.join(' · ')
+}
 
-function chartFor(country: BorderFeatureProps, { meta, file }: MetricView) {
-  let cache = charts.get(country)
+// At most one chart per polygon version, even after switching metrics.
+type Chart = ReturnType<typeof sparkline>
+const charts = new WeakMap<BorderCollection, Map<string, { metric: string; chart: Chart }>>()
+
+function chartFor(snapshot: BorderCollection, country: BorderFeatureProps, { meta, file }: MetricView) {
+  let cache = charts.get(snapshot)
   if (!cache) {
     cache = new Map()
-    charts.set(country, cache)
+    charts.set(snapshot, cache)
   }
-  let chart = cache.get(meta.id)
-  if (!chart) {
-    const exact = { ...meta, tolerance: 0 }
-    const values = file.world.map((_, i) =>
-      polygonValue(exact, file, country.members, file.startYear + i)?.value ?? null)
-    chart = sparkline(values, file.startYear, 140, 32, meta.domain)
-    cache.set(meta.id, chart)
-  }
+  const cached = cache.get(country.id)
+  if (cached?.metric === meta.id) return cached.chart
+  const exact = { ...meta, tolerance: 0 }
+  const values = file.world.map((_, i) =>
+    polygonValue(exact, file, country.members, file.startYear + i)?.value ?? null)
+  const chart = sparkline(values, file.startYear, 140, 32, meta.domain)
+  cache.set(country.id, { metric: meta.id, chart })
   return chart
 }
 
@@ -47,6 +57,7 @@ export function createTooltip(map: MapLibreMap, countries: Countries, choropleth
   const legend = document.querySelector<HTMLElement>('#legend')!
   const timeline = document.querySelector<HTMLElement>('#timeline')!
   const name = card.querySelector<HTMLElement>('.country')!
+  const history = card.querySelector<HTMLElement>('.history')!
   const chip = card.querySelector<HTMLElement>('.chip')!
   const reading = card.querySelector<HTMLElement>('.value')!
   const notes = card.querySelector<HTMLElement>('.notes')!
@@ -55,6 +66,19 @@ export function createTooltip(map: MapLibreMap, countries: Countries, choropleth
   let hovered: CountryHit | null = null
   let rendered: MetricView | null = null
   let featureId: string | undefined
+  let refreshing = false
+
+  function refreshHits() {
+    refreshing = false
+    if (map.isMoving()) return
+    if (pinned) {
+      pinned = countries.hitAt(pinned.lngLat)
+      if (!pinned) hovered = null
+    }
+    if (hovered) hovered = countries.hitAt(hovered.lngLat)
+    countries.highlight(hovered)
+    update()
+  }
 
   function update() {
     const target = pinned ?? hovered
@@ -74,6 +98,11 @@ export function createTooltip(map: MapLibreMap, countries: Countries, choropleth
 
     if (target.id !== featureId || rendered !== view) {
       const country = countries.features.find(f => f.properties.id === target.id)?.properties
+      const staleHover = pinned && hovered && !countries.features.some(f => f.properties.id === hovered?.id)
+      if ((!country || staleHover) && !refreshing) {
+        refreshing = true
+        countries.whenRendered(refreshHits)
+      }
       if (!country) {
         card.hidden = true
         return
@@ -83,6 +112,7 @@ export function createTooltip(map: MapLibreMap, countries: Countries, choropleth
       const { meta, year } = view
       const result = choropleth.valueFor(target.id)
       name.textContent = country.name
+      history.textContent = historyLine(country)
       chip.style.background = result ? colorFor(meta, result.value) : NO_DATA_COLOR
       reading.textContent = result ? formatValue(meta, result.value) : `No data for ${year}`
       reading.classList.toggle('muted', !result)
@@ -93,7 +123,7 @@ export function createTooltip(map: MapLibreMap, countries: Countries, choropleth
       }
       if (result?.composite) details.push(`Combined from ${result.contributors} modern countries`)
       notes.textContent = details.join('\n')
-      const chart = chartFor(country, view)
+      const chart = chartFor(countries.snapshot, country, view)
       if (trend.firstChild !== chart.svg) trend.replaceChildren(chart.svg)
       chart.mark(year)
     }
@@ -102,23 +132,25 @@ export function createTooltip(map: MapLibreMap, countries: Countries, choropleth
   }
 
   countries.onHover(country => {
-    if (pinned) return
     hovered = country
-    update()
+    countries.highlight(hovered)
+    if (!pinned) update()
   })
   countries.onClick(country => {
-    hovered = null
-    pinned = country
+    pinned = hovered = country
+    countries.highlight(country)
     update()
   })
   window.addEventListener('keydown', event => {
     if (event.key === 'Escape') {
       pinned = hovered = null
+      countries.highlight(null)
       update()
     }
   })
   map.on('movestart', () => {
     hovered = null
+    countries.highlight(null)
     card.hidden = true
   })
   map.on('moveend', update)

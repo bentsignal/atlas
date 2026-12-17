@@ -28,5 +28,7 @@ export function createMap(container: HTMLElement, projection: Projection): Map {
   })
   map.setPadding({ bottom: timelineHeight })
   map.addControl(new AttributionControl({ compact: true }), 'bottom-left')
+  // Allow the headless screenshot script to frame a region in development.
+  if (import.meta.env.DEV) Object.assign(window, { __map: map })
   return map
 }

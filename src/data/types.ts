@@ -9,7 +9,12 @@ export interface BorderSnapshot {
 
 export interface BorderFeatureProps {
   id: string
+  entity?: string
   name: string
+  from?: number
+  to?: number
+  entityFrom?: number
+  entityTo?: number
   members: { iso3: string; w: number }[]
   labelLon: number
   labelLat: number
