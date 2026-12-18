@@ -11,8 +11,8 @@ uv manages Python 3.13 and the Python dependencies.
 | `cliopatria` | Writes `cliopatria-early.geojson` (1000–1799) and `cliopatria.geojson` (1800–1885) under `public/data/borders/`. Run after `cshapes` for the 1885/1886 area comparison. |
 | `cshapes` | Writes July 1 borders for 1886–2019 to `public/data/borders/cshapes.geojson`. Reports border changes, status counts, unmatched GW codes, mixed cases, spot checks, and any area weighting due to missing OWID population data. |
 | `metrics` | Writes published Gapminder, Maddison, World Bank PIP and OWID series to `public/data/metrics/<id>.json` and metadata to `public/data/metrics/index.json`. Missing years stay null. |
-| `conflicts` | Writes annual state participation for 1800–2024 to `public/data/conflicts.json`. Reports code mappings, unmatched parties, war spot checks and distinct participants by decade. |
-| `validate` | Checks the generated files offline for duplicate border IDs, overlapping versions, invalid ranges, missing or invalid CShapes status, geometry and label issues, crosswalk weights, country codes, series lengths, conflict indices, levels, sources and active participants. |
+| `conflicts` | Writes annual state participation for 1800–2024 to `public/data/conflicts.json`. Reports code mappings, unmatched parties, war spot checks, distinct participants and Wikidata certainty shares by decade. |
+| `validate` | Checks the generated files offline for duplicate border IDs, overlapping versions, invalid ranges, missing or invalid CShapes status, geometry and label issues, crosswalk weights, country codes, series lengths, conflict indices, levels, grades, sources and active participants. |
 
 Each border step indexes all available snapshots in `public/data/borders/index.json`.
 
@@ -295,3 +295,33 @@ before running `validate`.
 - COW 345 through 1918 and UCDP 345 from 2006 identify Serbia (GW 340).
   Unmatched July 1 participants are logged and omitted. From 2020 a checked
   GW-to-ISO3 table identifies Natural Earth features.
+
+### War participation certainty
+
+Grade each selected Wikidata conflict, entity and year once. Keep the best
+grade across mapped actors and folded components in overlapping years.
+Grading never adds participants or changes intensity. Each entry is
+`[conflictIndex, level, grade]` with grade 3 omitted. UCDP and local COW
+always use the two-element form. The decade report counts each conflict
+separately and ends the Wikidata series in 1945.
+
+- **Documented (3)** takes precedence. Accept explicit inclusive dates in
+  [the participation review](chronoglobe_pipeline/wikidata_participation.csv)
+  or a matching dated event. Follow one or more P361 links from the event
+  to the war. Require a P710 participant that maps to the same border entity
+  in that year under the reviewed state dates. Use P585 or the inclusive
+  P580–P582 interval, with precision ≥9 (year or finer) on each date used.
+  A lone endpoint does not establish an interval.
+- **Uncertain (1)** applies if either war date has precision below 9 or
+  the war's P580, P582 or relevant P710 statement carries an uncertainty
+  qualifier (P1480). See `UNCERTAIN` in [wikidata.py](chronoglobe_pipeline/wikidata.py)
+  for the QIDs, including circa, disputed, possibly and presumably.
+  A folded claim retains the originating war's date and participant flags.
+- **Estimate (2)** covers all other years inferred from war or participant spans.
+
+Eric Min's [reviewed battles](wikidata-review.md#min-cross-check) also
+corroborate grade 3 for 1823–1899. Match `iwdNum` to a war and an individual
+attacker or defender to a reviewed state using `MIN_WARS` and `MIN_STATES`.
+Use inclusive battle years only. Skip composite labels such as “Allies”,
+unmatched sides and years outside selected participation. Cache the TSV as
+`data/raw/min-battles-v1.tsv`.

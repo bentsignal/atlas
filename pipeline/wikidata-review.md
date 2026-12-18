@@ -29,7 +29,7 @@ After resolving indices, the only changes in 1900–2024 are GW 563 and 564 in t
 
 [Eric Min, Interstate War Battle Dataset v1](https://doi.org/10.7910/DVN/KLQFAP) ([TSV](https://dataverse.harvard.edu/api/access/datafile/4435240), CC0) was cached as `data/raw/min-battles-v1.tsv` for review only. Group the 365 rows starting in 1823–1899 by `iwdNum`, check the named sides and compare battle years against each side’s displayed years. The years column includes battle end years. It gives neither continuous participation nor annual intensity.
 
-Of 29 groups, 27 have corresponding wars, one has only a partial match (21) and one is excluded (6). Some matches still have year or participant differences. No battles enter the build.
+Of 29 groups, 27 have corresponding wars, one has only a partial match (21) and one is excluded (6). Some matches still have year or participant differences. The subsequent [certainty step](README.md#war-participation-certainty) uses named sides and battle years solely to corroborate existing participation.
 
 | ID | Min war | Battle years | Wikidata item | Review |
 |---:|---|---|---|---|

@@ -117,6 +117,7 @@ class Conflict:
     # Preserve source dates even if a participant has no active July 1 polygon.
     # Wikidata resolves border keys directly. COW and UCDP supply numeric GW codes.
     years: dict[int, dict[int | str, int]] = field(default_factory=lambda: defaultdict(dict))
+    grades: dict[tuple[int, str], int] = field(default_factory=dict)
 
     def metadata(self) -> dict:
         return {"name": self.name, "type": self.kind, "from": min(self.years),
@@ -255,12 +256,24 @@ def report(years: dict, active: dict, wars: list[Conflict]) -> None:
         source = early if year < UCDP_START else "ucdp"
         index = next(i for i, war in enumerate(wars) if war.source == source and war.number == number)
         at_war = {k: pairs for k, pairs in years[str(year)].items() if pairs[0][1] == 2}
-        names = sorted(active[year][k] for k, pairs in at_war.items() if [index, 2] in pairs)
+        names = sorted(active[year][k] for k, entries in at_war.items()
+                       if any(entry[:2] == [index, 2] for entry in entries))
         print(f"{year}: {len(at_war)} at war, {len(names)} in {wars[index].name}: {', '.join(names)}")
     for first in range(min(map(int, years)), END + 1, 10):
         last = min(first + 9, END)
         entities = {k for y in range(first, last + 1) for k in years[str(y)]}
         print(f"{first}-{last}: {len(entities)} distinct entities at level 1 or 2")
+    if early == "wikidata":
+        print("Wikidata participation-years by certainty (1 uncertain, 2 estimate, 3 documented)")
+        for first in range(START, UCDP_START, 10):
+            last = min(first + 9, UCDP_START - 1)
+            counts = Counter(entry[2] if len(entry) == 3 else 3
+                             for y in range(first, last + 1)
+                             for entries in years[str(y)].values() for entry in entries)
+            total = counts.total()
+            if total:
+                shares = ", ".join(f"{grade}: {counts[grade] / total:.1%}" for grade in (1, 2, 3))
+                print(f"{first}-{last} ({total}): {shares}")
 
 
 def build() -> None:
@@ -287,7 +300,8 @@ def build() -> None:
                     print(f"Drop {year} GW {code}: {war.source} {war.number} {war.name} (no active border)")
                     dropped += 1
                     continue
-                years[str(year)][entity].append([index, level])
+                grade = war.grades.get((year, entity), 3)
+                years[str(year)][entity].append([index, level] if grade == 3 else [index, level, grade])
     for year, entities in years.items():
         years[year] = {k: sorted(pairs, key=lambda p: (-p[1], p[0])) for k, pairs in sorted(entities.items())}
     print(f"{len(wars)} conflicts, {dropped} participant records without borders")

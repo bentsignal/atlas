@@ -265,7 +265,10 @@ def validate_conflicts(data: dict) -> None:
             if entity not in active[year] or (entity.startswith("iso:") and entity[4:] not in mapping):
                 raise ValueError(f"No active conflict entity {entity} in {year}")
             seen = set()
-            for index, level in pairs:
+            for entry in pairs:
+                if not isinstance(entry, list) or len(entry) not in (2, 3):
+                    raise ValueError(f"Invalid conflict entry {entry} for {entity} in {year}")
+                index, level = entry[:2]
                 if type(index) is not int or not 0 <= index < len(wars) or index in seen:
                     raise ValueError(f"Invalid or duplicate conflict {index} for {entity} in {year}")
                 seen.add(index)
@@ -273,6 +276,9 @@ def validate_conflicts(data: dict) -> None:
                     raise ValueError(f"Conflict {index} outside its range for {entity} in {year}")
                 if type(level) is not int or level not in (1, 2) or (year < UCDP_START and level != 2):
                     raise ValueError(f"Invalid conflict level {level} for {entity} in {year}")
+                if len(entry) == 3 and (wars[index]["source"] != "wikidata"
+                                        or type(entry[2]) is not int or entry[2] not in (1, 2)):
+                    raise ValueError(f"Invalid conflict grade {entry[2]} for {entity} in {year}")
             if not pairs or pairs != sorted(pairs, key=lambda p: (-p[1], p[0])):
                 raise ValueError(f"Empty or unordered conflicts for {entity} in {year}")
     print(f"Validated {len(wars)} conflicts, {len(data['years'])} years, {len(mapping)} modern GW codes")

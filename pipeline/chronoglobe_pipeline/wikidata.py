@@ -3,12 +3,14 @@
 import csv
 import json
 from collections import defaultdict
+from collections.abc import Iterator
 from dataclasses import dataclass, field
 from graphlib import TopologicalSorter
 from hashlib import sha256
-from itertools import batched
+from itertools import batched, chain
 from pathlib import Path
 from time import sleep
+from typing import NamedTuple
 from urllib.error import HTTPError
 from urllib.parse import urlencode, unquote
 
@@ -68,6 +70,76 @@ SELECT DISTINCT ?war ?actor ?actorLabel ?joined ?left WHERE {
 """
 
 
+# Start from the selected wars, including their folded components. Follow
+# P361 backwards so WDQS need not scan all dated events on Wikidata.
+EVENTS = """
+SELECT DISTINCT ?war ?event ?actor ?kind (YEAR(?time) AS ?year) WHERE {
+  hint:Query hint:optimizer "None" .
+  VALUES ?war { WARS }
+  ?event wdt:P361+ ?war . hint:Prior hint:gearing "reverse" .
+  FILTER(?event != ?war)
+  ?event wdt:P710 ?actor .
+  VALUES (?prop ?value ?kind) {
+    (p:P585 psv:P585 "point") (p:P580 psv:P580 "start") (p:P582 psv:P582 "end")
+  }
+  ?event ?prop ?statement .
+  ?statement a wikibase:BestRank ; ?value ?date .
+  ?date wikibase:timePrecision ?precision ; wikibase:timeValue ?time .
+  FILTER(?precision >= 9)
+}
+"""
+
+SIGNALS = """
+SELECT DISTINCT ?war ?actor ?joined ?left ?precision ?circumstance WHERE {
+  VALUES ?war { WARS }
+  ?war (p:P580|p:P582|p:P710) ?statement .
+  ?statement wikibase:rank ?rank .
+  FILTER(?rank != wikibase:DeprecatedRank)
+  OPTIONAL { ?statement pq:P1480 ?circumstance }
+  OPTIONAL {
+    ?statement a wikibase:BestRank ; (psv:P580|psv:P582)/wikibase:timePrecision ?precision .
+  }
+  OPTIONAL {
+    ?statement ps:P710 ?actor .
+    OPTIONAL { ?statement pq:P580 ?joined }
+    OPTIONAL { ?statement pq:P582 ?left }
+  }
+  FILTER(BOUND(?actor) || BOUND(?precision))
+}
+"""
+
+# P1480 also has non-uncertainty values (e.g. calendar conventions).
+UNCERTAIN = {
+    "Q5727902", "Q21818619", "Q60070514", "Q27058", "Q21097017",  # circa, near, approximations
+    "Q18912752", "Q104378399", "Q28831311",  # disputed, dubious, unconfirmed
+    "Q30230067", "Q56644435", "Q18122778",  # possibly, probably, presumably
+    "Q32188232", "Q18603603", "Q59783740",  # allegedly, hypothetically, according to some sources
+    "Q13649246", "Q86454040", "Q124058039",  # uncertainty, uncertain existence or identification
+    "Q106160493", "Q37113960", "Q70650920",  # undetermined, estimate, dubious role
+}
+
+# Reviewed iwdNum matches in wikidata-review.md. Exclude the Roman Republic
+# (6), composite sides such as "Allies" and names with no unambiguous state.
+MIN_WARS = {
+    1: "Q5887690", 2: "Q287942", 3: "Q6683", 4: "Q920894", 5: "Q685683",
+    7: "Q3042457", 8: "Q254106", 9: "Q617772", 10: "Q540978", 11: "Q1540737",
+    12: "Q140467876", 13: "Q228284", 14: "Q952881", 15: "Q3118971", 16: "Q154981",
+    17: "Q58947", 18: "Q742813", 19: "Q153650", 20: "Q46083", 21: "Q124255535",
+    22: "Q174205", 23: "Q152004", 24: "Q616939", 25: "Q706183", 26: "Q5918797",
+    27: "Q178687", 28: "Q657055", 29: "Q12583",
+}
+MIN_STATES = {
+    "France": "Q142", "Spain": "Q29", "Russia": "Q34266", "Turkey": "Q12560",
+    "Mexico": "Q96", "United States": "Q30", "Sardinia": "Q165154", "Austria": "Q131964",
+    "Denmark": "Q35", "Prussia": "Q38872", "Argentina": "Q832554", "Brazil": "Q217230",
+    "Iran": "Q189326", "United Kingdom": "Q145", "Morocco": "Q12183875",
+    "Papal States": "Q170174", "Two Sicilies": "Q180393", "Ecuador": "Q736",
+    "Colombia": "Q739", "Paraguay": "Q733", "Honduras": "Q783", "El Salvador": "Q792",
+    "Chile": "Q298", "Egypt": "Q127861", "China": "Q8733", "Guatemala": "Q774",
+    "Japan": "Q188712", "Greece": "Q209065",
+}
+
+
 def query(sparql: str) -> list[dict[str, str]]:
     key = sha256(sparql.encode()).hexdigest()[:16]
     url = "https://query.wikidata.org/sparql?" + urlencode({"format": "json", "query": sparql})
@@ -86,17 +158,30 @@ def query(sparql: str) -> list[dict[str, str]]:
              for k, v in row.items()} for row in rows]
 
 
-def participants(ids: set[str]) -> list[dict[str, str]]:
+def batched_query(sparql: str, ids: set[str]) -> list[dict[str, str]]:
     rows = []
     for batch in batched(sorted(ids), 55):
         values = " ".join(f"wd:{qid}" for qid in batch)
-        rows.extend(query(PARTICIPANTS.replace("WARS", values)))
+        rows.extend(query(sparql.replace("WARS", values)))
     return rows
 
 
 def table(name: str) -> list[dict[str, str]]:
     with Path(__file__).with_name(f"wikidata_{name}.csv").open(encoding="utf-8", newline="") as f:
         return list(csv.DictReader(f))
+
+
+class Claim(NamedTuple):
+    """Original war and P710 statement, retained through alliance expansion and folds."""
+
+    war: str
+    actor: str
+    joined: str
+    left: str
+
+    @classmethod
+    def from_row(cls, row: dict[str, str]) -> "Claim":
+        return cls(row["war"], row["actor"], row.get("joined", ""), row.get("left", ""))
 
 
 @dataclass
@@ -109,7 +194,8 @@ class Candidate:
     article: str = ""
     classes: set[str] = field(default_factory=set)
     parents: set[str] = field(default_factory=set)
-    actors: dict[str, set[int]] = field(default_factory=lambda: defaultdict(set))
+    actors: dict[str, dict[int, set[Claim]]] = field(
+        default_factory=lambda: defaultdict(lambda: defaultdict(set)))
 
     def years(self) -> set[int]:
         return set(range(self.start, self.end + 1))
@@ -122,18 +208,19 @@ def candidates() -> tuple[dict[str, Candidate], dict[str, str]]:
     for row in query(GROUPS):
         groups[row["group"]].append(row)
 
-    def add(war: Candidate, row: dict, years: set[int], seen: set[str]) -> None:
+    def add(war: Candidate, row: dict, years: set[int], seen: set[str], claim: Claim) -> None:
         actor = row["actor"]
         labels[actor] = row["actorLabel"]
         if "joined" in row:
             years = {y for y in years if y >= int(row["joined"][:4])}
         if "left" in row:
             years = {y for y in years if y <= int(row["left"][:4])}
-        war.actors[actor].update(years)
+        for year in years:
+            war.actors[actor][year].add(claim)
         # Only explicitly named P527/P710 members of the reviewed alliances.
         if actor not in seen:
             for member in groups.get(actor, []):
-                add(war, member, years, seen | {actor})
+                add(war, member, years, seen | {actor}, claim)
 
     # Keep the original query batches stable. Items crossing 1900 share one
     # candidate and one set of participant years across both windows.
@@ -160,13 +247,13 @@ def candidates() -> tuple[dict[str, Candidate], dict[str, str]]:
                 war.article = row["article"]
                 if war.name == qid:
                     war.name = unquote(war.article.split("/wiki/")[-1]).replace("_", " ")
-        for row in participants(english):
+        for row in batched_query(PARTICIPANTS, english):
             war = wars[row["war"]]
-            add(war, row, war.years(), set())
+            add(war, row, war.years(), set(), Claim.from_row(row))
     return wars, labels
 
 
-def select(wars: dict[str, Candidate], states: dict) -> tuple[dict[str, str], dict[str, str]]:
+def select(wars: dict[str, Candidate], states: dict) -> tuple[dict[str, str], dict[str, str], dict[str, str]]:
     review = {row["qid"]: row for row in table("wars")}
     kinds, excluded, fold = {}, {}, {}
     for qid, war in wars.items():
@@ -218,21 +305,96 @@ def select(wars: dict[str, Candidate], states: dict) -> tuple[dict[str, str], di
         if not overlap:
             raise ValueError(f"Disjoint Wikidata parent {parent} of {qid}")
         for actor, years in war.actors.items():
-            target.actors[actor].update(years & overlap)
+            for year in years.keys() & overlap:
+                target.actors[actor][year].update(years[year])
         if qid in kinds and war.start < target.start and war.end >= target.start:
             war.end = target.start - 1
             print(f"Fold {qid} {war.name} into {parent} from {target.start}")
         else:
             kinds.pop(qid, None)
             excluded[qid] = f"part of {target.name} ({parent})"
-    return kinds, excluded
+    return kinds, excluded, fold
+
+
+def entity_for(code: str, year: int, hb_by_gw: dict[str, str]) -> str | None:
+    if year < CSHAPES["from"]:
+        return code if code.startswith("hb:") else hb_by_gw.get(code)
+    return "gw:" + code
+
+
+def event_years(rows: list[dict[str, str]]) -> Iterator[tuple[str, str, int]]:
+    # Pair endpoints only within the same event. A lone start or end cannot
+    # establish an interval, and separate point dates do not fill a gap.
+    dates = defaultdict(lambda: defaultdict(set))
+    for row in rows:
+        key = row["war"], row["event"], row["actor"]
+        dates[key][row["kind"]].add(int(row["year"]))
+    for (war, _, actor), times in dates.items():
+        years = times["point"]
+        for start in times["start"]:
+            for end in times["end"]:
+                years.update(range(max(START, start), min(UCDP_START - 1, end) + 1))
+        for year in years:
+            yield war, actor, year
+
+
+def min_years() -> Iterator[tuple[str, str, int]]:
+    path = download("https://dataverse.harvard.edu/api/access/datafile/4435240", "min-battles-v1.tsv")
+    with path.open(encoding="utf-8", newline="") as file:
+        for row in csv.DictReader(file, delimiter="\t"):
+            war = MIN_WARS.get(int(row["iwdNum"]))
+            if not war:
+                continue
+            for side in ("attacker", "defender"):
+                actor = MIN_STATES.get(row[side])
+                if actor:
+                    for year in range(int(row["startYear"]), int(row["endYear"]) + 1):
+                        yield war, actor, year
+
+
+@dataclass
+class Evidence:
+    uncertain_dates: set[str] = field(default_factory=set)
+    uncertain_claims: set[Claim] = field(default_factory=set)
+    documented: set[tuple[str, str, int]] = field(default_factory=set)
+
+    def grade(self, claim: Claim, target: str, entity: str, year: int, fold: dict[str, str]) -> int:
+        # A component retains its own date and statement flags. Dated evidence
+        # can corroborate the participation anywhere along its fold path.
+        war = claim.war
+        while True:
+            if (war, entity, year) in self.documented:
+                return 3
+            if war == target:
+                break
+            war = fold[war]
+        return 1 if claim.war in self.uncertain_dates or claim in self.uncertain_claims else 2
+
+
+def evidence(ids: set[str], states: dict, hb_by_gw: dict[str, str]) -> Evidence:
+    result = Evidence()
+    for row in batched_query(SIGNALS, ids):
+        if int(row.get("precision", 9)) < 9 or row.get("circumstance") in UNCERTAIN:
+            if "actor" in row:
+                result.uncertain_claims.add(Claim.from_row(row))
+            else:
+                result.uncertain_dates.add(row["war"])
+
+    for war, actor, year in chain(event_years(batched_query(EVENTS, ids)), min_years()):
+        state = states.get(actor)
+        if state and int(state["from"]) <= year <= int(state["to"]):
+            entity = entity_for(state["code"], year, hb_by_gw)
+            if entity:
+                result.documented.add((war, entity, year))
+    return result
 
 
 def wikidata_conflicts(active: dict[int, dict[str, str]], gw_by_hb: dict[str, int]) -> list[Conflict]:
     hb_by_gw = {str(gw): hb for hb, gw in gw_by_hb.items()}
     wars, labels = candidates()
     states = {r["qid"]: r for r in table("states")}
-    kinds, excluded = select(wars, states)
+    kinds, excluded, fold = select(wars, states)
+    signals = evidence(kinds.keys() | fold.keys(), states, hb_by_gw)
     overrides = defaultdict(dict)
     reasons = {}
     for row in table("participation"):
@@ -251,9 +413,9 @@ def wikidata_conflicts(active: dict[int, dict[str, str]], gw_by_hb: dict[str, in
     for qid in sorted(kinds):
         war = wars[qid]
         conflict = Conflict("wikidata", int(qid[1:]), war.name, kinds[qid])
-        actors = war.actors
+        actors = {actor: set(years) for actor, years in war.actors.items()}
         for actor, years in overrides[qid].items():
-            for year in sorted((actors[actor] & war.years()) - years):
+            for year in sorted((actors.get(actor, set()) & war.years()) - years):
                 print(f"Drop {year} {qid} {actor} {labels[actor]} ({reasons[qid, actor]})")
             actors[actor] = years
         for actor in sorted(actors):
@@ -265,12 +427,14 @@ def wikidata_conflicts(active: dict[int, dict[str, str]], gw_by_hb: dict[str, in
                     reason = "outside state dates"
                 else:
                     code = state["code"]
-                    if year < CSHAPES["from"]:
-                        entity = code if code.startswith("hb:") else hb_by_gw.get(code)
-                    else:
-                        entity = "gw:" + code
+                    entity = entity_for(code, year, hb_by_gw)
                     if entity in active[year]:
                         conflict.years[year][entity] = 2
+                        grade = 3 if actor in overrides[qid] else max(
+                            signals.grade(claim, qid, entity, year, fold)
+                            for claim in war.actors[actor][year])
+                        key = year, entity
+                        conflict.grades[key] = max(grade, conflict.grades.get(key, 0))
                         continue
                     reason = (f"no active polygon for {entity}" if entity else
                               f"no Cliopatria continuation for GW {code}")
