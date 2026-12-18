@@ -124,11 +124,16 @@ export function createTooltip(map: MapLibreMap, countries: Countries, choropleth
       if (chart.periods) {
         const periods = chart.periods
         const selected = periods.findIndex(({ from, to }) => from <= year && year <= to)
-        const start = Math.max(0, selected - 7)
-        current = selected - start
-        lines = periods.slice(start, start + 8).map(({ from, to, name }) =>
+        const start = Math.max(0, Math.min(selected - 7, periods.length - 8))
+        const end = Math.min(periods.length, start + 8)
+        lines = periods.slice(start, end).map(({ from, to, name }) =>
           `${from === to ? from : `${from}–${to}`} ${name}`)
-        if (periods.length > 8) lines.push(`+${periods.length - 8} more`)
+        current = selected - start
+        if (start > 0) {
+          lines.unshift(`+${start} earlier`)
+          current++
+        }
+        if (end < periods.length) lines.push(`+${periods.length - end} later`)
       }
       while (notes.childElementCount > lines.length) notes.lastElementChild!.remove()
       lines.forEach((text, i) => {

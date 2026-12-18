@@ -1,26 +1,9 @@
 import { MIN_YEAR, TIMELINE_SCALE } from '../config'
+import { timelineScale, type TimelineScale } from '../scale'
 import { saveSpeed, speeds, type Selection } from '../state'
 
-// Interpolate in either direction along the same piecewise linear scale.
-function interpolate(value: number, axis: 0 | 1) {
-  let i = 1
-  while (i < TIMELINE_SCALE.length - 1 && TIMELINE_SCALE[i][axis] < value) i++
-  const a = TIMELINE_SCALE[i - 1]
-  const b = TIMELINE_SCALE[i]
-  const t = (value - a[axis]) / (b[axis] - a[axis])
-  return a[1 - axis] + t * (b[1 - axis] - a[1 - axis])
-}
-
-function timelineScale(max: number) {
-  const start = interpolate(MIN_YEAR, 0)
-  const span = interpolate(max, 0) - start
-  const position = (year: number) => span ? (interpolate(year, 0) - start) / span : 0
-  const yearAt = (fraction: number) => Math.round(interpolate(start + fraction * span, 1))
-  const percent = (year: number) => `${100 * position(year)}%`
-  return { position, yearAt, percent }
-}
-
-function drawTicks(track: HTMLElement, width: number, max: number, scale: ReturnType<typeof timelineScale>) {
+function drawTicks(track: HTMLElement, width: number, scale: TimelineScale) {
+  const { max } = scale
   track.replaceChildren()
   if (!width || max <= MIN_YEAR) return
   const labelWidth = 35
@@ -65,7 +48,7 @@ export function createTimeline(
   slider.max = String(max)
   const ticks = panel.querySelector<HTMLElement>('.ticks')!
   let scale = timelineScale(max)
-  new ResizeObserver(([entry]) => drawTicks(ticks, entry.contentRect.width, max, scale)).observe(ticks)
+  new ResizeObserver(([entry]) => drawTicks(ticks, entry.contentRect.width, scale)).observe(ticks)
 
   let timer: number | undefined
   let dragging = false
@@ -272,7 +255,7 @@ export function createTimeline(
       max = next
       slider.max = String(max)
       scale = timelineScale(max)
-      drawTicks(ticks, ticks.clientWidth, max, scale)
+      drawTicks(ticks, ticks.clientWidth, scale)
       year = Math.min(year, max)
       if (year === max && !playback.loop) pause()
       renderLoop()

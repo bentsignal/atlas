@@ -1,6 +1,7 @@
-import { MAX_YEAR, MIN_YEAR } from './config'
+import { MIN_YEAR } from './config'
 import type { MetricMeta } from './data/types'
 import type { Projection } from './map/style'
+import { timelineMax } from './scale'
 
 const storageKey = 'chronoglobe.projection'
 const speedKey = 'chronoglobe.speed'
@@ -50,7 +51,7 @@ export function saveSpeed(speed: number) {
 export function initialSelection(metrics: MetricMeta[]) {
   const meta = metrics.find(metric => metric.id === params.get('metric')) ?? metrics[0]
   if (!meta) throw new Error('Empty metric index')
-  const max = Math.min(MAX_YEAR, meta.endYear)
+  const max = timelineMax(meta.endYear)
   const defaultYear = Math.min(max, meta.defaultYear ?? max)
   const year = Number(params.get('year'))
   const range = /^(\d+)-(\d+)$/.exec(params.get('loop') ?? '')

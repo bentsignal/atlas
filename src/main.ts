@@ -6,6 +6,7 @@ import { loadMetricIndex } from './data/metrics'
 import { Choropleth } from './map/choropleth'
 import { Countries } from './map/countries'
 import { createMap, overviewZoom } from './map/map'
+import { timelineMax } from './scale'
 import { initialProjection, initialSelection, saveProjection, syncHash } from './state'
 import { createLegend } from './ui/legend'
 import { createTimeline } from './ui/timeline'
@@ -72,7 +73,7 @@ map.once('style.load', async () => {
     const updateTooltip = createTooltip(map, countries, choropleth)
     const updateLegend = createLegend(metrics, meta => {
       state.meta = meta
-      state.max = Math.min(MAX_YEAR, meta.endYear)
+      state.max = timelineMax(meta.endYear)
       show(setMax(state.max))
     })
     show(state.year)

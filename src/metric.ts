@@ -7,6 +7,7 @@ import type {
   BorderFeatureProps, BorderSnapshot, ConflictFile, ConflictMeta, MetricFile, MetricMeta, NumericMeta,
   SovereigntyFile, SovereigntyMeta,
 } from './data/types'
+import { timelineScale } from './scale'
 import { barcode, formatUnit, formatValue, sparkline } from './ui/sparkline'
 
 export interface Reading {
@@ -52,13 +53,14 @@ export function loadMetric(meta: MetricMeta, snapshots: BorderSnapshot[]): Promi
 }
 
 function numericMetric(meta: NumericMeta, file: MetricFile): Metric {
+  const time = timelineScale(meta.endYear)
   const [min, max] = meta.domain
   const ticks = meta.scale === 'log' ? [min, Math.sqrt(min * max), max] : [min, max]
   if (!meta.higherIsBetter) ticks.reverse()
   return {
     meta,
     scale: { ticks: ticks.map(v => formatUnit(meta, Number(v.toPrecision(4)).toLocaleString('en-US'))) },
-    worldChart: sparkline(file.world, file.startYear, 250, 40, meta.domain),
+    worldChart: sparkline(time, file.world, file.startYear, 250, 40, meta.domain),
     world(year) {
       const estimate = worldValue(meta, file, year)
       if (!estimate) return { label: `World ${year}: no data` }
@@ -86,7 +88,7 @@ function numericMetric(meta: NumericMeta, file: MetricFile): Metric {
       const exact = { ...meta, tolerance: 0 }
       const values = file.world.map((_, i) =>
         polygonValue(exact, file, country.members, file.startYear + i)?.value ?? null)
-      return sparkline(values, file.startYear, 140, 32, meta.domain)
+      return sparkline(time, values, file.startYear, 140, 32, meta.domain)
     },
   }
 }
@@ -99,6 +101,7 @@ async function sovereigntyMetric(
   meta: SovereigntyMeta, file: SovereigntyFile, snapshots: BorderSnapshot[],
 ): Promise<Metric> {
   const { years, seriesFor, placeHistory } = await sovereigntyHistory(file, snapshots)
+  const time = timelineScale(meta.endYear)
   const byYear = new Map<number, LegendRow[]>()
   const foreign = Array.from({ length: file.endYear - file.startYear + 1 }, (_, i) => {
     const year = file.startYear + i
@@ -116,7 +119,7 @@ async function sovereigntyMetric(
   return {
     meta,
     scale: { byYear },
-    worldChart: sparkline(foreign, file.startYear, 250, 40, [0, peak || 1]),
+    worldChart: sparkline(time, foreign, file.startYear, 250, 40, [0, peak || 1]),
     world(year) {
       const share = foreign[year - file.startYear]
       return { label: `Under foreign control ${year}: ${share == null ? 'No data' : percent(share)}` }
@@ -133,13 +136,14 @@ async function sovereigntyMetric(
     },
     chartFor(country) {
       const { colors, periods } = placeHistory(country)
-      return { ...barcode(colors), periods }
+      return { ...barcode(time, colors), periods }
     },
   }
 }
 
 async function conflictMetric(meta: ConflictMeta, file: ConflictFile, snapshots: BorderSnapshot[]): Promise<Metric> {
   const { counts, seriesFor } = await conflictHistory(file, snapshots)
+  const time = timelineScale(meta.endYear)
   const wars = counts.map(count => count?.war ?? null)
   const peak = Math.max(1, ...wars.map(value => value ?? 0))
   const labels = ['No recorded conflict', 'Minor conflict', 'War']
@@ -151,7 +155,7 @@ async function conflictMetric(meta: ConflictMeta, file: ConflictFile, snapshots:
       { label: 'No conflict', color: CONFLICT_COLORS[0] },
       { label: 'No data', color: NO_DATA_COLOR },
     ] },
-    worldChart: sparkline(wars, MIN_YEAR, 250, 40, [0, peak]),
+    worldChart: sparkline(time, wars, MIN_YEAR, 250, 40, [0, peak]),
     world(year) {
       const count = counts[year - MIN_YEAR]
       if (!count) return { label: `World ${year}: no data` }
@@ -170,7 +174,7 @@ async function conflictMetric(meta: ConflictMeta, file: ConflictFile, snapshots:
       }
     },
     chartFor(country) {
-      return barcode(seriesFor(country).map(value => value ? CONFLICT_COLORS[value.level] : NO_DATA_COLOR))
+      return barcode(time, seriesFor(country).map(value => value ? CONFLICT_COLORS[value.level] : NO_DATA_COLOR))
     },
   }
 }

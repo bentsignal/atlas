@@ -255,6 +255,11 @@ body {
   font-size: 13px;
 }
 
+/* The first and last years sit on the edges. Keep their markers visible. */
+.sparkline, .barcode {
+  overflow: visible;
+}
+
 .sparkline {
   display: block;
   margin-top: 8px;
