@@ -37,7 +37,7 @@ export function createTimeline(
   onPlayback: () => void,
 ) {
   const panel = document.querySelector<HTMLElement>('#timeline')!
-  const readout = panel.querySelector<HTMLElement>('.year')!
+  const readout = panel.querySelector<HTMLInputElement>('input.year')!
   const button = panel.querySelector<HTMLButtonElement>('.playback')!
   const speed = panel.querySelector<HTMLButtonElement>('.speed')!
   const loop = panel.querySelector<HTMLButtonElement>('.loop')!
@@ -62,7 +62,10 @@ export function createTimeline(
 
   function render() {
     slider.value = String(year)
-    readout.textContent = dragging ? `${playback.start}–${playback.end}` : String(year)
+    if (document.activeElement !== readout) {
+      readout.value = dragging ? `${playback.start}–${playback.end}` : String(year)
+      readout.style.width = `${readout.value.length + 0.6}ch`
+    }
     scrubber.style.setProperty('--progress', scale.percent(year))
   }
 
@@ -187,6 +190,28 @@ export function createTimeline(
   }
 
   button.addEventListener('click', togglePlayback)
+  for (const step of panel.querySelectorAll<HTMLButtonElement>('.step')) {
+    step.addEventListener('click', () => change(year + Number(step.dataset.step)))
+  }
+  readout.addEventListener('focus', () => {
+    readout.style.width = '5.6ch'
+    readout.select()
+  })
+  readout.addEventListener('blur', render)
+  readout.addEventListener('keydown', event => {
+    if (event.key === 'Enter') {
+      const typed = Number.parseInt(readout.value, 10)
+      if (Number.isFinite(typed)) change(typed)
+      readout.blur()
+    } else if (event.key === 'Escape') {
+      readout.blur()
+    } else if (event.key === 'ArrowUp' || event.key === 'ArrowDown') {
+      change(year + (event.key === 'ArrowUp' ? 1 : -1) * (event.shiftKey ? 10 : 1))
+      readout.value = String(year)
+      readout.select()
+    } else return
+    event.preventDefault()
+  })
   speed.addEventListener('click', () => changeSpeed(1, true))
   loop.addEventListener('click', () => updateLoop(!playback.loop))
   slider.addEventListener('input', () => change(slider.valueAsNumber))

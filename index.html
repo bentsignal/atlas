@@ -35,7 +35,15 @@
       <div class="trend"></div>
     </div>
     <section id="timeline" aria-label="Timeline" hidden>
-      <div class="year" aria-hidden="true"></div>
+      <div class="year-row">
+        <button type="button" class="step" data-step="-1" aria-label="Previous year" title="Previous year (←)">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4 6.5 10l6 6" /></svg>
+        </button>
+        <input class="year" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" aria-label="Go to year" title="Type a year, then Enter" />
+        <button type="button" class="step" data-step="1" aria-label="Next year" title="Next year (→)">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 4l6 6-6 6" /></svg>
+        </button>
+      </div>
       <button type="button" class="playback" aria-label="Play" aria-keyshortcuts="Space" title="Play (Space)">
         <svg viewBox="0 0 20 20" aria-hidden="true">
           <path class="play" d="M5 3l12 7-12 7z" />
