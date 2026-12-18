@@ -68,7 +68,7 @@ body {
 
 #map .maplibregl-ctrl-attrib {
   /* Wrap beside the timeline instead of running under it. */
-  max-width: min(calc(100vw - 165px), calc(max((100vw - 720px) / 2, 350px) - 24px));
+  max-width: min(calc(100vw - 165px), calc(max((100vw - 720px) / 2, 350px) - 40px));
   background: #101c2be6;
   color: #c7d3df;
   font: 11px/20px system-ui, sans-serif;
