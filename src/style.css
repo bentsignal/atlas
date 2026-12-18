@@ -428,6 +428,8 @@ body {
   position: relative;
   isolation: isolate;
   margin-left: 12px;
+  cursor: pointer;
+  touch-action: none;
   --radius: 10px;
   background: linear-gradient(to right, #accff4 var(--progress), #50657a var(--progress))
     center / calc(100% - 2 * var(--radius)) 5px no-repeat;
@@ -439,23 +441,28 @@ body {
   height: 44px;
   margin: 0;
   appearance: none;
-  cursor: pointer;
-  touch-action: none;
+  pointer-events: none;
   background: transparent;
 }
 
 .scrubber input::-webkit-slider-thumb {
-  appearance: none;
-  width: calc(2 * var(--radius));
-  height: calc(2 * var(--radius));
-  border-radius: 50%;
-  background: #e2ebf4;
+  opacity: 0;
 }
 
 .scrubber input::-moz-range-thumb {
+  opacity: 0;
+}
+
+/* The native thumb travels linearly. Use the same position as the track fill. */
+.scrubber::before {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+  left: var(--progress);
+  top: 50%;
+  transform: translate(calc(-1 * var(--progress)), -50%);
   width: calc(2 * var(--radius));
   height: calc(2 * var(--radius));
-  border: none;
   border-radius: 50%;
   background: #e2ebf4;
 }

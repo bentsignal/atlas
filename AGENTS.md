@@ -19,6 +19,7 @@ Non-negotiables:
 - **Static site.** No server, no API keys. Everything the app needs is a static file under `public/data/`.
 - **Time range is config, not code.** Year limits live in `src/config.ts`. Cliopatria starts in 1800, CShapes in 1886.
   The design must extend to ~1000 CE by adding data, not by rewriting.
+- Configure timeline year and position breakpoints in `TIMELINE_SCALE` in `src/config.ts`. Each metric uses the full track.
 
 ## Layout
 

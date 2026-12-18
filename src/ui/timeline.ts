@@ -1,28 +1,51 @@
-import { MIN_YEAR } from '../config'
+import { MIN_YEAR, TIMELINE_SCALE } from '../config'
 import { saveSpeed, speeds, type Selection } from '../state'
 
-function addTicks(track: HTMLElement, max: number) {
-  track.replaceChildren()
-  const span = max - MIN_YEAR
-  if (!span) return
-  const labels = new Map<number, HTMLElement>()
-  for (let year = Math.ceil(MIN_YEAR / 10) * 10; year <= max; year += 10) {
-    const tick = document.createElement('span')
-    tick.style.left = `${100 * (year - MIN_YEAR) / span}%`
-    track.append(tick)
-    if (year % 20 === 0) labels.set(year, tick)
-  }
+// Interpolate in either direction along the same piecewise linear scale.
+function interpolate(value: number, axis: 0 | 1) {
+  let i = 1
+  while (i < TIMELINE_SCALE.length - 1 && TIMELINE_SCALE[i][axis] < value) i++
+  const a = TIMELINE_SCALE[i - 1]
+  const b = TIMELINE_SCALE[i]
+  const t = (value - a[axis]) / (b[axis] - a[axis])
+  return a[1 - axis] + t * (b[1 - axis] - a[1 - axis])
+}
 
-  const observer = new ResizeObserver(([entry]) => {
-    const spacing = entry.contentRect.width * 20 / span
-    const interval = 20 * Math.max(1, Math.ceil(44 / spacing))
-    const first = Math.ceil(MIN_YEAR / 20) * 20
-    for (const [year, tick] of labels) {
-      tick.textContent = (year - first) % interval === 0 ? String(year) : ''
+function timelineScale(max: number) {
+  const start = interpolate(MIN_YEAR, 0)
+  const span = interpolate(max, 0) - start
+  const position = (year: number) => span ? (interpolate(year, 0) - start) / span : 0
+  const yearAt = (fraction: number) => Math.round(interpolate(start + fraction * span, 1))
+  const percent = (year: number) => `${100 * position(year)}%`
+  return { position, yearAt, percent }
+}
+
+function drawTicks(track: HTMLElement, width: number, max: number, scale: ReturnType<typeof timelineScale>) {
+  track.replaceChildren()
+  if (!width || max <= MIN_YEAR) return
+  const labelWidth = 35
+  // [major, minor] spacing in years. Reserve labels for segment boundaries first.
+  const intervals = [[20, 10], [25, 5], [50, 25], [100, 50], [250, 50], [500, 100]]
+  const breaks = TIMELINE_SCALE.map(([year]) => year).filter(year => year > MIN_YEAR && year < max)
+  let from = MIN_YEAR
+  let lastLabel = -Infinity
+  for (const to of [...breaks, max]) {
+    const pixelsPerYear = width * (scale.position(to) - scale.position(from)) / (to - from)
+    const [major, minor] = intervals.find(([n]) => n * pixelsPerYear >= labelWidth) ?? [1000, 100]
+    const last = to === max ? max : to - 1
+    for (let year = from; year <= last; year += minor) {
+      const tick = document.createElement('span')
+      tick.style.left = scale.percent(year)
+      const x = width * scale.position(year)
+      const nearBreak = year !== from && to !== max && (to - year) * pixelsPerYear < labelWidth
+      if ((year - from) % major === 0 && !nearBreak && x - lastLabel >= labelWidth) {
+        tick.textContent = String(year)
+        lastLabel = x
+      }
+      track.append(tick)
     }
-  })
-  observer.observe(track)
-  return observer
+    from = to
+  }
 }
 
 export function createTimeline(
@@ -41,7 +64,8 @@ export function createTimeline(
   slider.min = String(MIN_YEAR)
   slider.max = String(max)
   const ticks = panel.querySelector<HTMLElement>('.ticks')!
-  let observer = addTicks(ticks, max)
+  let scale = timelineScale(max)
+  new ResizeObserver(([entry]) => drawTicks(ticks, entry.contentRect.width, max, scale)).observe(ticks)
 
   let timer: number | undefined
   let dragging = false
@@ -53,14 +77,10 @@ export function createTimeline(
     button.title = 'Play (Space)'
   }
 
-  function position(value: number) {
-    return `${100 * (value - MIN_YEAR) / Math.max(1, max - MIN_YEAR)}%`
-  }
-
   function render() {
     slider.value = String(year)
     readout.textContent = dragging ? `${playback.start}–${playback.end}` : String(year)
-    scrubber.style.setProperty('--progress', position(year))
+    scrubber.style.setProperty('--progress', scale.percent(year))
   }
 
   function change(next: number) {
@@ -107,6 +127,18 @@ export function createTimeline(
     onPlayback()
   }
 
+  function keyboardYear(event: KeyboardEvent, current: number) {
+    const step = event.shiftKey ? 10 : 1
+    switch (event.key) {
+      case 'ArrowLeft': case 'ArrowDown': return current - step
+      case 'ArrowRight': case 'ArrowUp': return current + step
+      case 'PageDown': return current - 10
+      case 'PageUp': return current + 10
+      case 'Home': return MIN_YEAR
+      case 'End': return max
+    }
+  }
+
   function addHandle(edge: 'start' | 'end') {
     const handle = bounds.querySelector<HTMLElement>(`.${edge}`)!
     function move(value: number) {
@@ -126,10 +158,10 @@ export function createTimeline(
       readout.classList.add('range')
       render()
       // Keep the grab offset so a press anywhere in the hit area doesn't jump.
-      const initial = playback[edge]
-      const yearsPerPixel = (max - MIN_YEAR) / bounds.getBoundingClientRect().width
+      const initial = scale.position(playback[edge])
+      const width = bounds.getBoundingClientRect().width
       handle.onpointermove = e => {
-        if (e.pointerId === event.pointerId) move(initial + Math.round((e.clientX - event.clientX) * yearsPerPixel))
+        if (e.pointerId === event.pointerId) move(scale.yearAt(initial + (e.clientX - event.clientX) / width))
       }
       handle.onlostpointercapture = () => {
         handle.onpointermove = null
@@ -140,18 +172,13 @@ export function createTimeline(
     })
     handle.addEventListener('keydown', event => {
       if (event.ctrlKey || event.metaKey || event.altKey) return
-      const step = event.shiftKey ? 10 : 1
-      switch (event.key) {
-        case 'ArrowLeft': case 'ArrowDown': move(playback[edge] - step); break
-        case 'ArrowRight': case 'ArrowUp': move(playback[edge] + step); break
-        case 'Home': move(MIN_YEAR); break
-        case 'End': move(max); break
-        default: return
-      }
+      const next = keyboardYear(event, playback[edge])
+      if (next === undefined) return
+      move(next)
       event.preventDefault()
     })
     return () => {
-      bounds.style.setProperty(`--${edge}`, position(playback[edge]))
+      bounds.style.setProperty(`--${edge}`, scale.percent(playback[edge]))
       handle.setAttribute('aria-valuemin', String(edge === 'start' ? MIN_YEAR : playback.start))
       handle.setAttribute('aria-valuemax', String(edge === 'end' ? max : playback.end))
       handle.setAttribute('aria-valuenow', String(playback[edge]))
@@ -180,6 +207,20 @@ export function createTimeline(
   speed.addEventListener('click', () => changeSpeed(1, true))
   loop.addEventListener('click', () => updateLoop(!playback.loop))
   slider.addEventListener('input', () => change(slider.valueAsNumber))
+  // Keep the native range in calendar years for keyboards, assistive technology and scripts.
+  scrubber.addEventListener('pointerdown', event => {
+    if (event.target !== scrubber || !event.isPrimary || event.button !== 0 || dragging) return
+    event.preventDefault()
+    slider.focus({ preventScroll: true })
+    scrubber.setPointerCapture(event.pointerId)
+    const { left, width } = ticks.getBoundingClientRect()
+    const scrub = (e: PointerEvent) => {
+      if (e.pointerId === event.pointerId) change(scale.yearAt((e.clientX - left) / width))
+    }
+    scrub(event)
+    scrubber.onpointermove = scrub
+    scrubber.onlostpointercapture = () => { scrubber.onpointermove = null }
+  })
   // Capture shortcuts before MapLibre's canvas handles arrow keys for panning.
   window.addEventListener('keydown', event => {
     if (event.ctrlKey || event.metaKey || event.altKey) return
@@ -188,8 +229,6 @@ export function createTimeline(
       (event.key === ' ' && target.matches('#metric-title')) ||
       target.matches('textarea, select, input:not([type=range])'))) return
 
-    const step = event.shiftKey ? 10 : 1
-    if (target instanceof Node && bounds.contains(target) && /^(Arrow|Home|End)/.test(event.key)) return
     switch (event.key) {
       case 'l': case 'L':
         if (!event.repeat) updateLoop(!playback.loop)
@@ -206,14 +245,15 @@ export function createTimeline(
         break
       case ',': changeSpeed(-1); break
       case '.': changeSpeed(1); break
-      case 'ArrowLeft': change(year - step); break
-      case 'ArrowRight': change(year + step); break
-      case 'Home': change(MIN_YEAR); break
-      case 'End': change(max); break
       case ' ':
         if (!event.repeat) togglePlayback()
         break
-      default: return
+      default: {
+        if (target instanceof Node && bounds.contains(target)) return
+        const next = keyboardYear(event, year)
+        if (next === undefined) return
+        change(next)
+      }
     }
     event.preventDefault()
     event.stopPropagation()
@@ -231,8 +271,8 @@ export function createTimeline(
       playback.start = Math.min(playback.start, playback.end)
       max = next
       slider.max = String(max)
-      observer?.disconnect()
-      observer = addTicks(ticks, max)
+      scale = timelineScale(max)
+      drawTicks(ticks, ticks.clientWidth, max, scale)
       year = Math.min(year, max)
       if (year === max && !playback.loop) pause()
       renderLoop()
