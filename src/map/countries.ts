@@ -1,8 +1,9 @@
 import type { FeatureCollection, Point } from 'geojson'
 import type { ExpressionSpecification, GeoJSONSource, LngLat, Map as MapLibreMap } from 'maplibre-gl'
+import { hatch, HATCH_GRADES } from '../certainty'
 import { MAX_YEAR, MIN_YEAR, NO_DATA_COLOR } from '../config'
 import { displayName, loadBorders, snapshotForYear } from '../data/borders'
-import type { BorderCollection, BorderFeatureProps, BorderSnapshot } from '../data/types'
+import type { BorderCollection, BorderFeatureProps, BorderSnapshot, Grade } from '../data/types'
 import { FONT, PLACES } from './style'
 
 const EMPTY: BorderCollection = { type: 'FeatureCollection', features: [] }
@@ -44,6 +45,18 @@ function addLayers(map: MapLibreMap, source: string, borders: BorderCollection) 
       'fill-opacity': ['case', active, 0.85, 0],
     },
   }, PLACES)
+  for (const grade of HATCH_GRADES) {
+    map.addLayer({
+      id: source + '-grade-' + grade,
+      type: 'fill',
+      source,
+      paint: {
+        'fill-antialias': false,
+        'fill-pattern': 'hatch-' + grade,
+        'fill-opacity': ['case', ['all', active, ['==', ['feature-state', 'grade'], grade]], 1, 0],
+      },
+    }, PLACES)
+  }
   map.addLayer({
     id: source + '-line',
     type: 'line',
@@ -99,13 +112,17 @@ type CountryListener = (country: CountryHit | null) => void
 export class Countries {
   private loaded = new Map<BorderSnapshot, BorderCollection>()
   private active = new Map<string, BorderFeatureProps>()
-  private colors = new Map<string, string | null>()
+  private colors = new Map<string, { color: string | null; grade: Grade | null }>()
   private source = ''
   private data = EMPTY
   private labelYear = -Infinity
   private hovered?: string
 
   constructor(private map: MapLibreMap, readonly snapshots: BorderSnapshot[]) {
+    for (const grade of HATCH_GRADES) {
+      const ctx = hatch(grade)
+      map.addImage('hatch-' + grade, ctx.getImageData(0, 0, ctx.canvas.width, ctx.canvas.height))
+    }
     addLabels(map)
     // Tile each snapshot once so crossing a file boundary is also a paint-only change.
     for (const snapshot of snapshots) {
@@ -177,10 +194,12 @@ export class Countries {
     }
   }
 
-  setColor(id: string, color: string | null) {
-    if (this.colors.get(id) === color) return
-    this.colors.set(id, color)
-    this.map.setFeatureState({ source: this.source, id }, { color })
+  setColor(id: string, color: string | null, grade: Grade | null) {
+    const previous = this.colors.get(id)
+    if (previous?.color === color && previous.grade === grade) return
+    const state = { color, grade }
+    this.colors.set(id, state)
+    this.map.setFeatureState({ source: this.source, id }, state)
   }
 
   hitAt(lngLat: LngLat, point = this.map.project(lngLat)): CountryHit | null {

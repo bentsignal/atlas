@@ -1,3 +1,4 @@
+import { GRADE_LABEL, hatch, HATCH_GRADES } from '../certainty'
 import { STOPS } from '../color'
 import { NO_DATA_COLOR } from '../config'
 import type { MetricMeta } from '../data/types'
@@ -121,6 +122,9 @@ export function createLegend(metrics: MetricMeta[], select: (metric: MetricMeta)
   const setTitle = createPicker(metrics, select)
   const domain = panel.querySelector<HTMLElement>('.domain')!
   const swatches = panel.querySelector<HTMLElement>('.swatches')!
+  const certainty = document.createElement('div')
+  certainty.className = 'certainty'
+  swatches.after(certainty)
   const world = panel.querySelector<HTMLElement>('.world')!
   const source = panel.querySelector('a')!
   const gradient = panel.querySelector<HTMLElement>('.gradient')!
@@ -134,6 +138,16 @@ export function createLegend(metrics: MetricMeta[], select: (metric: MetricMeta)
     if (current !== meta) {
       current = meta
       setTitle(meta)
+      certainty.replaceChildren()
+      for (const grade of HATCH_GRADES) {
+        if (!metric.grades?.has(grade)) continue
+        const item = document.createElement('span')
+        const chip = document.createElement('span')
+        chip.className = 'chip'
+        chip.style.background = `${STOPS[3]} url(${hatch(grade).canvas.toDataURL()})`
+        item.append(chip, GRADE_LABEL[grade])
+        certainty.append(item)
+      }
       panel.classList.toggle('discrete', !('ticks' in scale))
       swatches.classList.toggle('ranked', 'byYear' in scale)
       updateRows = 'byYear' in scale ? rankedLegend(swatches, scale.byYear) : undefined

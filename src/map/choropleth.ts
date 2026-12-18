@@ -32,7 +32,7 @@ export class Choropleth {
         const { id } = country
         const result = metric.read(country, year)
         if (result) this.values.set(id, result)
-        this.countries.setColor(id, result?.color ?? null)
+        this.countries.setColor(id, result?.color ?? null, result?.grade ?? null)
       }
       this.current = { metric, year }
       onApply(this.current)

@@ -1,13 +1,14 @@
 import { MAX_YEAR, MIN_YEAR } from '../config'
 import { loadBorders } from './borders'
-import type { BorderFeatureProps, BorderSnapshot, ConflictFile } from './types'
+import type { BorderFeatureProps, BorderSnapshot, ConflictFile, Grade } from './types'
 
 export interface ConflictValue {
   level: 0 | 1 | 2
-  conflicts: { name: string; type: ConflictFile['conflicts'][number]['type']; level: 1 | 2 }[]
+  grade: Grade
+  conflicts: { name: string; type: ConflictFile['conflicts'][number]['type']; level: 1 | 2; grade: Grade }[]
 }
 
-const none: ConflictValue = { level: 0, conflicts: [] }
+const none: ConflictValue = { level: 0, grade: 3, conflicts: [] }
 const length = MAX_YEAR - MIN_YEAR + 1
 const missing = Array<null>(length).fill(null)
 
@@ -45,12 +46,13 @@ export async function conflictHistory(file: ConflictFile, snapshots: BorderSnaps
           series[i] = none
           continue
         }
-        const conflicts = pairs.map(([index, level]) => {
+        // Show the best documented conflict at the displayed level first.
+        const conflicts = pairs.map(([index, level, grade = 3]) => {
           const { name, type } = file.conflicts[index]
-          return { name, type, level }
-        }).sort((a, b) => b.level - a.level)
-        const level = conflicts[0].level
-        series[i] = { level, conflicts }
+          return { name, type, level, grade }
+        }).sort((a, b) => b.level - a.level || b.grade - a.grade)
+        const { level, grade } = conflicts[0]
+        series[i] = { level, grade, conflicts }
         if (level === 2) counts[i].war++
         else counts[i].minor++
       }

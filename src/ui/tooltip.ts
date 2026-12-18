@@ -121,6 +121,7 @@ export function createTooltip(map: MapLibreMap, countries: Countries, choropleth
       const chart = chartFor(countries.snapshot, country, metric)
       let lines = details?.notes ?? []
       let current = -1
+      notes.classList.toggle('periods', !!chart.periods)
       if (chart.periods) {
         const periods = chart.periods
         const selected = periods.findIndex(({ from, to }) => from <= year && year <= to)

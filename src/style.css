@@ -183,7 +183,17 @@ body {
   display: none;
 }
 
-.swatches > span:not([hidden]) {
+.certainty:not(:empty) {
+  display: flex;
+  gap: 14px;
+  margin-top: 5px;
+}
+
+.certainty .chip {
+  width: 20px;
+}
+
+.certainty > span, .swatches > span:not([hidden]) {
   display: flex;
   align-items: center;
   gap: 4px;
@@ -314,7 +324,7 @@ body {
   font-size: 11px;
 }
 
-#tooltip:has(.barcode) .notes > div {
+.notes.periods > div {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -338,7 +348,7 @@ body {
     border-radius: 16px;
   }
 
-  #legend > :not(#picker, .gradient, .swatches) {
+  #legend > :not(#picker, .gradient, .swatches, .certainty) {
     display: none;
   }
 

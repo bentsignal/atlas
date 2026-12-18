@@ -1,10 +1,11 @@
+import { GRADE_LABEL } from './certainty'
 import { colorFor, CONFLICT_COLORS } from './color'
 import { MIN_YEAR, NO_DATA_COLOR } from './config'
 import { conflictHistory } from './data/conflicts'
 import { polygonValue, worldValue } from './data/metrics'
 import { sovereigntyHistory, type ControlPeriod } from './data/sovereignty'
 import type {
-  BorderFeatureProps, BorderSnapshot, ConflictFile, ConflictMeta, MetricFile, MetricMeta, NumericMeta,
+  BorderFeatureProps, BorderSnapshot, ConflictFile, ConflictMeta, Grade, MetricFile, MetricMeta, NumericMeta,
   SovereigntyFile, SovereigntyMeta,
 } from './data/types'
 import { timelineScale } from './scale'
@@ -12,6 +13,7 @@ import { barcode, formatUnit, formatValue, sparkline } from './ui/sparkline'
 
 export interface Reading {
   color: string
+  grade?: Grade
   describe(): { label: string; notes: string[]; flag?: string }
 }
 
@@ -24,6 +26,7 @@ export interface LegendRow {
 
 export interface Metric {
   meta: MetricMeta
+  grades?: ReadonlySet<Grade>
   scale: { ticks: string[] } | { swatches: { label: string; color: string }[] } | { byYear: Map<number, LegendRow[]> }
   worldChart: ReturnType<typeof sparkline>
   world(year: number): { label: string; value?: number }
@@ -57,8 +60,12 @@ function numericMetric(meta: NumericMeta, file: MetricFile): Metric {
   const [min, max] = meta.domain
   const ticks = meta.scale === 'log' ? [min, Math.sqrt(min * max), max] : [min, max]
   if (!meta.higherIsBetter) ticks.reverse()
+  const grades = new Set<Grade>()
+  if (Object.values(file.estimated ?? {}).some(years => years.length)) grades.add(2)
+  if (Object.values(file.uncertain ?? {}).some(years => years.length)) grades.add(1)
   return {
     meta,
+    grades,
     scale: { ticks: ticks.map(v => formatUnit(meta, Number(v.toPrecision(4)).toLocaleString('en-US'))) },
     worldChart: sparkline(time, file.world, file.startYear, 250, 40, meta.domain),
     world(year) {
@@ -72,6 +79,7 @@ function numericMetric(meta: NumericMeta, file: MetricFile): Metric {
       if (!result) return null
       return {
         color: colorFor(meta, result.value),
+        grade: result.grade,
         describe() {
           const notes = []
           if (result.approx) {
@@ -79,7 +87,7 @@ function numericMetric(meta: NumericMeta, file: MetricFile): Metric {
             notes.push(`Data from ${years.length < 3 ? years.join('–') : years.join(', ')}`)
           }
           if (result.composite) notes.push(`Combined from ${result.contributors} modern countries`)
-          if (result.estimated) notes.push('Estimate')
+          if (result.grade !== 3) notes.push(GRADE_LABEL[result.grade])
           return { label: formatValue(meta, result.value), notes }
         },
       }
@@ -147,8 +155,15 @@ async function conflictMetric(meta: ConflictMeta, file: ConflictFile, snapshots:
   const wars = counts.map(count => count?.war ?? null)
   const peak = Math.max(1, ...wars.map(value => value ?? 0))
   const labels = ['No recorded conflict', 'Minor conflict', 'War']
+  const grades = new Set<Grade>()
+  for (const year of Object.values(file.years)) {
+    for (const pairs of Object.values(year)) {
+      for (const [, , grade] of pairs) if (grade && grade !== 3) grades.add(grade)
+    }
+  }
   return {
     meta,
+    grades,
     scale: { swatches: [
       { label: 'War', color: CONFLICT_COLORS[2] },
       { label: 'Minor', color: CONFLICT_COLORS[1] },
@@ -166,8 +181,10 @@ async function conflictMetric(meta: ConflictMeta, file: ConflictFile, snapshots:
       if (!result) return null
       return {
         color: CONFLICT_COLORS[result.level],
+        grade: result.grade,
         describe() {
-          const notes = result.conflicts.slice(0, 4).map(conflict => conflict.name)
+          const notes = result.conflicts.slice(0, 4).map(({ name, grade }) =>
+            grade === 3 ? name : `${name} · ${GRADE_LABEL[grade].toLowerCase()}`)
           if (result.conflicts.length > 4) notes.push(`+${result.conflicts.length - 4} more`)
           return { label: labels[result.level], notes }
         },

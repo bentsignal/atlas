@@ -69,6 +69,8 @@ export interface SovereigntyFile {
   owners: Record<string, [from: number, to: number, controller: string | null][]>
 }
 
+export type Grade = 1 | 2 | 3
+
 export interface MetricFile {
   id: string
   startYear: number
@@ -76,6 +78,7 @@ export interface MetricFile {
   world: (number | null)[]
   values: Record<string, (number | null)[]>
   estimated?: Record<string, number[]>
+  uncertain?: Record<string, number[]>
 }
 
 export interface ConflictFile {
@@ -88,7 +91,7 @@ export interface ConflictFile {
     to: number
     source: 'cow' | 'ucdp'
   }[]
-  years: Record<number, Record<string, [index: number, level: 1 | 2][]>>
+  years: Record<number, Record<string, [index: number, level: 1 | 2, grade?: Grade][]>>
   gwByIso3: Record<string, number>
   gwByHb: Record<string, number>
 }
