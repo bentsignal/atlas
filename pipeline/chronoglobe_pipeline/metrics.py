@@ -55,7 +55,7 @@ class Metric:
     domain: tuple[float, float]
     scale: Literal["linear", "log"]
     tolerance: int
-    start_year: int = 1900
+    start_year: int = 1886
 
 
 METRICS = [

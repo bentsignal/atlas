@@ -1,176 +1,187 @@
 gwcode,from,to,owner_gwcode,note
-3,1900,1958,2,CShapes R GW 3 Alaska
-4,1900,1959,2,CShapes R GW 4 Hawaii
-6,1900,2019,2,CShapes R GW 6 Puerto Rico
-21,1900,1948,200,CShapes R GW 21 Newfoundland
-31,1900,1973,200,CShapes R GW 31 Bahamas / COLDAT Bahamas–britain
-40,1900,1901,2,CShapes R GW 40 Cuba
+3,1886,1958,2,CShapes R GW 3 Alaska
+4,1899,1959,2,CShapes R GW 4 Hawaii
+6,1886,1898,230,CShapes R GW 6 Puerto Rico — Spanish possession before the 1898 transfer. No separate COLDAT dyad
+6,1899,2019,2,CShapes R GW 6 Puerto Rico
+21,1886,1948,200,CShapes R GW 21 Newfoundland
+31,1886,1973,200,CShapes R GW 31 Bahamas / COLDAT Bahamas–britain
+40,1886,1898,230,CShapes R GW 40 Cuba / COLDAT Cuba–spain
+40,1899,1901,2,CShapes R GW 40 Cuba
 41,1916,1934,2,CShapes R GW 41 Haiti
-51,1900,1962,200,CShapes R GW 51 Jamaica / COLDAT Jamaica–britain
-52,1900,1962,200,CShapes R GW 52 Trinidad and Tobago / COLDAT Trinidad & Tobago–britain
-53,1900,1966,200,CShapes R GW 53 Barbados / COLDAT Barbados–britain
-65,1900,2019,220,CShapes R GW 65 Guadeloupe
-66,1900,2019,220,CShapes R GW 66 Martinique
-80,1900,1981,200,CShapes R GW 80 British Honduras / COLDAT Belize–britain
-110,1900,1965,200,CShapes R GW 110 British Guiana / COLDAT Guyana–britain
-115,1900,1975,210,CShapes R GW 115 Dutch Guiana / COLDAT Suriname–netherlands
-120,1900,2019,220,CShapes R GW 120 French Guiana
+51,1886,1962,200,CShapes R GW 51 Jamaica / COLDAT Jamaica–britain
+52,1886,1962,200,CShapes R GW 52 Trinidad and Tobago / COLDAT Trinidad & Tobago–britain
+53,1886,1966,200,CShapes R GW 53 Barbados / COLDAT Barbados–britain
+65,1886,2019,220,CShapes R GW 65 Guadeloupe
+66,1886,2019,220,CShapes R GW 66 Martinique
+80,1886,1981,200,CShapes R GW 80 British Honduras / COLDAT Belize–britain
+110,1886,1965,200,CShapes R GW 110 British Guiana / COLDAT Guyana–britain
+115,1886,1975,210,CShapes R GW 115 Dutch Guiana / COLDAT Suriname–netherlands
+120,1886,2019,220,CShapes R GW 120 French Guiana
 260,1945,1949,2,CShapes R GW 260 Allied-occupied Germany — US as proxy for the joint western Allied zones
 265,1945,1949,365,CShapes R GW 265 Allied-occupied Germany — Soviet zone
 291,1919,1938,,CShapes R GW 291 Danzig — Owner 0 means no single state for League-administered Danzig
-338,1900,1964,200,CShapes R GW 338 Malta
+338,1886,1964,200,CShapes R GW 338 Malta
 340,1916,1918,300,CShapes R GW 340 Serbia — Austria-Hungary as proxy for divided occupation
 341,1916,1918,300,CShapes R GW 341 Montenegro
 352,1915,1960,200,CShapes R GW 352 Cyprus / COLDAT Cyprus–britain
-395,1900,1941,390,CShapes R GW 395 Iceland — Source uses Denmark through July 1941 and US occupation from 1942
+395,1886,1941,390,CShapes R GW 395 Iceland — Source uses Denmark through July 1941 and US occupation from 1942
 395,1942,1943,2,CShapes R GW 395 Iceland — Source uses Denmark through July 1941 and US occupation from 1942
-402,1900,1975,235,CShapes R GW 402 Cape Verde / COLDAT Cape Verde–portugal
-404,1900,1974,235,CShapes R GW 404 Portuguese Guinea / COLDAT Guinea-Bissau–portugal
-411,1900,1968,230,CShapes R GW 411 Spanish Guinea / COLDAT Equatorial Guinea–spain
-420,1900,1964,200,CShapes R GW 420 Gambia / COLDAT Gambia–britain
-430,1900,1903,220,CShapes R GW 430 French West Africa / COLDAT Senegal–france
+402,1886,1975,235,CShapes R GW 402 Cape Verde / COLDAT Cape Verde–portugal
+404,1886,1974,235,CShapes R GW 404 Portuguese Guinea / COLDAT Guinea-Bissau–portugal
+411,1886,1968,230,CShapes R GW 411 Spanish Guinea / COLDAT Equatorial Guinea–spain
+420,1890,1964,200,CShapes R GW 420 Gambia / COLDAT Gambia–britain
+430,1895,1903,220,CShapes R GW 430 French West Africa / COLDAT Senegal–france
 432,1905,1959,220,CShapes R GW 432 Upper Senegal and Niger / COLDAT Mali–france
 432,1960,1960,,Mali Federation independent June 20 per US Office of the Historian. No matching federation key for the divided July polygons
-433,1900,1958,220,CShapes R GW 433 Senegal / COLDAT Senegal–france
-434,1900,1960,220,CShapes R GW 434 Dahomey / COLDAT Benin–france
+433,1886,1958,220,CShapes R GW 433 Senegal / COLDAT Senegal–france
+434,1895,1960,220,CShapes R GW 434 Dahomey / COLDAT Benin–france
 435,1904,1960,220,CShapes R GW 435 Mauritania / COLDAT Mauritania–france
 436,1905,1960,220,CShapes R GW 436 Niger / COLDAT Niger–france
-437,1900,1960,220,CShapes R GW 437 Ivory Coast / COLDAT Côte d’Ivoire–france
-438,1900,1958,220,CShapes R GW 438 French Guinea / COLDAT Guinea–france
+437,1889,1960,220,CShapes R GW 437 Ivory Coast / COLDAT Côte d’Ivoire–france
+438,1894,1958,220,CShapes R GW 438 French Guinea / COLDAT Guinea–france
 439,1919,1932,220,CShapes R GW 439 Upper Volta / COLDAT Burkina Faso–france
 439,1947,1960,220,CShapes R GW 439 restored Upper Volta / COLDAT Burkina Faso–france
-451,1900,1960,200,CShapes R GW 451 Sierra Leone / COLDAT Sierra Leone–britain
-452,1900,1956,200,CShapes R GW 452 Gold Coast / COLDAT Ghana–britain
-460,1900,1914,255,CShapes R GW 460 German Togoland / COLDAT Togo–germany
+451,1886,1960,200,CShapes R GW 451 Sierra Leone / COLDAT Sierra Leone–britain
+452,1886,1956,200,CShapes R GW 452 Gold Coast / COLDAT Ghana–britain
+460,1886,1914,255,CShapes R GW 460 German Togoland / COLDAT Togo–germany
 460,1915,1922,200,CShapes R GW 460 Togoland — Single administrator proxy for shared occupation before partition
 461,1923,1959,220,CShapes R GW 461 French Togoland / COLDAT Togo–france
 462,1923,1955,200,CShapes R GW 462 British Togoland
-470,1900,1915,255,CShapes R GW 470 Kamerun / COLDAT Cameroon–germany
+470,1886,1915,255,CShapes R GW 470 Kamerun / COLDAT Cameroon–germany
 470,1916,1918,200,CShapes R GW 470 Kamerun — Single administrator proxy for shared occupation before partition
 471,1919,1959,220,CShapes R GW 471 French Cameroon / COLDAT Cameroon–france
 472,1919,1961,200,CShapes R GW 472 British Cameroons
 475,1914,1960,200,CShapes R GW 475 Nigeria / COLDAT Nigeria–britain
-481,1900,1960,220,CShapes R GW 481 Gabon / COLDAT Gabon–france
+481,1886,1960,220,CShapes R GW 481 Gabon / COLDAT Gabon–france
 482,1906,1960,220,CShapes R GW 482 Ubangi-Shari / COLDAT Central African Republic–france
 483,1901,1960,220,CShapes R GW 483 Chad / COLDAT Chad–france
-484,1900,1960,220,CShapes R GW 484 French Congo / COLDAT Congo - Brazzaville–france
-490,1900,1959,211,CShapes R GW 490 Congo Free State / COLDAT Congo - Kinshasa–belgium — Belgium is a proxy for Leopold II before annexation in November 1908
-500,1900,1962,200,CShapes R GW 500 Uganda / COLDAT Uganda–britain
-501,1900,1963,200,CShapes R GW 501 East Africa Protectorate / COLDAT Kenya–britain
-510,1900,1916,255,CShapes R GW 510 German East Africa / COLDAT Tanzania–germany
+484,1886,1960,220,CShapes R GW 484 French Congo / COLDAT Congo - Brazzaville–france
+490,1886,1959,211,CShapes R GW 490 Congo Free State / COLDAT Congo - Kinshasa–belgium — Belgium is a proxy for Leopold II before annexation in November 1908
+500,1894,1962,200,CShapes R GW 500 Uganda / COLDAT Uganda–britain
+501,1889,1963,200,CShapes R GW 501 East Africa Protectorate / COLDAT Kenya–britain
+510,1891,1916,255,CShapes R GW 510 German East Africa / COLDAT Tanzania–germany
 510,1917,1961,200,CShapes R GW 510 German East Africa / COLDAT Tanzania–britain — UK proxy for combined territory before the split
-511,1900,1963,200,CShapes R GW 511 Zanzibar / COLDAT Tanzania–britain
+511,1890,1963,200,CShapes R GW 511 Zanzibar / COLDAT Tanzania–britain covers later years only and does not separate Zanzibar
 515,1920,1961,211,CShapes R GW 515 Ruanda-Urundi / COLDAT Rwanda–belgium
-521,1900,1959,200,CShapes R GW 521 British Somaliland / COLDAT Somalia–britain
-522,1900,1976,220,CShapes R GW 522 French Somaliland / COLDAT Djibouti–france
-531,1900,1940,325,CShapes R GW 531 Italian Eritrea / COLDAT Eritrea–italy
+521,1886,1959,200,CShapes R GW 521 British Somaliland / COLDAT Somalia–britain
+522,1886,1976,220,CShapes R GW 522 French Somaliland / COLDAT Djibouti–france
+531,1886,1940,325,CShapes R GW 531 Italian Eritrea / COLDAT Eritrea–italy
 531,1941,1952,200,CShapes R GW 531 Eritrea / COLDAT Eritrea–britain
-540,1900,1975,235,CShapes R GW 540 Angola / COLDAT Angola–portugal
-541,1900,1974,235,CShapes R GW 541 Mozambique / COLDAT Mozambique–portugal
+540,1886,1975,235,CShapes R GW 540 Angola / COLDAT Angola–portugal
+541,1886,1974,235,CShapes R GW 541 Mozambique / COLDAT Mozambique–portugal
 550,1954,1963,200,CShapes R GW 550 Federation of Rhodesia and Nyasaland / COLDAT Zimbabwe–britain
 551,1912,1953,200,CShapes R GW 551 Northern Rhodesia / COLDAT Zambia–britain
-552,1900,1953,200,CShapes R GW 552 Southern Rhodesia / COLDAT Zimbabwe–britain
+552,1889,1953,200,CShapes R GW 552 Rhodesia / COLDAT Zimbabwe–britain covers later years only. Company territory includes northern districts through 1899
 552,1964,1965,200,CShapes R GW 552 after dissolution of the Federation of Rhodesia and Nyasaland
-553,1900,1953,200,CShapes R GW 553 Nyasaland / COLDAT Malawi–britain
+553,1891,1953,200,CShapes R GW 553 Nyasaland / COLDAT Malawi–britain
 553,1964,1964,200,CShapes R GW 553 after dissolution of the Federation of Rhodesia and Nyasaland
-561,1900,1909,200,CShapes R GW 561 Cape Colony / COLDAT South Africa–britain
-562,1900,1909,200,CShapes R GW 562 Natal / COLDAT South Africa–britain
-565,1900,1915,255,CShapes R GW 565 German South West Africa / COLDAT Namibia–germany
+561,1886,1909,200,CShapes R GW 561 Cape Colony / COLDAT South Africa–britain
+562,1886,1909,200,CShapes R GW 562 Natal / COLDAT South Africa–britain
+563,1902,1909,200,CShapes R GW 563 self code until union. Treaty of Vereeniging transferred sovereignty to Britain in May 1902
+564,1902,1909,200,CShapes R GW 564 self code until union. Treaty of Vereeniging transferred sovereignty to Britain in May 1902
+565,1886,1915,255,CShapes R GW 565 German South West Africa / COLDAT Namibia–germany
 565,1916,1989,560,CShapes R GW 565 South West Africa — South African administration including after mandate terminated
-570,1900,1966,200,CShapes R GW 570 Basutoland / COLDAT Lesotho–britain
-571,1900,1966,200,CShapes R GW 571 Bechuanaland / COLDAT Botswana–britain
-572,1900,1902,563,CShapes R GW 572 Swaziland
+570,1886,1966,200,CShapes R GW 570 Basutoland / COLDAT Lesotho–britain
+571,1886,1966,200,CShapes R GW 571 Bechuanaland / COLDAT Botswana–britain
+572,1895,1902,563,CShapes R GW 572 Swaziland — Transvaal administration passes to Britain with the republic in 1902
 572,1903,1968,200,CShapes R GW 572 Swaziland / COLDAT Eswatini–britain
-580,1900,1959,220,CShapes R GW 580 Madagascar / COLDAT Madagascar–france
+580,1897,1959,220,CShapes R GW 580 Madagascar / COLDAT Madagascar–france
 581,1947,1975,220,CShapes R GW 581 Comoros / COLDAT Comoros–france
-585,1900,2019,220,CShapes R GW 585 Reunion
-590,1900,1967,200,CShapes R GW 590 Mauritius / COLDAT Mauritius–britain
+585,1886,2019,220,CShapes R GW 585 Reunion
+590,1886,1967,200,CShapes R GW 590 Mauritius / COLDAT Mauritius–britain
 600,1904,1911,,CShapes R GW 600 Morocco N/A and self code before protectorate. No external sovereign established
 600,1912,1912,220,COLDAT Morocco–france and Fez treaty of March 30 (FRUS 1914 doc 1628) before CShapes partition
 600,1913,1955,220,CShapes R GW 600 French Morocco / COLDAT Morocco–france — French protectorate after partition
 602,1913,1955,230,CShapes R GW 602 Spanish Morocco / COLDAT Morocco–spain
 609,1959,1975,230,CShapes R GW 609 Spanish Sahara
-610,1900,1958,230,CShapes R GW 610 Spanish West Africa
-615,1900,1962,220,CShapes R GW 615 French Algeria / COLDAT Algeria–france
-616,1900,1955,220,CShapes R GW 616 Tunisia / COLDAT Tunisia–france
+610,1886,1958,230,CShapes R GW 610 Spanish West Africa — COLDAT Morocco–spain does not distinguish Río de Oro
+615,1886,1962,220,CShapes R GW 615 French Algeria / COLDAT Algeria–france
+616,1886,1955,220,CShapes R GW 616 Tunisia / COLDAT Tunisia–france
 620,1913,1942,325,CShapes R GW 620 Libya / COLDAT Libya–italy
 620,1943,1951,200,CShapes R GW 620 Libya / COLDAT Libya–britain — UK proxy for combined occupation including French-administered Fezzan
-625,1900,1955,200,CShapes R GW 625 Anglo-Egyptian Sudan / COLDAT Sudan–britain — Anglo-Egyptian condominium assigned to effective British administrator
+625,1899,1955,200,CShapes R GW 625 Anglo-Egyptian Sudan / COLDAT Sudan–britain — Anglo-Egyptian condominium assigned to effective British administrator
 645,1920,1932,200,CShapes R GW 645 Iraq / COLDAT Iraq–britain
-651,1900,1921,200,CShapes R GW 651 Egypt / COLDAT Egypt–britain
+651,1886,1921,200,CShapes R GW 651 Egypt / COLDAT Egypt–britain
 652,1920,1945,220,CShapes R GW 652 Syria / COLDAT Syria–france
 660,1920,1944,220,CShapes R GW 660 Lebanon / COLDAT Lebanon–france
 663,1920,1945,200,CShapes R GW 663 Transjordan / COLDAT Jordan–britain
 665,1920,1947,200,CShapes R GW 665 Palestine / COLDAT Israel–britain
 681,1937,1961,200,CShapes R GW 681 Aden / COLDAT Yemen–britain
 694,1917,1971,200,CShapes R GW 694 Qatar / COLDAT Qatar–britain
-696,1900,1971,200,CShapes R GW 696 Trucial States / COLDAT United Arab Emirates–britain
-700,1900,1918,200,CShapes R GW 700 Afghanistan — External relations only
-713,1900,1945,740,CShapes R GW 713 Taiwan
+696,1892,1971,200,CShapes R GW 696 Trucial States / COLDAT United Arab Emirates–britain
+700,1889,1918,200,CShapes R GW 700 Afghanistan — External relations only
+713,1895,1945,740,CShapes R GW 713 Taiwan
 730,1911,1945,740,CShapes R GW 730 Korea
 731,1946,1948,365,CShapes R GW 731 North Korea
 732,1946,1948,2,CShapes R GW 732 South Korea
-750,1900,1947,200,CShapes R GW 750 British India / COLDAT India–britain
-760,1900,1947,200,CShapes R GW 760 Bhutan / COLDAT Bhutan–britain — Protectorate coding refers to external relations
+750,1886,1947,200,CShapes R GW 750 British India / COLDAT India–britain
+760,1886,1947,200,CShapes R GW 760 Bhutan / COLDAT Bhutan–britain — External relations only. COLDAT starts later (1888 mean or 1910 latest)
 760,1948,1948,750,CShapes R GW 760 Bhutan — Protectorate coding refers to external relations
 775,1937,1947,200,CShapes R GW 775 Burma / COLDAT Myanmar (Burma)–britain
-780,1900,1947,200,CShapes R GW 780 Ceylon / COLDAT Sri Lanka–britain
-781,1900,1964,200,CShapes R GW 781 Maldives / COLDAT Maldives–britain
-811,1900,1953,220,CShapes R GW 811 Cambodia / COLDAT Cambodia–france
-812,1900,1953,220,CShapes R GW 812 Laos / COLDAT Laos–france
-815,1900,1953,220,"CShapes R GW 815 Tonkin, Annam and Cochinchina / COLDAT Vietnam–france"
+780,1886,1947,200,CShapes R GW 780 Ceylon / COLDAT Sri Lanka–britain
+781,1888,1964,200,CShapes R GW 781 Maldives / COLDAT Maldives–britain
+811,1886,1953,220,CShapes R GW 811 Cambodia / COLDAT Cambodia–france
+812,1894,1953,220,CShapes R GW 812 Laos / COLDAT Laos–france
+815,1893,1953,220,"CShapes R GW 815 Tonkin, Annam and Cochinchina / COLDAT Vietnam–france"
 820,1946,1957,200,CShapes R GW 820 Malaya / COLDAT Malaysia–britain
-821,1900,1945,200,CShapes R GW 821 Federated Malay States / COLDAT Malaysia–britain
-822,1900,1945,200,CShapes R GW 822 Unfederated Malay States / COLDAT Malaysia–britain
-823,1900,1963,200,CShapes R GW 823 North Borneo / COLDAT Malaysia–britain
-824,1900,1963,200,CShapes R GW 824 Sarawak / COLDAT Malaysia–britain
-827,1900,1945,200,CShapes R GW 827 Straits Settlements / COLDAT Singapore–britain
+821,1896,1945,200,CShapes R GW 821 Federated Malay States / COLDAT Malaysia–britain
+822,1886,1945,200,CShapes R GW 822 Unfederated Malay States / COLDAT Malaysia–britain
+823,1888,1963,200,CShapes R GW 823 North Borneo / COLDAT Malaysia–britain
+824,1888,1963,200,CShapes R GW 824 Sarawak / COLDAT Malaysia–britain
+827,1886,1945,200,CShapes R GW 827 Straits Settlements / COLDAT Singapore–britain
 830,1946,1962,200,CShapes R GW 830 Singapore / COLDAT Singapore–britain
-835,1900,1983,200,CShapes R GW 835 Brunei / COLDAT Brunei–britain
-840,1900,1946,2,CShapes R GW 840 Philippines
-850,1900,1945,210,CShapes R GW 850 Dutch East Indies / COLDAT Indonesia–netherlands
+835,1889,1983,200,CShapes R GW 835 Brunei / COLDAT Brunei–britain
+840,1886,1898,230,CShapes R GW 840 Philippines / COLDAT Philippines–spain
+840,1899,1946,2,CShapes R GW 840 Philippines
+850,1886,1945,210,CShapes R GW 850 Dutch East Indies / COLDAT Indonesia–netherlands
 851,1950,1962,210,CShapes R GW 851 Dutch New Guinea / COLDAT Indonesia–netherlands
 851,1963,1969,850,CShapes R GW 851 West Irian
-860,1900,1975,235,CShapes R GW 860 Portuguese Timor / COLDAT Timor-Leste–portugal
+860,1886,1975,235,CShapes R GW 860 Portuguese Timor / COLDAT Timor-Leste–portugal
 860,1976,1976,850,UN A/32/73 documents Indonesian occupation since December 1975 despite Portuguese designation in CShapes
-901,1900,1900,200,CShapes R GW 901 New South Wales / COLDAT Australia–britain
-902,1900,1900,200,CShapes R GW 902 Western Australia / COLDAT Australia–britain
-903,1900,1900,200,CShapes R GW 903 South Australia / COLDAT Australia–britain
-904,1900,1900,200,CShapes R GW 904 Victoria / COLDAT Australia–britain
-905,1900,1900,200,CShapes R GW 905 Queensland / COLDAT Australia–britain
-906,1900,1900,200,CShapes R GW 906 Tasmania / COLDAT Australia–britain
+901,1886,1900,200,CShapes R GW 901 New South Wales / COLDAT Australia–britain
+902,1886,1900,200,CShapes R GW 902 Western Australia / COLDAT Australia–britain
+903,1886,1900,200,CShapes R GW 903 South Australia / COLDAT Australia–britain
+904,1886,1900,200,CShapes R GW 904 Victoria / COLDAT Australia–britain
+905,1886,1900,200,CShapes R GW 905 Queensland / COLDAT Australia–britain
+906,1886,1900,200,CShapes R GW 906 Tasmania / COLDAT Australia–britain
 910,1949,1975,900,CShapes R GW 910 Papua and New Guinea
-911,1900,1920,200,CShapes R GW 911 British New Guinea / COLDAT Papua New Guinea–britain — Source retains UK until 1920 despite Australian administration
+911,1886,1920,200,CShapes R GW 911 British New Guinea / COLDAT Papua New Guinea–britain — Source retains UK until 1920 despite Australian administration
 911,1921,1948,900,CShapes R GW 911 Papua — Source retains UK until 1920 despite Australian administration
-912,1900,1914,255,CShapes R GW 912 German New Guinea
+912,1886,1914,255,CShapes R GW 912 German New Guinea
 912,1915,1948,900,CShapes R GW 912 New Guinea
-920,1900,1907,200,CShapes R GW 920 New Zealand / COLDAT New Zealand–britain
-930,1900,2019,220,CShapes R GW 930 New Caledonia and Dependencies
-940,1900,1978,200,CShapes R GW 940 British Solomon Islands / COLDAT Solomon Islands–britain
-950,1900,1970,200,CShapes R GW 950 Fiji / COLDAT Fiji–britain
+920,1886,1907,200,CShapes R GW 920 New Zealand / COLDAT New Zealand–britain
+930,1886,2019,220,CShapes R GW 930 New Caledonia and Dependencies
+940,1893,1978,200,CShapes R GW 940 British Solomon Islands / COLDAT Solomon Islands–britain
+950,1886,1970,200,CShapes R GW 950 Fiji / COLDAT Fiji–britain
 960,1903,2019,220,CShapes R GW 960 French Polynesia
 1201,1931,1945,220,CShapes R GW 1201 Inini
-3461,1900,1908,300,CShapes R GW 3461 Bosnia
-3462,1900,1908,300,CShapes R GW 3462 Herzegovina
-4781,1900,1905,200,CShapes R GW 4781 Lagos / COLDAT Nigeria–britain
-4783,1900,1913,200,CShapes R GW 4783 Southern Nigeria / COLDAT Nigeria–britain
-4784,1900,1913,200,CShapes R GW 4784 Northern Nigeria / COLDAT Nigeria–britain
-5200,1900,1940,325,CShapes R GW 5200 Italian Somaliland / COLDAT Somalia–italy
+3461,1886,1908,300,CShapes R GW 3461 Bosnia
+3462,1886,1908,300,CShapes R GW 3462 Herzegovina
+4781,1886,1905,200,CShapes R GW 4781 Lagos / COLDAT Nigeria–britain
+4782,1886,1898,200,CShapes R GW 4782 Oil Rivers and Niger Coast / COLDAT Nigeria–britain (1874 mean or 1899 latest)
+4783,1899,1913,200,CShapes R GW 4783 Southern Nigeria / COLDAT Nigeria–britain
+4784,1899,1913,200,CShapes R GW 4784 Northern Nigeria / COLDAT Nigeria–britain
+5200,1890,1940,325,CShapes R GW 5200 Italian Somaliland / COLDAT Somalia–italy starts in 1905 after the early protectorates
 5200,1941,1949,200,CShapes R GW 5200 Italian Somaliland / COLDAT Somalia–britain
 5200,1950,1959,325,CShapes R GW 5200 Somaliland trusteeship administered by Italy
 5518,1900,1911,200,CShapes R GW 5518 Northeastern Rhodesia
 5519,1900,1911,200,CShapes R GW 5519 Northwestern Rhodesia
+5612,1886,1895,200,CShapes R GW 5612 British Bechuanaland / COLDAT South Africa–britain — Annexed to Cape Colony in 1895
 6021,1956,1957,230,CShapes R GW 6021 Southern zone of Spanish Morocco / COLDAT Morocco–spain
 6511,1948,1966,651,"CShapes R GW 6511 Gaza — Egyptian administration, no transfer of title implied"
 6631,1948,1966,663,"CShapes R GW 6631 West Bank — Jordanian administration, no transfer of title implied"
 6801,1962,1967,200,CShapes R GW 6801 Federation of South Arabia / COLDAT Yemen–britain
 6812,1937,1961,200,CShapes R GW 6812 East Aden Protectorate / COLDAT Yemen–britain
-7020,1900,1920,365,CShapes R GW 7020 Bokhara
-7030,1900,1919,365,CShapes R GW 7030 Khiva
+7020,1886,1920,365,CShapes R GW 7020 Bokhara
+7030,1886,1919,365,CShapes R GW 7030 Khiva
 7351,1906,1945,740,CShapes R GW 7351 Southern Sakhalin Island
 7506,1948,1948,750,CShapes R GW 7506 Jammu and Kashmir
 7708,1948,1948,770,CShapes R GW 7708 Pakistan-administered Kashmir
-20,1900,1931,200,British dominion before the Statute of Westminster (Dec 1931); London set foreign policy and declared war for it (e.g. 1914)
+8201,1886,1895,200,CShapes R GW 8201 Perak / COLDAT Malaysia–britain
+8202,1886,1895,200,CShapes R GW 8202 Selangor / COLDAT Malaysia–britain
+8203,1888,1895,200,CShapes R GW 8203 Pahang / COLDAT Malaysia–britain
+9401,1886,1899,255,CShapes R GW 9401 German Solomon Islands / COLDAT Solomon Islands–germany — 1899 convention transferred part to Britain
+20,1886,1931,200,CShapes R GW 20 self code / COLDAT Canada–britain — London retained foreign policy until the Statute of Westminster
 900,1901,1931,200,British dominion before the Statute of Westminster (Dec 1931); London set foreign policy and declared war for it (e.g. 1914)
 920,1908,1931,200,British dominion before the Statute of Westminster (Dec 1931); London set foreign policy and declared war for it (e.g. 1914)
 560,1910,1931,200,British dominion before the Statute of Westminster (Dec 1931); London set foreign policy and declared war for it (e.g. 1914)

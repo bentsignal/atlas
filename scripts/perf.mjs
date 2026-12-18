@@ -32,13 +32,14 @@ async function drag() {
   })
   const start = performance.now()
   // Life expectancy currently ends in 2023. Respect the slider's actual limit.
+  const min = +slider.min
   const max = Math.min(2024, +slider.max)
   for (let i = 0; i < 120; i++) {
     let now
     do {
       now = await new Promise(requestAnimationFrame)
     } while (now < start + i * 1000 / 60)
-    slider.valueAsNumber = Math.round(1900 + i * (max - 1900) / 119)
+    slider.valueAsNumber = Math.round(min + i * (max - min) / 119)
     lastYear = slider.valueAsNumber
     starts.set(lastYear, performance.now())
     slider.dispatchEvent(new Event('input', { bubbles: true }))
@@ -49,7 +50,7 @@ async function drag() {
   await new Promise(resolve => setTimeout(resolve, 50))
   tasks.push(...observer.takeRecords())
   observer.disconnect()
-  return { latencies, tasks: tasks.map(entry => entry.duration).filter(ms => ms > 50), lastYear, elapsed: end - start }
+  return { latencies, tasks: tasks.map(entry => entry.duration).filter(ms => ms > 50), firstYear: min, lastYear, elapsed: end - start }
 }
 
 function percentile(samples, p) {
@@ -70,10 +71,10 @@ await withChrome(1280, 720, async ({ send, logs }) => {
       if (await evaluate(`window.__chronoglobe?.current?.metric.meta.id === '${metric}'`)) break
       if (i === 100) throw new Error('App unavailable. Start pnpm dev. ' + logs.join('\n'))
     }
-    const { latencies, tasks, lastYear, elapsed } = await evaluate(`(${drag})()`)
+    const { latencies, tasks, firstYear, lastYear, elapsed } = await evaluate(`(${drag})()`)
     const p95 = percentile(latencies, 0.95)
     const maxTask = Math.max(0, ...tasks)
-    console.log(`${metric} ${view} 1900–${lastYear} in ${elapsed.toFixed()} ms: ${latencies.length}/120 rendered, ` +
+    console.log(`${metric} ${view} ${firstYear}–${lastYear} in ${elapsed.toFixed()} ms: ${latencies.length}/120 rendered, ` +
       `p50 ${percentile(latencies, 0.5).toFixed(1)} ms, p95 ${p95.toFixed(1)} ms, max ${percentile(latencies, 1).toFixed(1)} ms, ` +
       `${tasks.length} long tasks (max ${maxTask} ms)`)
     if (latencies.length !== 120 || p95 > MAX_P95_MS || maxTask > MAX_TASK_MS) process.exitCode = 1

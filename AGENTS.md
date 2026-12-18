@@ -17,8 +17,8 @@ Non-negotiables:
 - **One color language.** Evaluative metrics use the same bad → good ramp, flipped per metric via `higherIsBetter`, so
   "redder = worse" holds everywhere.
 - **Static site.** No server, no API keys. Everything the app needs is a static file under `public/data/`.
-- **Time range is config, not code.** Year limits live in `src/config.ts`. Today the cap is ~1900–present; the design
-  must extend to ~1000 CE by adding data, not by rewriting.
+- **Time range is config, not code.** Year limits live in `src/config.ts`. CShapes coverage starts in 1886.
+  The design must extend to ~1000 CE by adding data, not by rewriting.
 
 ## Layout
 
@@ -67,7 +67,7 @@ All files are JSON/GeoJSON, UTF-8, WGS84. Round coordinates to 3 decimals in bor
 
 ```json
 { "snapshots": [
-  { "id": "cshapes", "from": 1900, "to": 2019, "file": "cshapes.geojson" },
+  { "id": "cshapes", "from": 1886, "to": 2019, "file": "cshapes.geojson" },
   { "id": "ne-modern", "from": 2020, "to": 2100, "file": "ne-modern.geojson" }
 ] }
 ```
@@ -85,7 +85,7 @@ decades of border changes without duplicating unchanged geometry. Feature `prope
 | `id` | string | Unique in the file (MapLibre `promoteId: "id"`, used for feature-state). Prefix says the source: `iso:FRA`, `gw:220:19190628` (CShapes: gwcode + version start date), `hb:<slug>`. |
 | `entity` | string, optional | The political entity this polygon version belongs to, shared across its versions (`gw:220`). Defaults to `id`. |
 | `name` | string | Display name as of that period (e.g. "Austria-Hungary"). |
-| `names` | `[[fromYear, name], ...]`, optional | Renames inside one border version, sorted by year (e.g. `[[1900,"Persia"],[1935,"Iran"]]`). The name shown in year Y is the last entry with `fromYear ≤ Y`; `name` is the fallback. |
+| `names` | `[[fromYear, name], ...]`, optional | Renames inside one border version, sorted by year (e.g. `[[1886,"Persia"],[1935,"Iran"]]`). The name shown in year Y is the last entry with `fromYear ≤ Y`; `name` is the fallback. |
 | `from`, `to` | number, optional | Inclusive years this polygon version is shown. Omitted = whole snapshot range. |
 | `entityFrom`, `entityTo` | number, optional | First/last year the entity exists in the source data (for "existed 1918–1991"). A value equal to the source's coverage edge means "at least since/until". |
 | `members` | `[{ "iso3": string, "w": number, "s": number }]` | Crosswalk to modern ISO 3166-1 alpha-3 codes used by metric files. `w`: the estimated share of this polygon's **population** living in the part that is today that country (population-weighted where population data exists, else area share); weights sum to ≤ 1. `s`: the share of that modern country's area that lies inside this polygon. Empty array if nothing maps. |
@@ -100,11 +100,11 @@ Use July 1 and the active border key (`entity ?? id`) within the inclusive cover
 
 ```json
 {
-  "startYear": 1900, "endYear": 2024,
+  "startYear": 1886, "endYear": 2024,
   "states": {
-    "gw:200": {"name": "United Kingdom", "color": "#e76c86", "flags": [[1900, "flags/gw200-1900.svg"]]}
+    "gw:200": {"name": "United Kingdom", "color": "#e76c86", "flags": [[1886, "flags/gw200-1886.svg"]]}
   },
-  "owners": {"gw:750": [[1900, 1947, "gw:200"]], "iso:GRL": [[2020, 2024, "iso:DNK"]]}
+  "owners": {"gw:750": [[1886, 1947, "gw:200"]], "iso:GRL": [[2020, 2024, "iso:DNK"]]}
 }
 ```
 

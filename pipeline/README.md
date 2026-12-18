@@ -7,8 +7,8 @@ uv manages Python 3.13 and the Python dependencies.
 | Step | Result |
 | --- | --- |
 | `borders` | Writes Natural Earth countries except Antarctica to `public/data/borders/ne-modern.geojson` for 2020 onward. |
-| `sovereignty` | After both border steps, writes `public/data/sovereignty.json`, licensed flag files and attribution. Reports unknown periods, mapped land shares and skipped licenses. |
-| `cshapes` | Writes July 1 borders for 1900–2019 to `public/data/borders/cshapes.geojson`. Reports border changes, status counts, unmatched GW codes, mixed cases, spot checks, and any area weighting due to missing OWID population data. |
+| `sovereignty` | After both border steps, writes `public/data/sovereignty.json` for 1886–2024, licensed flag files and attribution. Reports unknown periods, mapped land shares and skipped licenses. |
+| `cshapes` | Writes July 1 borders for 1886–2019 to `public/data/borders/cshapes.geojson`. Reports border changes, status counts, unmatched GW codes, mixed cases, spot checks, and any area weighting due to missing OWID population data. |
 | `metrics` | Writes published Gapminder, World Bank PIP and OWID series to `public/data/metrics/<id>.json` and metadata to `public/data/metrics/index.json`. Missing years stay null. |
 | `conflicts` | Writes annual state participation for 1900–2024 to `public/data/conflicts.json`. Reports code mappings, unmatched parties, war spot checks and distinct participants by decade. |
 | `validate` | Checks the generated files offline for duplicate border IDs, overlapping versions, invalid ranges, missing or invalid CShapes status, geometry and label issues, crosswalk weights, country codes, series lengths, conflict indices, levels, sources and active participants. |
@@ -26,6 +26,9 @@ The historical crosswalk estimates each modern country's contribution by multipl
 its population nearest the version midpoint by its overlapping area fraction.
 This assumes uniform population density within each modern country. Intersections use
 the original boundaries before mapshaper simplifies the geometry for display.
+Keep versions spanning 1900 intact. For 1900–1919, restore the missing Buka and
+Bougainville parts from GW 9401 to GW 912 before computing areas and weights.
+Both reappear in GW 912 in 1920. See the [date checks](../docs/DATA_SOURCES.md).
 
 Replace `all` with a step name to run it alone. Downloads are cached under
 `data/raw/` at the repository root. Remove a cached file to refresh it on
@@ -34,6 +37,7 @@ the next build. Refresh each OWID CSV and its metadata together.
 ## Sovereignty
 
 Run `uv run python -m chronoglobe_pipeline sovereignty` after both border steps.
+Rerun `metrics` when coverage changes to refresh the metric index.
 Run `uv run python -m chronoglobe_pipeline validate` for an offline check.
 
 [Owner review](chronoglobe_pipeline/sovereignty_owners.csv) covers every July 1
@@ -44,18 +48,18 @@ that the displayed CShapes polygons mark as a dependency. The matching
 GeoJSON distribution omits these fields. COLDAT v3 dyads in the notes corroborate
 the colonial power for at least part of an interval. Its national units and
 year-only dates cannot distinguish every occupation, partition or mandate.
-See [sources](../docs/DATA_SOURCES.md) for the three date corrections.
+See [sources](../docs/DATA_SOURCES.md) for date corrections.
 
 - One power per polygon, including the mandatory power for mandates. Joint
   occupations use the CShapes proxy in the notes. Britain represents the
   Anglo-Egyptian condominium. New Hebrides has no historical polygon here.
-- This tracks the source's political units, with one exception: Canada,
-  Australia, New Zealand and South Africa count as British until 1931 (Statute
-  of Westminster), because London held their foreign policy and declared war for
-  them. `DOMINIONS` in `sovereignty.py` lists the only independent GW states an
-  owner row may assign; their own dependencies pass to Britain for those years,
-  and their flags start in 1932. Shares divide the controller's
-  summed `areaKm2` by all mapped area that year, including unassigned polygons.
+- Canada, Australia, New Zealand and South Africa count as British through
+  July 1931 (Statute of Westminster). The six Australian colonies precede
+  federation in 1901. Cape Colony and Natal are British throughout. The Boer
+  republics keep their GW keys until union but pass to Britain in 1902 under
+  the Treaty of Vereeniging. Dependencies follow their controller.
+- Shares divide the controller's summed `areaKm2` by all mapped area that
+  year, including unassigned polygons.
   Coverage varies and excludes Antarctica. Front lines, every temporary occupation
   and legal recognition are outside the scope of this series.
 - A blank owner is deliberate. Danzig (1919–1938) has no single sovereign,
@@ -79,8 +83,11 @@ To check P41 statements and P580/P582 dates, run
 Review conflicting variants and undated statements against flag inception
 (P163/P571) and the displayed polity's dates. The 1948–2026 North Korean
 design uses P18 on the flag item because the country item only gives a later
-design. Unknown periods stay blank, including Austria-Hungary without a single
-reviewed P41 flag. A null transition stops an earlier flag carrying forward.
+design. For GW 815 through 1892, the flag represents the administration at
+Huế (Annam and Tonkin). GW treats the combined polygon as independent despite
+French protectorates and colonial rule in Cochinchina. Unknown periods stay
+blank, including Austria-Hungary without a single reviewed P41 flag. A null
+transition stops an earlier flag carrying forward.
 
 The build checks Commons `imageinfo` metadata in batches. Only public domain,
 CC0 and CC BY are eligible. SVGs under 20,000 bytes retain their original

@@ -13,7 +13,7 @@ FILENAME = "ne_50m_admin_0_countries.geojson"
 URL = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/"
 # Breakaway areas Natural Earth draws separately but statistics report inside the parent country.
 MEMBER_OVERRIDES = {"SOL": "SOM", "CYN": "CYP"}
-CSHAPES = {"id": "cshapes", "from": 1900, "to": 2019, "file": "cshapes.geojson"}
+CSHAPES = {"id": "cshapes", "from": 1886, "to": 2019, "file": "cshapes.geojson"}
 MODERN = {"id": "ne-modern", "from": 2020, "to": 2100, "file": "ne-modern.geojson"}
 
 

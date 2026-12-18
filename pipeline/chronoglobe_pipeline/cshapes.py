@@ -9,7 +9,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 from shapely import MultiPolygon, STRtree, make_valid, union_all
-from shapely.geometry import shape
+from shapely.geometry import Point, mapping, shape
 
 from .borders import (
     CSHAPES, border_feature, modern_countries, polygon_parts, total_area, write_snapshot,
@@ -54,7 +54,7 @@ def report_status(features: list[dict], unmatched: dict[int, str]) -> None:
     for name, years in [
         ("Algeria", [1920, 1970]), ("India", [1940, 1950]), ("Ghana", [1930, 1960]),
         ("Austria-Hungary", [1910]), ("Ireland", [1915, 1925]), ("Egypt", [1910, 1930]),
-        ("Haiti", [1920]),
+        ("Haiti", [1920]), ("Cape Colony", [1886, 1899, 1900]), ("Cuba", [1898, 1899]),
     ]:
         for year in years:
             status = next((p["status"] for p in properties
@@ -133,6 +133,25 @@ def versions(features: list[dict]) -> list[dict]:
     return selected
 
 
+def restore_bougainville(features: list[dict]) -> None:
+    """The 1899 convention kept Bougainville and Buka with German New Guinea.
+
+    CShapes drops both islands with the German Solomons and restores them in
+    1920. Reuse the original parts before computing areas or simplifying.
+    """
+    solomons = next(f for f in features if f["properties"]["entity"] == "gw:9401")
+    points = (Point(155.5, -6.3), Point(154.62, -5.25))
+    islands = [part for part in polygon_parts(shape(solomons["geometry"]))
+               if any(part.contains(point) for point in points)]
+    if len(islands) != 2:
+        raise ValueError("Expected Bougainville and Buka in the German Solomon Islands")
+    for feature in features:
+        p = feature["properties"]
+        if p["entity"] == "gw:912" and 1900 <= p["from"] < 1920:
+            parts = polygon_parts(shape(feature["geometry"]))
+            feature["geometry"] = mapping(MultiPolygon([*parts, *islands]))
+
+
 def simplify(features: list[dict]) -> dict:
     # Keep each island during simplification. Versions deliberately overlap, so
     # cleaning or dissolving them as a single political map would erase history.
@@ -208,6 +227,7 @@ class Crosswalk:
 
 def build() -> None:
     features = versions(json.loads(download(URL, FILENAME).read_bytes())["features"])
+    restore_bougainville(features)
     simplified = simplify(features)
     crosswalk = Crosswalk()
     output = []

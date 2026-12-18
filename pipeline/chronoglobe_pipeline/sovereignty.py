@@ -164,9 +164,10 @@ def borders():
     return active, features
 
 
-# Independent GW states that a reviewed owner row may still assign: pre-1932
-# British dominions, whose foreign policy and war declarations London held.
+# GW keeps the Boer republics independent until union, even after the 1902 peace.
+# London also held the dominions' foreign policy until the end of 1931.
 DOMINIONS = {"gw:20", "gw:900", "gw:920", "gw:560"}
+BOER_REPUBLICS = {"gw:563", "gw:564"}
 
 
 def ownership(active, report=False):
@@ -181,15 +182,18 @@ def ownership(active, report=False):
             raise ValueError(f"Invalid owner review {row}")
         for y in range(first, last + 1):
             status = active[y].get(key, {}).get("status")
-            if (y, key) in reviewed or not (status == "dependency" or (key in DOMINIONS and status)):
+            british = owner == "gw:200" and (
+                (key in DOMINIONS and y <= 1931) or (key in BOER_REPUBLICS and 1902 <= y <= 1909)
+            )
+            if (y, key) in reviewed or not (status == "dependency" or (british and status)):
                 raise ValueError(f"Overlapping or inactive dependency {key} in {y}")
             reviewed[y, key] = owner
         if not owner:
             unknown.append(f"{key} {first}-{last} {row['note']}")
 
-    # A dominion's own dependencies (e.g. Papua under Australia) go to its owner.
+    # Includes Papua under Australia and Swaziland under Transvaal in July 1902.
     for (y, key), owner in reviewed.items():
-        if owner in DOMINIONS and (y, owner) in reviewed:
+        if (owner in DOMINIONS or owner in BOER_REPUBLICS) and (y, owner) in reviewed:
             reviewed[y, key] = reviewed[y, owner]
     for (y, key), owner in sorted(reviewed.items(), key=lambda item: (item[0][1], item[0][0])):
         spans = owners[key]
@@ -382,13 +386,13 @@ def flag_history(rows, paths, controllers, states):
 
 
 def report_areas(active, controllers):
-    for year in (1900, 1920, 1938, 1950, 1960, 1970):
+    for year in (START, 1899, 1900, 1920, 1938, 1950, 1960, 1970):
         area = Counter()
         for key, p in active[year].items():
             area[controllers[year, key]] += p["areaKm2"]
         total = area.total()
         print(f"{year} mapped {total:,} km², UK {area['gw:200']/total:.3%}, France {area['gw:220']/total:.3%}")
-        if year in (1920, 1960):
+        if year in (START, 1899, 1920, 1960):
             for k, size in [(k, v) for k, v in area.most_common() if k][:8]:
                 p = active[year][k]
                 name = next((n for y, n in reversed(p.get("names", [])) if y <= year), p["name"])

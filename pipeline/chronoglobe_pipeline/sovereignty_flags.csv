@@ -1,20 +1,23 @@
 gwcode,from,to,qid,file
-2,1900,1908,Q30,Flag of the United States (1896–1908).svg
+2,1886,1890,Q30,Flag of the United States (1877–1890).svg
+2,1891,1891,Q30,Flag of the United States (1890–1891).svg
+2,1892,1896,Q30,Flag of the United States (1891–1896).svg
+2,1897,1908,Q30,Flag of the United States (1896–1908).svg
 2,1909,1912,Q30,Flag of the United States (1908–1912).svg
 2,1913,1959,Q30,Flag of the United States (1912-1959).svg
 2,1960,1960,Q30,Flag of the United States (1959–1960).svg
 2,1961,2024,Q30,Flag of the United States (DDD-F-416E specifications).svg
-20,1900,1921,Q16,Flag of Canada (1868–1921).svg
+20,1886,1921,Q16,Flag of Canada (1868–1921).svg
 20,1922,1957,Q16,Flag of Canada (1921–1957).svg
 20,1958,1964,Q16,Flag of Canada (1957–1965).svg
 20,1965,2024,Q16,Flag of Canada (Pantone).svg
 31,1974,2024,Q778,Flag of the Bahamas.svg
 40,1902,2024,Q241,Flag of Cuba.svg
-41,1900,1915,Q790,Flag of Haiti.svg
+41,1886,1915,Q790,Flag of Haiti.svg
 41,1935,1963,Q790,Flag of Haiti.svg
 41,1964,1985,Q790,Flag of Haiti (1964–1986).svg
 41,1986,2024,Q790,Flag of Haiti.svg
-42,1900,2024,Q786,Flag of the Dominican Republic.svg
+42,1886,2024,Q786,Flag of the Dominican Republic.svg
 51,1963,2024,Q766,Flag of Jamaica.svg
 52,1963,2024,Q754,Flag of Trinidad and Tobago.svg
 53,1967,2024,Q244,Flag of Barbados.svg
@@ -24,69 +27,75 @@ gwcode,from,to,qid,file
 57,2020,2024,Q757,Flag of Saint Vincent and the Grenadines.svg
 58,2020,2024,Q781,Flag of Antigua and Barbuda.svg
 60,2020,2024,Q763,Flag of Saint Kitts and Nevis.svg
-70,1900,1915,Q96,Flag of Mexico (1893–1916).svg
+70,1886,1892,Q96,Bandera Histórica de la República Mexicana (1824-1918).svg
+70,1893,1915,Q96,Flag of Mexico (1893–1916).svg
 70,1934,1968,Q96,Flag of Mexico (1934-1968).svg
 70,1969,2024,Q96,Flag of Mexico.svg
 80,1982,2024,Q242,Flag of Belize.svg
-90,1900,2024,Q774,Flag of Guatemala.svg
-91,1900,1948,Q783,Flag of Honduras (1890s yellow star variant).svg
+90,1886,2024,Q774,Flag of Guatemala.svg
+91,1886,1898,Q783,Flag of Honduras (1866-1898).svg
+91,1899,1948,Q783,Flag of Honduras (1890s yellow star variant).svg
 91,1949,2021,Q783,"Flag of Honduras (1949–2022, 2026–present).svg"
 91,2022,2024,Q783,Flag of Honduras (2022–2026).svg
-92,1900,1911,Q792,Flag of El Salvador (1875–1912).svg
+92,1886,1911,Q792,Flag of El Salvador (1875–1912).svg
 92,1912,2024,Q792,Flag of El Salvador.svg
-93,1900,1908,Q811,Flag of Nicaragua (1896–1908).svg
+93,1886,1888,Q811,Flag of Nicaragua (1858-1889 and 1893-1896).svg
+93,1889,1892,Q811,Flag of Nicaragua (1889–1893).svg
+93,1893,1895,Q811,Flag of Nicaragua (1858-1889 and 1893-1896).svg
+93,1896,1908,Q811,Flag of Nicaragua (1896–1908).svg
 93,1909,1971,Q811,Flag of Nicaragua (1908–1971).svg
 93,1972,2024,Q811,Flag of Nicaragua.svg
-94,1900,1906,Q800,Flag of Costa Rica (1848–1906).svg
+94,1886,1906,Q800,Flag of Costa Rica (1848–1906).svg
 94,1907,2024,Q800,Flag of Costa Rica.svg
 95,1925,2024,Q804,Flag of Panama.svg
-100,1900,2024,Q739,Flag of Colombia.svg
+100,1886,2024,Q739,Flag of Colombia.svg
 101,1931,1953,Q717,Flag of Venezuela (1930–2006).svg
 101,1954,2005,Q717,State flag of Venezuela (1954–2006).svg
 101,2006,2024,Q717,Flag of Venezuela.svg
 110,1966,2024,Q734,Flag of Guyana.svg
 115,1976,2024,Q730,Flag of Suriname.svg
-130,1900,1900,Q736,Civil flag and ensign of Ecuador.svg
+130,1886,1900,Q736,Civil flag and ensign of Ecuador.svg
 130,1901,2009,Q736,Flag of Ecuador (1900–2009).svg
 130,2010,2024,Q736,Flag of Ecuador.svg
-135,1900,2024,Q419,Flag of Peru.svg
-140,1900,1959,Q155,Flag of Brazil (1889–1960).svg
+135,1886,2024,Q419,Flag of Peru.svg
+140,1886,1889,Q155,Flag of Brazil (1853-1889).svg
+140,1890,1959,Q155,Flag of Brazil (1889–1960).svg
 140,1960,1967,Q155,Flag of Brazil (1960–1968).svg
 140,1968,1991,Q155,Flag of Brazil (1968–1992).svg
 140,1992,2024,Q155,Flag of Brazil.svg
-145,1900,2024,Q750,Flag of Bolivia.svg
-150,1900,1953,Q733,Flag of Paraguay (1842–1954).svg
+145,1886,2024,Q750,Flag of Bolivia.svg
+150,1886,1953,Q733,Flag of Paraguay (1842–1954).svg
 150,1954,1987,Q733,Flag of Paraguay (1954–1988).svg
 150,1988,1989,Q733,Flag of Paraguay (1988–1990).svg
 150,1990,2013,Q733,Flag of Paraguay (1990–2013).svg
 150,2014,2024,Q733,Flag of Paraguay.svg
-155,1900,2024,Q298,Flag of Chile.svg
-160,1900,1985,Q414,Flag of Argentina (civil).svg
+155,1886,2024,Q298,Flag of Chile.svg
+160,1886,1985,Q414,Flag of Argentina (civil).svg
 160,1986,2024,Q414,Flag of Argentina.svg
-165,1900,2024,Q77,Flag of Uruguay.svg
-200,1900,2024,Q145,Flag of the United Kingdom (3-5).svg
+165,1886,2024,Q77,Flag of Uruguay.svg
+200,1886,2024,Q145,Flag of the United Kingdom (3-5).svg
 205,1922,1937,Q1140152,Flag of Ireland.svg
 205,1938,2024,Q27,Flag of Ireland.svg
-210,1900,2024,Q55,Flag of the Netherlands.svg
-211,1900,2024,Q31,Flag of Belgium.svg
+210,1886,2024,Q55,Flag of the Netherlands.svg
+211,1886,2024,Q31,Flag of Belgium.svg
 212,1972,2024,Q32,Flag of Luxembourg.svg
-220,1900,1958,Q142,Flag of France.svg
+220,1886,1958,Q142,Flag of France.svg
 220,1959,1973,Q142,Flag of France (1958–1976).svg
 220,1974,2020,Q142,Flag of France (1976–2020).svg
 220,2021,2024,Q142,Flag of France.svg
 221,2020,2024,Q235,Flag of Monaco.svg
 223,2020,2024,Q347,Flag of Liechtenstein.svg
-225,1900,2024,Q39,Flag of Switzerland.svg
-230,1900,1930,Q29,"Flag of Spain (1785–1873, 1875–1931).svg"
+225,1890,2024,Q39,Flag of Switzerland.svg
+230,1886,1930,Q29,"Flag of Spain (1785–1873, 1875–1931).svg"
 230,1931,1938,Q29,Flag of the Second Spanish Republic.svg
 230,1939,1945,Q29,Flag of Spain (1938–1945).svg
 230,1946,1976,Q29,Flag of Spain (1945–1977).svg
 230,1977,1981,Q29,Flag of Spain (1977–1981).svg
 230,1982,2024,Q29,Flag of Spain.svg
 232,2020,2024,Q228,Flag of Andorra.svg
-235,1900,1910,Q45,Flag of Portugal (1830–1910).svg
+235,1886,1910,Q45,Flag of Portugal (1830–1910).svg
 235,1911,2024,Q45,Flag of Portugal (official).svg
-255,1900,1918,Q43287,Flag of Germany (1867–1918).svg
+255,1886,1918,Q43287,Flag of Germany (1867–1918).svg
 255,1919,1932,Q41304,Flag of Germany (3-2).svg
 255,1933,1935,Q7318,Flag of Germany (1933–1935).svg
 255,1936,1944,Q7318,Flag of Germany (1935–1945).svg
@@ -107,7 +116,7 @@ gwcode,from,to,qid,file
 315,1920,1992,Q33946,Flag of the Czech Republic.svg
 316,1993,2024,Q213,Flag of the Czech Republic.svg
 317,1993,2024,Q214,Flag of Slovakia.svg
-325,1900,1945,Q38,Flag of Italy (1861–1946).svg
+325,1886,1945,Q38,Flag of Italy (1861–1946).svg
 325,1946,2002,Q38,Flag of Italy (1946–2003).svg
 325,2003,2006,Q38,Flag of Italy (2003–2006).svg
 325,2007,2024,Q38,Flag of Italy.svg
@@ -123,7 +132,7 @@ gwcode,from,to,qid,file
 339,1945,1945,Q222,Flag of Albania (1944–1946).svg
 339,1946,1991,Q222,Flag of Albania (1946–1992).svg
 339,1992,2024,Q222,Flag of Albania.svg
-340,1900,1915,Q403,Flag of Serbia (1882–1918).svg
+340,1886,1915,Q403,Flag of Serbia (1882–1918).svg
 340,2006,2010,Q403,Flag of Serbia (2004–2010).svg
 340,2011,2024,Q403,Flag of Serbia.svg
 341,1905,1915,Q386496,Flag of Montenegro (1905–1918).svg
@@ -139,22 +148,23 @@ gwcode,from,to,qid,file
 346,1998,2024,Q225,Flag of Bosnia and Herzegovina.svg
 347,2008,2024,Q1246,Flag of Kosovo.svg
 349,1992,2024,Q215,Flag of Slovenia.svg
-350,1900,1978,Q41,Flag of Greece (1822-1978).svg
+350,1886,1978,Q41,Flag of Greece (1822-1978).svg
 350,1979,2024,Q41,Flag of Greece.svg
 352,1961,2006,Q229,Flag of Cyprus (1960–2006).svg
 352,2007,2024,Q229,Flag of Cyprus.svg
-355,1900,1947,Q219,Flag of Bulgaria.svg
+355,1886,1947,Q219,Flag of Bulgaria.svg
 355,1948,1967,Q219,Flag of Bulgaria (1948–1967).svg
 355,1968,1970,Q219,Flag of Bulgaria (1967–1971).svg
 355,1971,1990,Q219,Flag of Bulgaria (1971–1990).svg
 355,1991,2024,Q219,Flag of Bulgaria.svg
 359,1992,2024,Q217,Flag of Moldova.svg
-360,1900,1947,Q218,Flag of Romania.svg
+360,1886,1947,Q218,Flag of Romania.svg
 360,1948,1951,Q218,Flag of Romania (1948–1952).svg
 360,1952,1964,Q218,Flag of Romania (1952–1965).svg
 360,1965,1989,Q218,Flag of Romania (1965–1989).svg
 360,1990,2024,Q218,Flag of Romania.svg
-365,1900,1917,Q34266,Flag of Russia.svg
+365,1886,1895,Q34266,Flag of Russia (1858–1896).svg
+365,1896,1917,Q34266,Flag of Russia.svg
 365,1919,1922,Q2184,Flag of the Russian Soviet Federative Socialist Republic (1918–1925).svg
 365,1923,1923,Q15180,Flag of the Soviet Union (1922–1923).svg
 365,1924,1936,Q15180,Flag of the Soviet Union (1924–1936).svg
@@ -180,7 +190,7 @@ gwcode,from,to,qid,file
 375,1918,2024,Q33,Flag of Finland.svg
 380,1906,2024,Q34,Flag of Sweden.svg
 385,1906,2024,Q20,Flag of Norway.svg
-390,1900,2024,Q35,Flag of Denmark.svg
+390,1886,2024,Q35,Flag of Denmark.svg
 395,1944,2024,Q189,Flag of Iceland.svg
 402,1993,2024,Q1011,Flag of Cape Verde (10-17).svg
 403,2020,2024,Q1039,Flag of São Tomé and Príncipe.svg
@@ -201,7 +211,7 @@ gwcode,from,to,qid,file
 438,1959,2024,Q1006,Flag of Guinea.svg
 439,1961,1984,Q797422,Flag of Upper Volta.svg
 439,1985,2024,Q965,Flag of Burkina Faso.svg
-450,1900,2024,Q1014,Flag of Liberia.svg
+450,1886,2024,Q1014,Flag of Liberia.svg
 451,1961,2024,Q1044,Flag of Sierra Leone.svg
 452,1957,1963,Q117,Flag of Ghana.svg
 452,1964,1965,Q117,Flag of Ghana (1964–1966).svg
@@ -231,7 +241,7 @@ gwcode,from,to,qid,file
 517,2002,2024,Q1037,Flag of Rwanda.svg
 520,1961,2024,Q1045,Flag of Somalia.svg
 522,1977,2024,Q977,Flag of Djibouti.svg
-530,1900,1973,Q115,Flag of Ethiopia (1897–1974).svg
+530,1898,1973,Q115,Flag of Ethiopia (1897–1974).svg
 530,1974,1974,Q207521,Flag of Ethiopia (1897–1974).svg
 530,1975,1986,Q115,Flag of Ethiopia (1975–1987).svg
 530,1987,1990,Q115,Flag of Ethiopia (1987–1991).svg
@@ -254,15 +264,15 @@ gwcode,from,to,qid,file
 560,1928,1960,Q193619,"Flag of South Africa (1928–1994, dark colors).svg"
 560,1961,1993,Q258,"Flag of South Africa (1928–1994, dark colors).svg"
 560,1994,2024,Q258,Flag of South Africa.svg
-563,1900,1901,Q550374,Flag of Transvaal.svg
-563,1905,1909,Q1187978,Flag of the Transvaal Colony (1904–1910).svg
-564,1903,1909,Q1142179,Flag of Orange River Colony.svg
+563,1886,1901,Q550374,Flag of Transvaal.svg
+564,1886,1901,Q218023,Flag of the Orange Free State.svg
 565,1990,2024,Q1030,Flag of Namibia.svg
 570,1967,1986,Q1013,Flag of Lesotho (1966–1987).svg
 570,1987,2006,Q1013,Flag of Lesotho (1987–2006).svg
 570,2007,2024,Q1013,Flag of Lesotho.svg
 571,1967,2024,Q963,Flag of Botswana.svg
 572,1969,2024,Q1050,Flag of Eswatini.svg
+580,1886,1896,Q3951019,Flag of the Madagascar Protectorate (1885-1896).svg
 580,1960,2024,Q1019,Flag of Madagascar.svg
 581,1997,2001,Q970,Flag of the Comoros (1996–2001).svg
 581,2002,2024,Q970,Flag of the Comoros.svg
@@ -284,7 +294,7 @@ gwcode,from,to,qid,file
 630,1964,1979,Q794,State flag of Iran (1964–1980).svg
 630,1980,1980,Q794,First Flag of I.R.Iran.svg
 630,1981,2024,Q794,Flag of Iran.svg
-640,1900,1922,Q12560,Flag of the Ottoman Empire (1844–1922).svg
+640,1886,1922,Q12560,Flag of the Ottoman Empire (1844–1922).svg
 640,1923,2024,Q43,Flag of Turkey.svg
 645,1933,1958,Q796,Flag of Iraq (1924–1959).svg
 645,1959,1963,Q796,Flag of Iraq (1959–1963).svg
@@ -316,7 +326,9 @@ gwcode,from,to,qid,file
 692,2002,2024,Q398,Flag of Bahrain.svg
 694,1972,2024,Q846,Flag of Qatar.svg
 696,1972,2024,Q878,Flag of the United Arab Emirates.svg
+698,1886,1970,Q157734,Flag of Muscat.svg
 698,1995,2024,Q842,Flag of Oman.svg
+700,1886,1888,Q889,Flag of Afghanistan (1880–1901).svg
 700,1919,1925,Q889,Flag of Afghanistan (1909–1926).svg
 700,1926,1927,Q889,Flag of Afghanistan (1926–1928).svg
 700,1928,1928,Q889,Flag of Afghanistan (1928).svg
@@ -341,7 +353,8 @@ gwcode,from,to,qid,file
 703,2024,2024,Q813,Flag of Kyrgyzstan.svg
 704,1992,2024,Q265,Flag of Uzbekistan.svg
 705,1992,2024,Q232,Flag of Kazakhstan.svg
-710,1900,1911,Q8733,Flag of China (1889–1912).svg
+710,1886,1888,Q8733,Flag of China (1862–1889).svg
+710,1889,1911,Q8733,Flag of China (1889–1912).svg
 710,1912,1928,Q865,Flag of China (1912–1928).svg
 710,1929,1949,Q865,Flag of the Republic of China.svg
 710,1950,2024,Q148,Flag of the People's Republic of China.svg
@@ -351,14 +364,15 @@ gwcode,from,to,qid,file
 712,1992,2011,Q711,Flag of Mongolia (1992–2011).svg
 712,2012,2024,Q711,Flag of Mongolia.svg
 713,1950,2024,Q865,Flag of the Republic of China.svg
-730,1900,1910,Q28233,Flag of Korea (1899).svg
+730,1886,1898,Q28233,Flag of Korea (1882–1910).svg
+730,1899,1910,Q28233,Flag of Korea (1899).svg
 731,1949,2024,Q103064,Flag of North Korea.svg
 732,1949,1949,Q884,Flag of South Korea (1948–1949).svg
 732,1950,1983,Q884,Flag of South Korea (1949–1984).svg
 732,1984,1997,Q884,Flag of South Korea (1984–1997).svg
 732,1998,2010,Q884,Flag of South Korea (1997–2011).svg
 732,2011,2024,Q884,Flag of South Korea.svg
-740,1900,1999,Q17,Flag of Japan (1870–1999).svg
+740,1886,1999,Q17,Flag of Japan (1870–1999).svg
 740,2000,2024,Q17,Flag of Japan.svg
 750,1948,2024,Q668,Flag of India.svg
 760,1969,2024,Q917,Flag of Bhutan.svg
@@ -367,6 +381,7 @@ gwcode,from,to,qid,file
 775,2011,2024,Q836,Flag of Myanmar.svg
 780,1972,2024,Q854,Flag of Sri Lanka.svg
 781,1966,2024,Q826,Flag of Maldives.svg
+790,1886,1962,Q1078602,Flag of Nepal (1743–1962).svg
 790,1963,2024,Q837,Flag of Nepal.svg
 800,1918,2024,Q869,Flag of Thailand.svg
 811,1954,1969,Q424,Flag of Cambodia.svg
@@ -378,6 +393,7 @@ gwcode,from,to,qid,file
 811,1993,2024,Q424,Flag of Cambodia.svg
 812,1954,1975,Q870055,Flag of Laos (1952–1975).svg
 812,1976,2024,Q819,Flag of Laos.svg
+815,1886,1892,Q185682,Flag of Colonial Annam.svg
 816,1956,2024,Q881,Flag of Vietnam.svg
 817,1954,1974,Q180573,Flag of South Vietnam.svg
 820,1958,1963,Q833,Flag of Malaya (1950–1963).svg
