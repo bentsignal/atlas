@@ -142,16 +142,17 @@ def validate_metric_grades(data: dict) -> None:
 
 
 def validate() -> None:
-    from .borders import EARLY, SNAPSHOTS
+    from .borders import SNAPSHOTS, total_area
 
     borders = OUTPUT / "borders"
     previous_end = None
     snapshots = json.loads((borders / "index.json").read_bytes())["snapshots"]
     if snapshots != list(SNAPSHOTS):
         raise ValueError("Missing or incorrect border snapshot. Rebuild all border steps.")
-    if (borders / EARLY["file"]).stat().st_size >= 5_000_000:
-        raise ValueError("Early Cliopatria snapshot exceeds size budget")
     for snapshot in snapshots:
+        historical = snapshot["id"].startswith("cliopatria")
+        if historical and (borders / snapshot["file"]).stat().st_size >= 5_000_000:
+            raise ValueError(f"{snapshot['id']} exceeds size budget")
         if previous_end is not None and snapshot["from"] <= previous_end:
             raise ValueError(f"Overlapping or unordered snapshot {snapshot['id']}")
         previous_end = snapshot["to"]
@@ -177,7 +178,9 @@ def validate() -> None:
                     or geometry.is_empty or not geometry.is_valid):
                 raise ValueError(f"Invalid geometry for {entity_id}")
             label = Point(props["labelLon"], props["labelLat"])
-            if not geometry.distance(label) <= 0.05:
+            if historical and props["areaKm2"] != round(total_area(geometry)):
+                raise ValueError(f"Incorrect displayed land area for {entity_id}")
+            if not (geometry.contains(label) if historical else geometry.distance(label) <= 0.05):
                 raise ValueError(f"Label outside {entity_id}")
         print(f"Validated {snapshot['id']}: {len(data['features'])} features")
 

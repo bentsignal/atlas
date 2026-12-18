@@ -3,16 +3,19 @@
 import csv
 import json
 from collections import defaultdict
+from concurrent.futures import ProcessPoolExecutor
 from itertools import pairwise
+from os import process_cpu_count
 from pathlib import Path
 from zipfile import ZipFile
 
-from shapely import STRtree, MultiPolygon, Polygon, coverage_simplify
+from shapely import STRtree, MultiPolygon, Polygon, union_all
 from shapely.geometry import mapping, shape
 
-from .borders import (CLIOPATRIA, CSHAPES, EARLY, border_feature, polygon_parts,
-                      rounded_geometry, total_area, write_snapshot)
-from .cshapes import Crosswalk, simplify
+from .borders import (CLIOPATRIA, CSHAPES, EARLY, SNAPSHOTS, border_feature, modern_countries,
+                      total_area, write_snapshot)
+from .coast import Coast, simplify_map
+from .cshapes import Crosswalk
 from .files import OUTPUT, download
 from .validate import check_overlaps, check_versions
 
@@ -113,113 +116,67 @@ def transition(features: list[dict]) -> None:
             print(f"  {p['name']} {p['areaKm2']:,}")
 
 
-def display_geometries(features: list[dict]) -> dict:
-    # Keep shared edges and islands across 1,300+ versions within 5 MB.
-    simplified = simplify(features, "6%")
-    # Mapshaper closes a hole around a Habsburg exclave. Rounding also
-    # introduces two slivers along the Trucial coast. Use the contemporary
-    # neighbour's edges at export precision without altering the crosswalk.
-    neighbours = {
-        "hb:minor-states-of-the-holy-roman-empire": "hb:austria",
-        "hb:emirate-of-nejd": "hb:trucial-states",
-        "hb:muscat-and-oman": "hb:trucial-states",
-    }
+def configure_coast(land: MultiPolygon) -> None:
+    # Each worker reuses the land index and coastal bands for many dates.
+    global coast
+    coast = Coast(land)
+
+
+def display_map(originals):
+    return simplify_map(coast.fit(originals))
+
+
+def display_versions(features: list[dict], pool: ProcessPoolExecutor) -> list[dict]:
     props = [f["properties"] for f in features]
-    for p in props:
-        if p["entity"] not in neighbours:
-            continue
-        part = shape(mapping(rounded_geometry(simplified[p["id"]])))
-        for q in props:
-            if q["entity"] == neighbours[p["entity"]] and q["from"] <= p["from"] <= q["to"]:
-                other = shape(mapping(rounded_geometry(simplified[q["id"]])))
-                if part.relate_pattern(other, "2********"):
-                    simplified[p["id"]] = part.difference(other)
-    return simplified
-
-
-def clip(part, other):
-    remaining = part.difference(other, grid_size=0.001)
-    if remaining.geom_type == "GeometryCollection":
-        remaining = MultiPolygon(list(polygon_parts(remaining)))
-    return remaining
-
-
-def early_display(features: list[dict], tolerance: float) -> list[dict]:
-    # Simplify each contemporary coverage together. Combining eight centuries
-    # would constrain edges at every crossing with extinct and future borders.
-    props = [f["properties"] for f in features]
-    shapes = []
-    for f in features:
-        parts = list(polygon_parts(shape(f["geometry"])))
-        cutoff = min(tolerance ** 2, 0.08 * sum(g.area for g in parts), max(g.area for g in parts))
-        shapes.append(MultiPolygon([g for g in parts if g.area >= cutoff]))
-
+    shapes = [shape(f["geometry"]) for f in features]
+    changes = sorted({p["from"] for p in props} | {p["to"] + 1 for p in props})
+    active = {y: [i for i, p in enumerate(props) if p["from"] <= y <= p["to"]] for y in changes[:-1]}
+    maps = pool.map(display_map, ([shapes[i] for i in indices] for indices in active.values()))
     result = []
     previous = {}
-    for year in sorted({p["from"] for p in props} | {p["to"] + 1 for p in props}):
-        active = [i for i, p in enumerate(props) if p["from"] <= year <= p["to"]]
-        if not active:
-            continue
-        simple = coverage_simplify([shapes[i] for i in active], tolerance)
-        # Restore detail if the coarse coverage reduces a small territory
-        # to a sliver. Reconcile the resulting edges below.
-        for j, i in enumerate(active):
-            if simple[j].area < 0.5 * shapes[i].area:
-                simple[j] = shapes[i].simplify(min(0.1, shapes[i].area ** 0.5 / 10))
-        tree = STRtree([shape(mapping(rounded_geometry(g))) for g in simple])
-        # The source isn't fully noded. Protect the smaller territory if
-        # independent edge simplification or rounding introduces a sliver.
-        placed = {}
-        for j in sorted(range(len(active)), key=lambda j: tree.geometries[j].area):
-            i = active[j]
-            part = tree.geometries[j]
-            for k in sorted(tree.query(part)):
-                if k in placed and part.relate_pattern(placed[k], "2********"):
-                    part = clip(part, placed[k])
-            # Snap rounding at a triple junction can push an edge across
-            # another neighbour. Leave a small margin at those junctions.
-            for attempt in range(8):
-                conflicts = [placed[k] for k in sorted(tree.query(part))
-                             if k in placed and part.relate_pattern(placed[k], "2********")]
-                if not conflicts:
-                    break
-                for other in conflicts:
-                    part = clip(part, other.buffer(0.002 * (attempt + 1), join_style="mitre"))
-            placed[j] = part
+    for (year, indices), parts in zip(active.items(), maps, strict=True):
+        for i, part in zip(indices, parts, strict=True):
             if i in previous:
                 old, feature = previous[i]
                 if part.equals_exact(old, 0):
                     continue
                 feature["properties"]["to"] = year - 1
             p = props[i]
-            feature = border_feature({**p, "from": year, "id": f"{p['entity']}:{year}"}, part, p["areaKm2"])
+            feature = border_feature({**p, "from": year, "id": f"{p['entity']}:{year}"}, part, total_area(part))
             result.append(feature)
-            previous[i] = (part, feature)
+            previous[i] = part, feature
     return result
 
 
-def build_snapshot(snapshot: dict, source: list[dict], rules: dict, crosswalk: Crosswalk) -> None:
-    features = versions(selected(source, snapshot, rules))
-    check_overlaps(features)
-    simplified = display_geometries(features) if snapshot == CLIOPATRIA else None
+def write_period(snapshot: dict, features: list[dict]) -> None:
     output = []
+    for f in features:
+        p = f["properties"]
+        first, last = max(snapshot["from"], p["from"]), min(snapshot["to"], p["to"])
+        if first <= last:
+            props = {**p, "id": f"{p['entity']}:{first}", "from": first, "to": last}
+            output.append({**f, "properties": props})
+    # Keep repeated coastlines close enough for gzip's 32 KiB window.
+    output.sort(key=lambda f: (f["properties"]["entity"], f["properties"]["from"]))
+    check_versions(snapshot, output)
+    write_snapshot(snapshot, output)
+
+
+def build_window(window: dict, source: list[dict], rules: dict, crosswalk: Crosswalk,
+                 pool: ProcessPoolExecutor) -> None:
+    features = versions(selected(source, window, rules))
+    check_overlaps(features)
     for feature in features:
         props = feature["properties"]
         original = shape(feature["geometry"])
-        area = total_area(original)
-        props["members"] = crosswalk.members(original, area, props)
-        if simplified is None:
-            props["areaKm2"] = round(area)
-        else:
-            output.append(border_feature(props, simplified[props["id"]], area))
+        props["members"] = crosswalk.members(original, total_area(original), props)
 
-    if simplified is None:
-        output = early_display(features, 0.65)
-
-    check_versions(snapshot, output)
-    if snapshot == CLIOPATRIA:
+    output = display_versions(features, pool)
+    if window == CLIOPATRIA:
         transition(output)
-    write_snapshot(snapshot, output)
+    for snapshot in SNAPSHOTS:
+        if window["from"] <= snapshot["from"] <= window["to"]:
+            write_period(snapshot, output)
 
 
 def build() -> None:
@@ -232,5 +189,8 @@ def build() -> None:
     if len(rows) != len(rules) or rules.keys() != used:
         raise ValueError(f"Duplicate, missing or unused selections: {rules.keys() ^ used}")
     crosswalk = Crosswalk()
-    for snapshot in (CLIOPATRIA, EARLY):
-        build_snapshot(snapshot, source, rules, crosswalk)
+    land = union_all([g for *_, g in modern_countries()])
+    with ProcessPoolExecutor(min(process_cpu_count() or 1, 8), initializer=configure_coast,
+                             initargs=(land,)) as pool:
+        for window in (CLIOPATRIA, EARLY):
+            build_window(window, source, rules, crosswalk, pool)

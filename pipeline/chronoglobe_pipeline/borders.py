@@ -13,11 +13,21 @@ FILENAME = "ne_50m_admin_0_countries.geojson"
 URL = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/"
 # Breakaway areas Natural Earth draws separately but statistics report inside the parent country.
 MEMBER_OVERRIDES = {"SOL": "SOM", "CYN": "CYP"}
-EARLY = {"id": "cliopatria-early", "from": 1000, "to": 1799, "file": "cliopatria-early.geojson"}
-CLIOPATRIA = {"id": "cliopatria", "from": 1800, "to": 1885, "file": "cliopatria.geojson"}
+# Keep the two source windows intact for crosswalk midpoints. Split only
+# finished display versions, at years when the political map already changes.
+EARLY = {"id": "cliopatria-early", "from": 1000, "to": 1799}
+CLIOPATRIA = {"id": "cliopatria", "from": 1800, "to": 1885}
 CSHAPES = {"id": "cshapes", "from": 1886, "to": 2019, "file": "cshapes.geojson"}
 MODERN = {"id": "ne-modern", "from": 2020, "to": 2100, "file": "ne-modern.geojson"}
-SNAPSHOTS = (EARLY, CLIOPATRIA, CSHAPES, MODERN)
+
+
+def periods(window: dict, *starts: int):
+    for first, stop in pairwise((window["from"], *starts, window["to"] + 1)):
+        key = window["id"] if first == window["from"] else f"cliopatria-{first}"
+        yield {"id": key, "from": first, "to": stop - 1, "file": f"{key}.geojson"}
+
+
+SNAPSHOTS = (*periods(EARLY, 1402, 1609, 1721), *periods(CLIOPATRIA, 1848), CSHAPES, MODERN)
 
 
 def write_snapshot(snapshot: dict, features: list[dict]) -> None:

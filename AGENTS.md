@@ -46,7 +46,8 @@ Visual check without a browser session: `node scripts/screenshot.mjs http://loca
 ## Stack
 
 - **MapLibre GL JS** (v6) for both projections (`globe` and `mercator`), toggled at runtime.
-- Keep snapshot polygons tiled while scrubbing. Feature state controls visibility and color. Hit tests must skip
+- Keep snapshot polygons tiled while scrubbing. Set whole-layer opacity from `borderSource` global state
+  to skip inactive snapshots. Feature state controls version visibility and color. Hit tests must skip
   inactive versions. Only active names enter the separate label source so hidden names cannot block placement.
 - **Basemap:** OpenFreeMap vector tiles (`https://tiles.openfreemap.org/planet`, OpenMapTiles schema), drawn with our
   own minimal style in `src/map/style.ts`. Fonts from `https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf`.
@@ -55,8 +56,11 @@ Visual check without a browser session: `node scripts/screenshot.mjs http://loca
 - **Frontend:** Vite + TypeScript, no UI framework. Plain DOM modules. Keep dependencies few.
 - **Pipeline:** Python 3.13 via `uv`, with shapely for geometry. Run `pnpm install` at the root first for mapshaper.
   Run `borders` (Natural Earth), `cshapes` (July 1) and `cliopatria` (inclusive source years). Each updates the
-  snapshot index. Both historical steps use the same unsimplified population crosswalk. Shapely simplifies each
-  contemporary map through 1799. Mapshaper simplifies all versions together in each later historical snapshot.
+  snapshot index. Both historical steps use the same unsimplified population crosswalk. Through 1885 fit each
+  contemporary map to the dissolved Natural Earth 1:50m land mask, then simplify shared edges with Shapely.
+  Limit coastal corrections to about 15 km, apart from islands at least 90% covered by a single claimant.
+  Use displayed land for Cliopatria areas and labels. Split into files only after computing weights.
+  Mapshaper simplifies all CShapes versions together.
   Run `sovereignty` and `conflicts` after all three border steps, then `metrics`.
 
 ## Data contract (`public/data/`)
@@ -69,8 +73,12 @@ All files are JSON/GeoJSON, UTF-8, WGS84. Round coordinates to 3 decimals in bor
 
 ```json
 { "snapshots": [
-  { "id": "cliopatria-early", "from": 1000, "to": 1799, "file": "cliopatria-early.geojson" },
-  { "id": "cliopatria", "from": 1800, "to": 1885, "file": "cliopatria.geojson" },
+  { "id": "cliopatria-early", "from": 1000, "to": 1401, "file": "cliopatria-early.geojson" },
+  { "id": "cliopatria-1402", "from": 1402, "to": 1608, "file": "cliopatria-1402.geojson" },
+  { "id": "cliopatria-1609", "from": 1609, "to": 1720, "file": "cliopatria-1609.geojson" },
+  { "id": "cliopatria-1721", "from": 1721, "to": 1799, "file": "cliopatria-1721.geojson" },
+  { "id": "cliopatria", "from": 1800, "to": 1847, "file": "cliopatria.geojson" },
+  { "id": "cliopatria-1848", "from": 1848, "to": 1885, "file": "cliopatria-1848.geojson" },
   { "id": "cshapes", "from": 1886, "to": 2019, "file": "cshapes.geojson" },
   { "id": "ne-modern", "from": 2020, "to": 2100, "file": "ne-modern.geojson" }
 ] }
@@ -94,7 +102,7 @@ decades of border changes without duplicating unchanged geometry. Feature `prope
 | `entityFrom`, `entityTo` | number, optional | First/last year the entity exists in the source data (for "existed 1918–1991"). A value equal to the source's coverage edge means "at least since/until". |
 | `members` | `[{ "iso3": string, "w": number, "s": number }]` | Crosswalk to modern ISO 3166-1 alpha-3 codes used by metric files. `w`: the estimated share of this polygon's **population** living in the part that is today that country (population-weighted where population data exists, else area share); weights sum to ≤ 1. `s`: the share of that modern country's area that lies inside this polygon. Empty array if nothing maps. |
 | `labelLon`, `labelLat` | number | Label anchor inside the polygon (pole of inaccessibility). |
-| `areaKm2` | number | For label priority (bigger first) and filtering tiny islands at low zoom. |
+| `areaKm2` | number | For sovereignty shares, label priority and filtering tiny islands at low zoom. Cliopatria uses the final displayed land area. |
 | `status` | string, optional | `"independent"`, `"dependency"`, etc., when the source says so. |
 
 ### Sovereignty (`public/data/sovereignty.json`)

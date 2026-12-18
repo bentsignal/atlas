@@ -32,13 +32,22 @@ function addLayers(map: MapLibreMap, source: string, borders: BorderCollection) 
   }
   // A 2px hover stroke is the widest mark. Keep a small tile margin for
   // joins without duplicating whole versions across adjacent tiles.
-  map.addSource(source, { type: 'geojson', data, promoteId: 'id', buffer: 8 })
+  // Thin repeated Cliopatria shorelines at overview zoom. Each successive
+  // tile zoom restores detail from the full-resolution GeoJSON.
+  const tolerance = source.startsWith('countries-cliopatria') ? 0.75 : 0.375
+  map.addSource(source, { type: 'geojson', data, promoteId: 'id', buffer: 8, tolerance })
+  // Skip drawing whole inactive snapshots without unloading their tiles.
+  // Within the current snapshot, feature state still selects each version.
+  const visible: ExpressionSpecification = ['case', ['==', ['global-state', 'borderSource'], source], 1, 0]
+  const fill = { 'fill-layer-opacity': visible, 'fill-layer-opacity-transition': { duration: 0 } }
+  const line = { 'line-layer-opacity': visible, 'line-layer-opacity-transition': { duration: 0 } }
   const active: ExpressionSpecification = ['boolean', ['feature-state', 'active'], false]
   map.addLayer({
     id: source + '-fill',
     type: 'fill',
     source,
     paint: {
+      ...fill,
       // MSAA and the line layer already smooth the outline.
       'fill-antialias': false,
       'fill-color': ['coalesce', ['feature-state', 'color'], NO_DATA_COLOR],
@@ -51,6 +60,7 @@ function addLayers(map: MapLibreMap, source: string, borders: BorderCollection) 
       type: 'fill',
       source,
       paint: {
+        ...fill,
         'fill-antialias': false,
         'fill-pattern': 'hatch-' + grade,
         'fill-opacity': ['case', ['all', active, ['==', ['feature-state', 'grade'], grade]], 1, 0],
@@ -62,6 +72,7 @@ function addLayers(map: MapLibreMap, source: string, borders: BorderCollection) 
     type: 'line',
     source,
     paint: {
+      ...line,
       'line-color': '#c5d2df',
       'line-opacity': ['case', active, 0.6, 0],
       'line-width': ['interpolate', ['linear'], ['zoom'], 0, 0.4, 5, 0.9, 10, 1.6],
@@ -72,6 +83,7 @@ function addLayers(map: MapLibreMap, source: string, borders: BorderCollection) 
     type: 'line',
     source,
     paint: {
+      ...line,
       'line-color': '#f0f8ff',
       'line-width': 2,
       'line-opacity': ['case', ['all', active, ['boolean', ['feature-state', 'hover'], false]], 1, 0],
@@ -175,7 +187,9 @@ export class Countries {
       this.map.setFeatureState({ source: this.source, id }, { active: false })
       this.colors.delete(id)
     }
-    this.source = snapshot ? 'countries-' + snapshot.id : ''
+    const source = snapshot ? 'countries-' + snapshot.id : ''
+    if (source !== this.source) this.map.setGlobalStateProperty('borderSource', source)
+    this.source = source
     this.data = data
     for (const [id, feature] of next) {
       if (this.active.get(id) === feature) continue

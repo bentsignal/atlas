@@ -8,7 +8,7 @@ uv manages Python 3.13 and the Python dependencies.
 | --- | --- |
 | `borders` | Writes Natural Earth countries except Antarctica to `public/data/borders/ne-modern.geojson` for 2020 onward. |
 | `sovereignty` | After all three border steps, writes `public/data/sovereignty.json` for 1000–2024, licensed flag files and attribution. Reports unknown periods, mapped land shares and skipped licenses. |
-| `cliopatria` | Writes `cliopatria-early.geojson` (1000–1799) and `cliopatria.geojson` (1800–1885) under `public/data/borders/`. Run after `cshapes` for the 1885/1886 area comparison. |
+| `cliopatria` | Writes six consecutive `cliopatria*.geojson` snapshots for 1000–1885 under `public/data/borders/`. Run after `cshapes` for the 1885/1886 area comparison. |
 | `cshapes` | Writes July 1 borders for 1886–2019 to `public/data/borders/cshapes.geojson`. Reports border changes, status counts, unmatched GW codes, mixed cases, spot checks, and any area weighting due to missing OWID population data. |
 | `metrics` | Writes published Gapminder, Maddison, World Bank PIP and OWID series to `public/data/metrics/<id>.json` and metadata to `public/data/metrics/index.json`. Missing years stay null. |
 | `conflicts` | Writes annual state participation for 1000–2024 to `public/data/conflicts.json`. Reports code mappings, unmatched parties, war spot checks, distinct participants and Wikidata certainty shares by decade. |
@@ -21,22 +21,38 @@ Each border step indexes all available snapshots in `public/data/borders/index.j
 The [selection table](chronoglobe_pipeline/cliopatria_selection.csv) covers every
 in-range POLITY name. Ignore RELATION rows. Drop duplicate parents whose components
 cover their territory. Retain grouped holdings where the source has no finer rows.
-Use inclusive years clipped to the snapshot. Smaller priority numbers win overlaps
+Use inclusive years clipped to the 1000–1799 and 1800–1885 source windows. Smaller priority numbers win overlaps
 only during shared years. Merge adjacent identical versions of the same name and entity.
 Check simultaneous polygons both before and after simplification and rounding.
 Weight unsimplified geometry with the same OWID population series as CShapes.
-Leave gaps uncovered and omit status. The same selection row supplies the entity
-on both sides of 1800. Version IDs start at the clipped year.
+The same selection row supplies the entity on both sides of 1800. Omit status.
 
-For 1000–1799 simplify each simultaneous map with Shapely coverage simplification
-(tolerance 0.65°). Keep the largest part and parts of at least 0.4225 square
-degrees or 8% of the feature. Restore finer outlines if less than half the retained
-area survives. Clip rounding overlaps from the larger polygon. A changed display
-edge can split a version without changing its source area or midpoint weights.
-Small islands can disappear. The 1800–1885 snapshot retains Mapshaper at 6%.
+For display, [coast.py](chronoglobe_pipeline/coast.py) dissolves the modern
+Natural Earth 1:50m countries excluding Antarctica. This keeps the same islands
+and shoreline detail as the modern map without importing modern political lines.
+Use the modern coast as a cartographic approximation throughout. For each
+simultaneous political map, clip to land and complete an island when one source
+polygon covers at least 90% and no other active polygon claims any of it.
+For example, the original 1801 Spanish polygon covers about 99% of Cuba.
+Keep explicit divisions such as Hispaniola.
+
+Fill only otherwise unclaimed land within about 15 km of both the shore and
+a source polygon. The limit accommodates the roughly 10 km mismatch at
+Cuba’s coast while keeping unclaimed interiors open. Scale longitude by
+the cosine of the midpoint latitude in 10° bands with overlapping search
+margins. Split competing fills by nearest boundary using Voronoi cells of
+points spaced at most 1 km apart. These corrections infer no new controller
+records. Modern land and the original maps can both omit small islands.
+
+Node the linework at 0.001°, giving rounding overlaps to the smaller polygon.
+Simplify the shared edges at 0.16° and the whole coverage at 0.08°. Recompute
+labels and spherical land areas on the exported polygons. A new neighbour
+can split a display version. File boundaries at 1402, 1609, 1721, 1800 and
+1848 keep each file under 5 MB. IDs use the clipped start year. Display splits
+retain the original source version’s midpoint and statistical weights.
 
 The [1885 to 1886 links](chronoglobe_pipeline/cliopatria_gw.csv) identify continuing
-units for review. The report compares original areas, with no adjustment for separate
+units for review. The report compares displayed Cliopatria land with original CShapes areas, with no adjustment for separate
 colonies or differences in mapped territory. Links imply no controller assignment.
 
 ### CShapes
@@ -347,7 +363,7 @@ before running `validate`.
   for selection, dated evidence and published participation. A QID may
   change keys, but its inclusive intervals cannot overlap. Gaps stay
   unmapped. Multiple QIDs on one combined polygon count as one state.
-  Through 1799 use direct keys in `cliopatria-early.geojson`. Before 1886 resolve numbers
+  Through 1799 use direct keys in the early Cliopatria snapshots. Before 1886 resolve numbers
   through [reviewed continuations](chronoglobe_pipeline/cliopatria_gw.csv).
   Require an active polygon every year. GW lists several dominions separately. A participant
   defaults to the war's date range, narrowed by P580/P582 statement qualifiers.

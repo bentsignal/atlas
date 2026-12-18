@@ -8,7 +8,7 @@ const url = new URL(process.argv[2] ?? 'http://localhost:5173/')
 async function drag() {
   const map = window.__map
   const app = window.__chronoglobe
-  const slider = document.querySelector('#timeline input')
+  const slider = document.querySelector('#timeline input[type=range]')
   const idle = map.once('idle')
   map.triggerRepaint()
   await idle
