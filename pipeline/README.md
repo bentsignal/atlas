@@ -10,7 +10,7 @@ uv manages Python 3.13 and the Python dependencies.
 | `sovereignty` | After all three border steps, writes `public/data/sovereignty.json` for 1000–2024, licensed flag files and attribution. Reports unknown periods, mapped land shares and skipped licenses. |
 | `cliopatria` | Writes `cliopatria-early.geojson` (1000–1799) and `cliopatria.geojson` (1800–1885) under `public/data/borders/`. Run after `cshapes` for the 1885/1886 area comparison. |
 | `cshapes` | Writes July 1 borders for 1886–2019 to `public/data/borders/cshapes.geojson`. Reports border changes, status counts, unmatched GW codes, mixed cases, spot checks, and any area weighting due to missing OWID population data. |
-| `metrics` | Writes published Gapminder, World Bank PIP and OWID series to `public/data/metrics/<id>.json` and metadata to `public/data/metrics/index.json`. Missing years stay null. |
+| `metrics` | Writes published Gapminder, Maddison, World Bank PIP and OWID series to `public/data/metrics/<id>.json` and metadata to `public/data/metrics/index.json`. Missing years stay null. |
 | `conflicts` | Writes annual state participation for 1800–2024 to `public/data/conflicts.json`. Reports code mappings, unmatched parties, war spot checks and distinct participants by decade. |
 | `validate` | Checks the generated files offline for duplicate border IDs, overlapping versions, invalid ranges, missing or invalid CShapes status, geometry and label issues, crosswalk weights, country codes, series lengths, conflict indices, levels, sources and active participants. |
 
@@ -163,6 +163,27 @@ set per release in [metrics.py](chronoglobe_pipeline/metrics.py).
 To refresh, update the `FAST_TRACK` commit, review the workbook versions,
 definitions and projection cutoffs, and update [source links](../docs/DATA_SOURCES.md#gapminder-estimates).
 Cache filenames include the commit prefix. Rerun `metrics` and `validate`.
+
+### Long-run GDP per capita
+
+The [Maddison Project Database 2023](https://doi.org/10.34894/INZBF2) supplies
+`gdp-per-capita-long-run` in constant 2011 international dollars. Keep this series
+separate from Gapminder's 2021 dollars. Read `gdppc` from the workbook's `Full data`
+sheet from 1000 through 2022. That sheet and the official Stata file date five
+benchmarks to 1150 (CHN, EGY, IRQ, JPN, TUR). The wide `GDPpc` sheet says 1120.
+Exclude CSK, SUN and YUG because each covers multiple modern countries. This
+leaves 166 ISO3 codes. Use only `World GDP pc` from `Regional data` for the world
+series, which has 21 values starting in 1820. Preserve source precision and
+round to whole dollars for display.
+
+Early estimates are uncertain, and territorial definitions vary. The release
+has no per-value estimate flag, so omit `estimated`. A ±25-year tolerance lets
+nearby years show a dated benchmark while leaving 49 years uncovered between
+isolated benchmarks a century apart. This also applies to later gaps and the
+world series. The fixed logarithmic range of 400–60,000 gives equal color
+steps to equal ratios and covers over 99% of country values. Values beyond
+the color range remain intact in the data. See the [original sources](../docs/MADDISON_SOURCES.md)
+when updating the release.
 
 ### World Bank poverty estimates
 

@@ -2,12 +2,15 @@ import csv
 import json
 from collections import defaultdict
 from collections.abc import Iterator
+from contextlib import closing
 from dataclasses import dataclass
 from functools import cache
 from io import TextIOWrapper
 from pathlib import Path
 from typing import Literal
 from zipfile import ZipFile
+
+from openpyxl import load_workbook
 
 from .files import ISO3, OUTPUT, download, write_json
 
@@ -37,6 +40,12 @@ class Gapminder:
 
 
 @dataclass(frozen=True)
+class Maddison:
+    workbook: str
+    filename: str
+
+
+@dataclass(frozen=True)
 class Pip:
     release: str
     ppp_version: int
@@ -46,7 +55,7 @@ class Pip:
 @dataclass(frozen=True)
 class Metric:
     id: str
-    source: str | Gapminder | Pip  # Strings are OWID Grapher slugs.
+    source: str | Gapminder | Maddison | Pip  # Strings are OWID Grapher slugs.
     column: str
     title: str
     unit: str
@@ -153,6 +162,22 @@ METRICS = [
         domain=(500, 60000),
         scale="log",
         tolerance=0,
+    ),
+    Metric(
+        id="gdp-per-capita-long-run",
+        source=Maddison(
+            workbook="https://dataverse.nl/api/access/datafile/421302",
+            filename="mpd2023_web.xlsx",
+        ),
+        column="gdppc",
+        title="GDP per capita (long-run)",
+        unit="2011 int-$",
+        decimals=0,
+        higher_is_better=True,
+        domain=(400, 60000),
+        scale="log",
+        tolerance=25,
+        start_year=1000,
     ),
     Metric(
         id="literacy",
@@ -298,6 +323,39 @@ def gapminder_series(metric: Metric, source: Gapminder) -> tuple[dict, dict]:
     return countries, world
 
 
+def maddison_series(metric: Metric, source: Maddison) -> tuple[dict, dict]:
+    path = download(source.workbook, source.filename)
+    countries: dict[str, dict[int, float]] = defaultdict(dict)
+    world: dict[int, float] = {}
+    with closing(load_workbook(path, read_only=True, data_only=True)) as workbook:
+        # Full data and the Stata release agree on 1150 where the GDPpc sheet says 1120.
+        rows = workbook["Full data"].values
+        header = next(rows)
+        code_col = header.index("countrycode")
+        year_col = header.index("year")
+        value_col = header.index(metric.column)
+        for row in rows:
+            code, year, value = row[code_col], row[year_col], row[value_col]
+            if value is None or year < metric.start_year:
+                continue
+            if code in {"CSK", "SUN", "YUG"}:  # Former states without a single modern ISO3.
+                continue
+            if not ISO3.fullmatch(code) or year in countries[code]:
+                raise ValueError(f"Invalid or duplicate MPD country-year: {code} {year}")
+            countries[code][year] = value
+
+        regions = workbook["Regional data"].values
+        world_col = next(regions).index("World GDP pc")
+        next(regions)  # Regional headings
+        for row in regions:
+            year, value = row[0], row[world_col]
+            if value is not None and year >= metric.start_year:
+                world[year] = value
+    if not world:
+        raise ValueError("Missing MPD world aggregate")
+    return countries, world
+
+
 def pip_rows(source: Pip, endpoint: str, option: str) -> Iterator[dict[str, str]]:
     url = (f"https://api.worldbank.org/pip/v1/{endpoint}?country=all&year=all&povline={source.poverty_line}"
            f"&ppp_version={source.ppp_version}&release_version={source.release}&{option}&format=csv")
@@ -364,6 +422,18 @@ def build_metric(metric: Metric) -> dict:
             "url": f"https://docs.google.com/spreadsheets/d/{metric.source.workbook}/edit",
             "license": "CC BY 4.0",
             "citation": metric.source.citation + ". Free data from Gapminder.org.",
+        }
+    elif isinstance(metric.source, Maddison):
+        observations, world = maddison_series(metric, metric.source)
+        description = ("Real GDP per capita in constant 2011 international dollars. "
+                       "Early estimates are sparse and uncertain. Territorial definitions vary.")
+        source = {
+            "name": "Maddison Project Database 2023",
+            "url": "https://doi.org/10.34894/INZBF2",
+            "license": "CC BY 4.0",
+            "citation": 'Bolt, Jutta and Jan Luiten van Zanden (2024), “Maddison style estimates of the evolution '
+                        'of the world economy: A new 2023 update”, Journal of Economic Surveys, 1–41. '
+                        'Original papers listed in the workbook’s Sources and Maddison original sources sheets.',
         }
     elif isinstance(metric.source, Pip):
         pip = metric.source
