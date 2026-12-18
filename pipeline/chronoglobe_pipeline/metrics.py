@@ -463,13 +463,13 @@ def build() -> None:
             "file": "../conflicts.json",
             "startYear": conflicts["startYear"],
             "endYear": conflicts["endYear"],
-            "description": "State participation in selected wars through 1945. From 1946, "
+            "description": f"State participation in selected wars from {conflicts['startYear']} through 1945. From 1946, "
                            "armed conflicts with at least 25 battle deaths per year, wars with 1,000 or more.",
             "source": {
                 "name": f"{early} and UCDP/PRIO",
                 "url": "https://ucdp.uu.se/downloads/",
                 "license": ("COW restrictions" if local else "CC0 1.0") + " and CC BY 4.0",
-                "citation": f"{early} (1900–1945). Davies, Pettersson & Öberg (2026), “Organized violence 1989–2025, "
+                "citation": f"{early} ({conflicts['startYear']}–1945). Davies, Pettersson & Öberg (2026), “Organized violence 1989–2025, "
                             "and violent political protests” and Gleditsch, Wallensteen, Eriksson, "
                             "Sollenberg & Strand (2002), “Armed Conflict 1946–2001: A New Dataset”, "
                             "Journal of Peace Research",
@@ -485,14 +485,16 @@ def build() -> None:
             "file": "../sovereignty.json",
             "startYear": sovereignty["startYear"],
             "endYear": sovereignty["endYear"],
-            "description": "State controlling each territory on July 1. Colonies, protectorates and mandates "
+            "description": "State controlling each territory by source year before 1886, then on July 1. "
+                           "Colonies, protectorates and mandates "
                            "take their controlling state's color; Canada, Australia, New Zealand and South Africa "
                            "count as British until 1931.",
             "source": {
-                "name": "CShapes 2.0 and COLDAT v3",
+                "name": "Cliopatria, CShapes 2.0 and COLDAT v3",
                 "url": "https://icr.ethz.ch/data/cshapes/",
-                "license": "CC BY-NC-SA 4.0 and CC0 1.0",
-                "citation": 'Schvitz et al. (2022), "Mapping the International System, 1886-2019: The CShapes 2.0 '
+                "license": "CC BY 4.0, CC BY-NC-SA 4.0 and CC0 1.0",
+                "citation": 'Bennett et al. (2025), Cliopatria, Scientific Data 12, 247. '
+                            'Schvitz et al. (2022), "Mapping the International System, 1886-2019: The CShapes 2.0 '
                             'Dataset", Journal of Conflict Resolution. Becker (2019), Introducing COLDAT, '
                             'SOCIUM/SFB 1342 Working Paper 02/2019.',
             },

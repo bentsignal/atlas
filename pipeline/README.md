@@ -11,7 +11,7 @@ uv manages Python 3.13 and the Python dependencies.
 | `cliopatria` | Writes 1800–1885 borders to `public/data/borders/cliopatria.geojson`. Run after `cshapes` for the 1885/1886 area comparison. |
 | `cshapes` | Writes July 1 borders for 1886–2019 to `public/data/borders/cshapes.geojson`. Reports border changes, status counts, unmatched GW codes, mixed cases, spot checks, and any area weighting due to missing OWID population data. |
 | `metrics` | Writes published Gapminder, World Bank PIP and OWID series to `public/data/metrics/<id>.json` and metadata to `public/data/metrics/index.json`. Missing years stay null. |
-| `conflicts` | Writes annual state participation for 1900–2024 to `public/data/conflicts.json`. Reports code mappings, unmatched parties, war spot checks and distinct participants by decade. |
+| `conflicts` | Writes annual state participation for 1800–2024 to `public/data/conflicts.json`. Reports code mappings, unmatched parties, war spot checks and distinct participants by decade. |
 | `validate` | Checks the generated files offline for duplicate border IDs, overlapping versions, invalid ranges, missing or invalid CShapes status, geometry and label issues, crosswalk weights, country codes, series lengths, conflict indices, levels, sources and active participants. |
 
 Each border step indexes all available snapshots in `public/data/borders/index.json`.
@@ -25,7 +25,7 @@ Use inclusive years clipped to the snapshot. Smaller priority numbers win overla
 only during shared years. Merge adjacent identical versions of the same name and entity.
 Check simultaneous polygons both before and after simplification and rounding.
 Weight unsimplified geometry with the same OWID population series as CShapes.
-Leave gaps uncovered and omit status. War and sovereignty have no early coverage.
+Leave gaps uncovered and omit status.
 
 The [1885 to 1886 links](chronoglobe_pipeline/cliopatria_gw.csv) identify continuing
 units for review. The report compares original areas, with no adjustment for separate
@@ -54,9 +54,17 @@ the next build. Refresh each OWID CSV and its metadata together.
 
 ## Sovereignty
 
-Run `uv run python -m chronoglobe_pipeline sovereignty` after `borders` and `cshapes`.
+Run `uv run python -m chronoglobe_pipeline sovereignty` after `borders`, `cshapes` and `cliopatria`.
 Rerun `metrics` when coverage changes to refresh the metric index.
 Run `uv run python -m chronoglobe_pipeline validate` for an offline check.
+
+[Cliopatria review](chronoglobe_pipeline/cliopatria_owners.csv) covers every mapped
+entity-year in 1800–1885. Use the active `hb:` key for self-rule or another active
+sovereign for dependencies. A blank emits an explicit null for uncertain control.
+Review names, `MemberOf` and COLDAT together. Count the East India Company under
+Britain because Parliament supervised its administration. Tributary ties alone
+do not establish control. Use July 1 for dated transfers within source intervals.
+Composite territories and unmapped areas limit comparisons with 1886.
 
 [Owner review](chronoglobe_pipeline/sovereignty_owners.csv) covers every July 1
 that the displayed CShapes polygons mark as a dependency. The matching
@@ -87,13 +95,15 @@ See [sources](../docs/DATA_SOURCES.md) for date corrections.
   Western Sahara and Siachen Glacier remain unassigned. Cook Islands and Niue
   are self-governing in free association. Separately drawn Palestine, Somaliland
   and Northern Cyprus retain their own keys.
-- Major powers have fixed colors. For the others, build one graph of states
-  whose polygons touch during overlapping years, including dependencies.
+- Major powers have fixed colors. Assign GW/ISO colors first, then extend to
+  earlier states whose polygons touch during overlapping years, including dependencies.
   In descending degree order maximize distance to the nearest assigned neighbor
-  in RGB, preferring less-used colors on ties. GW and ISO counterparts share colors.
+  in RGB, preferring less-used colors on ties. [GW links](chronoglobe_pipeline/cliopatria_gw.csv)
+  share colors across snapshots while keeping local names and distinct keys.
 
 [Flag review](chronoglobe_pipeline/sovereignty_flags.csv) lists inclusive July
-years, Wikidata item and Commons filename. Modern state items use Natural Earth's
+years, Wikidata item and Commons filename. Use the `hb:` key before 1886 and
+the same filename for continuing designs. Modern state items use Natural Earth's
 `WIKIDATAID` and the GW/ISO crosswalk. Historical items reuse the reviewed
 Wikidata state table and add predecessor or successor items where necessary.
 To check P41 statements and P580/P582 dates, run
@@ -204,11 +214,11 @@ Update `LITERACY_EXCLUSIONS`, `LITERACY_ESTIMATES` and the table above.
 
 ## Conflicts
 
-Run `uv run python -m chronoglobe_pipeline conflicts` after `borders` and `cshapes`.
+Run `uv run python -m chronoglobe_pipeline conflicts` after `borders`, `cshapes` and `cliopatria`.
 Then run `uv run python -m chronoglobe_pipeline metrics` to refresh the War index
 before running `validate`.
 
-- **1900–1945** uses [Wikidata](https://www.wikidata.org/). See
+- **1800–1945** uses [Wikidata](https://www.wikidata.org/). See
   [wikidata.py](chronoglobe_pipeline/wikidata.py) for the SPARQL. Queries use a
   generic user agent, deterministic batches and a cache keyed by query text.
   Refresh all `data/raw/wikidata-*.json` together and review the build log.
@@ -217,13 +227,19 @@ before running `validate`.
   English Wikipedia article and either at least 1,000 recorded deaths (P1120,
   largest statement, not an annual count), two distinct mapped states, or
   explicit inclusion in [the review](chronoglobe_pipeline/wikidata_wars.csv).
-  Its decision column specifies a type, a parent QID, or an exclusion. Omit
-  series and merge component wars, battles and campaigns into the parent
+  Its decision column specifies a type, a parent QID, or an exclusion. Explicit
+  decisions take precedence over P361 and series classification. Two reviewed
+  series group overlapping Napoleonic and Spanish American campaigns. Include
+  dated items outside the normal classes via `EXTRA`. Otherwise omit series
+  and merge component wars, battles and campaigns into the parent
   for overlapping years (P361 and reviewed indirect links). The Sino-Japanese
   war appears separately in 1937–1938, then under World War II.
 - Use P710 participants and only named P527/P710 members of reviewed alliances.
   [State mappings](chronoglobe_pipeline/wikidata_states.csv) select sovereign
-  parties and metropoles. GW lists several dominions separately. A participant
+  parties, metropoles and separately drawn belligerents. The `code` field holds
+  a GW number or a Cliopatria-only `hb:` key. Before 1886 resolve numbers
+  through [reviewed continuations](chronoglobe_pipeline/cliopatria_gw.csv).
+  Require an active polygon every year. GW lists several dominions separately. A participant
   defaults to the war's date range, narrowed by P580/P582 statement qualifiers.
   [Participation review](chronoglobe_pipeline/wikidata_participation.csv)
   supplies corrections and missing parties, including government forces in
@@ -233,8 +249,10 @@ before running `validate`.
 - All early participation is level 2. Coverage is selective, especially for
   civil and colonial wars with missing dates, parties or English articles.
   The pipeline reports exclusions and each dropped party by year.
-- **Local only**. Setting `CHRONOGLOBE_INCLUDE_COW=1` replaces the entire
-  early period with COW inter-state and extra-state v4.0 and intra-state v4.1.
+- The [review](wikidata-review.md) checks 1823–1899 participants and years
+  against Eric Min's battles. No annual intensity is derived from battles.
+- **Local only**. Setting `CHRONOGLOBE_INCLUDE_COW=1` starts the file at 1900
+  and uses COW inter-state and extra-state v4.0 and intra-state v4.1 through 1945.
   Never publish that output without [permission](https://correlatesofwar.org/data-sets/).
   Clear the variable and rerun both steps before publishing.
 - **1946–2024** uses UCDP/PRIO v26.1. Level 1 means 25–999 battle deaths

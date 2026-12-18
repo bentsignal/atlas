@@ -10,11 +10,12 @@ from dataclasses import dataclass, field
 from io import TextIOWrapper
 from zipfile import ZipFile
 
-from .borders import MODERN
+from .borders import CLIOPATRIA, CSHAPES, MODERN
+from .cliopatria import read_review
 from .cshapes import GW_URL
 from .files import OUTPUT, download, write_json
 
-START, UCDP_START, END = 1900, 1946, 2024
+START, COW_START, UCDP_START, END = CLIOPATRIA["from"], 1900, 1946, 2024
 COW_URL = "https://correlatesofwar.org/wp-content/uploads/"
 COW_FILES = {
     "Inter-StateWarData_v4.0.csv": ("interstate", (("ccode", "StateName"),)),
@@ -80,6 +81,16 @@ def modern_codes(active: dict[str, str]) -> dict[str, int]:
     return dict(sorted(result.items()))
 
 
+def historical_codes(active: dict[int, dict[str, str]]) -> dict[str, int]:
+    links = read_review("cliopatria_gw.csv")
+    result = {r["entity"]: int(r["gwcode"]) for r in links}
+    if (len(result) != len(links) or len(set(result.values())) != len(links)
+            or any(hb not in active[CLIOPATRIA["to"]] or f"gw:{gw}" not in active[CSHAPES["from"]]
+                   for hb, gw in result.items())):
+        raise ValueError("Invalid Cliopatria to GW continuation")
+    return result
+
+
 def active_entities() -> dict[int, dict[str, str]]:
     borders = OUTPUT / "borders"
     active = {y: {} for y in range(START, END + 1)}
@@ -93,7 +104,7 @@ def active_entities() -> dict[int, dict[str, str]]:
                 name = next((n for y, n in reversed(p.get("names", [])) if y <= year), p["name"])
                 active[year][p.get("entity", p["id"])] = name
     if not all(active.values()):
-        raise ValueError("Missing borders for conflicts. Run borders and cshapes first.")
+        raise ValueError("Missing borders for conflicts. Run borders, cshapes and cliopatria first.")
     return active
 
 
@@ -104,7 +115,8 @@ class Conflict:
     name: str
     kind: str
     # Preserve source dates even if a participant has no active July 1 polygon.
-    years: dict[int, dict[int, int]] = field(default_factory=lambda: defaultdict(dict))
+    # Wikidata resolves border keys directly. COW and UCDP supply numeric GW codes.
+    years: dict[int, dict[int | str, int]] = field(default_factory=lambda: defaultdict(dict))
 
     def metadata(self) -> dict:
         return {"name": self.name, "type": self.kind, "from": min(self.years),
@@ -121,8 +133,8 @@ def cow_periods(row: dict) -> Iterator[tuple[int, int]]:
         end = row[f"EndYear{period}"]
         if not end and row["WarNum"] == "682":
             end = row["EndDay1"]
-        if end and int(end) >= START:
-            yield max(first, START), min(int(end), UCDP_START - 1)
+        if end and int(end) >= COW_START:
+            yield max(first, COW_START), min(int(end), UCDP_START - 1)
 
 
 def cow_conflicts() -> list[Conflict]:
@@ -245,7 +257,7 @@ def report(years: dict, active: dict, wars: list[Conflict]) -> None:
         at_war = {k: pairs for k, pairs in years[str(year)].items() if pairs[0][1] == 2}
         names = sorted(active[year][k] for k, pairs in at_war.items() if [index, 2] in pairs)
         print(f"{year}: {len(at_war)} at war, {len(names)} in {wars[index].name}: {', '.join(names)}")
-    for first in range(START, END + 1, 10):
+    for first in range(min(map(int, years)), END + 1, 10):
         last = min(first + 9, END)
         entities = {k for y in range(first, last + 1) for k in years[str(y)]}
         print(f"{first}-{last}: {len(entities)} distinct entities at level 1 or 2")
@@ -258,16 +270,21 @@ def build() -> None:
     include_cow = os.environ.get("CHRONOGLOBE_INCLUDE_COW") == "1"
     active = active_entities()
     mapping = modern_codes(active[MODERN["from"]])
-    wars = (cow_conflicts() if include_cow else wikidata_conflicts(active)) + ucdp_conflicts()
+    historical = historical_codes(active)
+    start = COW_START if include_cow else START
+    wars = (cow_conflicts() if include_cow else wikidata_conflicts(active, historical)) + ucdp_conflicts()
     wars.sort(key=lambda w: (min(w.years), w.name, w.number))
-    years = {str(y): defaultdict(list) for y in active}
+    years = {str(y): defaultdict(list) for y in range(start, END + 1)}
     dropped = 0
     for index, war in enumerate(wars):
         for year, participants in sorted(war.years.items()):
-            for gw, level in sorted(participants.items()):
-                entity = f"gw:{gw}" if year < MODERN["from"] else f"iso:{ISO_BY_GW.get(gw)}"
+            for code, level in participants.items():
+                if isinstance(code, str):
+                    entity = code
+                else:
+                    entity = f"gw:{code}" if year < MODERN["from"] else f"iso:{ISO_BY_GW.get(code)}"
                 if entity not in active[year]:
-                    print(f"Drop {year} GW {gw}: {war.source} {war.number} {war.name} (no active border)")
+                    print(f"Drop {year} GW {code}: {war.source} {war.number} {war.name} (no active border)")
                     dropped += 1
                     continue
                 years[str(year)][entity].append([index, level])
@@ -276,6 +293,6 @@ def build() -> None:
     print(f"{len(wars)} conflicts, {dropped} participant records without borders")
     report(years, active, wars)
     write_json(OUTPUT / "conflicts.json", {
-        "startYear": START, "endYear": END, "conflicts": [w.metadata() for w in wars],
-        "years": years, "gwByIso3": mapping,
+        "startYear": start, "endYear": END, "conflicts": [w.metadata() for w in wars],
+        "years": years, "gwByIso3": mapping, "gwByHb": historical,
     })

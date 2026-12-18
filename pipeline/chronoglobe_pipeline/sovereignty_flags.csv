@@ -1,4 +1,4 @@
-gwcode,from,to,qid,file
+code,from,to,qid,file
 2,1886,1890,Q30,Flag of the United States (1877–1890).svg
 2,1891,1891,Q30,Flag of the United States (1890–1891).svg
 2,1892,1896,Q30,Flag of the United States (1891–1896).svg
@@ -427,3 +427,138 @@ PSE,2020,2024,Q219060,Flag of Palestine.svg
 SOL,2020,2024,Q34754,Flag of Somaliland.svg
 VAT,2020,2023,Q237,Flag of Vatican City (2001–2023).svg
 VAT,2024,2024,Q237,Flag of Vatican City (2023–present).svg
+hb:afghanistan,1881,1885,Q889,Flag of Afghanistan (1880–1901).svg
+hb:argentina,1836,1851,Q832554,Flag of Argentina (1840).svg
+hb:argentina,1853,1860,Q832554,Flag of the Argentine Confederation.svg
+hb:argentina,1862,1885,Q414,Flag of Argentina (civil).svg
+hb:austria,1805,1867,Q131964,Flag of the Habsburg Monarchy.svg
+hb:batavian-republic,1800,1805,Q188553,Bataafse Republiek nationale vlag.svg
+hb:batavian-republic,1807,1810,Q55,Flag of the Netherlands.svg
+hb:belgium,1831,1885,Q31,Flag of Belgium.svg
+hb:beylik-of-tunis,1832,1880,Q4899891,Flag of the Beylik of Tunis (1831–1881) and Tunisia (1881–1959).svg
+hb:bolivia,1852,1885,Q750,Flag of Bolivia.svg
+hb:brazil,1823,1853,Q217230,Flag of Brazil (1822–1853).svg
+hb:brazil,1854,1885,Q217230,Flag of Brazil (1853-1889).svg
+hb:bulgaria,1880,1885,Q815731,Flag of Bulgaria.svg
+hb:burma,1800,1884,Q1062422,National flag of the Konbaung Empire.svg
+hb:chile,1820,1885,Q298,Flag of Chile.svg
+hb:china,1863,1885,Q8733,Flag of China (1862–1889).svg
+hb:colombia,1835,1857,Q630882,Flag of New Granada.svg
+hb:colombia,1858,1860,Q1141215,Flag of New Granada.svg
+hb:colombia,1862,1885,Q1061488,Flag of Colombia.svg
+hb:confederate-states,1861,1861,Q81931,Flag of the Confederate States (May – July 1861).svg
+hb:confederate-states,1863,1864,Q81931,Flag of the Confederate States (1863–1865).svg
+hb:costa-rica,1840,1842,Q800,Flag of Costa Rica (1840–1842).svg
+hb:costa-rica,1843,1848,Q800,Flag of Costa Rica (1842–1848).svg
+hb:costa-rica,1849,1885,Q800,Flag of Costa Rica (1848–1906).svg
+hb:denmark,1814,1885,Q35,Flag of Denmark.svg
+hb:denmark-norway,1800,1813,Q62651,Flag of Denmark.svg
+hb:dominican-republic,1846,1860,Q786,Flag of the Dominican Republic.svg
+hb:dominican-republic,1866,1885,Q786,Flag of the Dominican Republic.svg
+hb:duchy-of-modena-and-reggio,1831,1847,Q252580,State Flag of the Duchy of Modena and Reggio (1830-1859).svg
+hb:duchy-of-modena-and-reggio,1849,1858,Q252580,State Flag of the Duchy of Modena and Reggio (1830-1859).svg
+hb:duchy-of-nassau,1807,1865,Q836680,Flagge Herzogtum Nassau (1806-1866).svg
+hb:ecuador,1846,1860,Q736,Flag of Ecuador (1845–1860).svg
+hb:ecuador,1861,1885,Q736,Civil flag and ensign of Ecuador.svg
+hb:el-salvador,1841,1864,Q792,Flag of El Salvador (1822–1865).svg
+hb:el-salvador,1865,1868,Q792,Flag of El Salvador (June 1865).svg
+hb:el-salvador,1869,1872,Q792,Flag of El Salvador (1869–1873).svg
+hb:el-salvador,1873,1874,Q792,Flag of El Salvador (1873–1875).svg
+hb:el-salvador,1875,1885,Q792,Flag of El Salvador (1875–1912).svg
+hb:emirate-of-diriyah,1800,1817,Q146871,Flag of the First and Second Saudi State (1744-1891).svg
+hb:emirate-of-nejd,1825,1885,Q146862,Flag of the First and Second Saudi State (1744-1891).svg
+hb:france,1800,1813,Q142,Flag of France.svg
+hb:france,1814,1814,Q142,Flag of France (1814–1830).svg
+hb:france,1816,1830,Q142,Flag of France (1814–1830).svg
+hb:france,1831,1885,Q142,Flag of France.svg
+hb:germany,1871,1885,Q43287,Flag of Germany (1867–1918).svg
+hb:grand-duchy-of-hesse,1807,1865,Q20135,Flagge Großherzogtum Hessen mit Wappen.svg
+hb:grand-duchy-of-saxe-weimar-eisenach,1815,1867,Q155570,Flagge Großherzogtum Sachsen-Weimar-Eisenach (1813-1897).svg
+hb:greece,1822,1885,Q528546,Flag of Greece (1822-1978).svg
+hb:guatemala,1872,1885,Q774,Flag of Guatemala.svg
+hb:haiti,1805,1806,Q2006756,Flag of the First Empire of Haiti.svg
+hb:haiti,1821,1849,Q95408244,Flag of Haiti (1807–1849).svg
+hb:haiti,1850,1858,Q2979717,Imperial Flag of Haiti (1849-1859).svg
+hb:haiti,1860,1885,Q790,Flag of Haiti.svg
+hb:hanover,1840,1865,Q164079,Flag of Hanover 1837-1866.svg
+hb:honduras,1840,1865,Q783,Flag of Honduras (1839-1866).svg
+hb:honduras,1866,1885,Q783,Flag of Honduras (1866-1898).svg
+hb:italy,1861,1885,Q172579,Flag of Italy (1861–1946).svg
+hb:japan,1871,1885,Q188712,Flag of Japan (1870–1999).svg
+hb:kingdom-of-fiji,1872,1874,Q17515160,Flag of the Kingdom of Fiji (1871-1874).svg
+hb:korea,1883,1885,Q28233,Flag of Korea (1882–1910).svg
+hb:liberia,1848,1885,Q1014,Flag of Liberia.svg
+hb:maratha-empire,1800,1817,Q83618,Flag of the Maratha Empire.svg
+hb:mexico,1822,1822,Q96,Bandera del Primer Imperio Mexicano.svg
+hb:mexico,1824,1863,Q96,Bandera Histórica de la República Mexicana (1824-1918).svg
+hb:mexico,1864,1866,Q371334,Flag of the Second Mexican Empire.svg
+hb:mexico,1868,1885,Q96,Bandera Histórica de la República Mexicana (1824-1918).svg
+hb:montenegro,1861,1885,Q779011,Flag of Montenegro (1860–1905).svg
+hb:muscat-and-oman,1857,1885,Q157734,Flag of Muscat.svg
+hb:natalia-republic,1840,1842,Q1029847,Flag of Natalia Republic.svg
+hb:nepal,1800,1885,Q1078602,Flag of Nepal (1743–1962).svg
+hb:netherlands,1814,1885,Q55,Flag of the Netherlands.svg
+hb:nicaragua,1840,1857,Q811,Flag of Nicaragua (1839-1858).svg
+hb:nicaragua,1859,1885,Q811,Flag of Nicaragua (1858-1889 and 1893-1896).svg
+hb:north-german-confederation,1868,1870,Q150981,Flag of Germany (1867–1918).svg
+hb:orange-free-state,1857,1885,Q218023,Flag of the Orange Free State.svg
+hb:ottoman-empire,1844,1885,Q12560,Flag of the Ottoman Empire (1844–1922).svg
+hb:papal-states,1800,1802,Q170174,Flag of the Papal States (pre 1808).svg
+hb:papal-states,1803,1808,Q170174,Flag of the Papal States (1803-1825).svg
+hb:papal-states,1815,1824,Q170174,Flag of the Papal States (1803-1825).svg
+hb:papal-states,1825,1870,Q170174,Flag of the Papal States (1825-1870).svg
+hb:paraguay,1812,1825,Q733,Flag of Paraguay (1812-1826).svg
+hb:paraguay,1826,1841,Q733,Flag of Paraguay (1826-1842).svg
+hb:paraguay,1843,1869,Q733,Flag of Paraguay (1842–1954).svg
+hb:paraguay,1877,1885,Q733,Flag of Paraguay (1842–1954).svg
+hb:peru,1826,1835,Q419,Flag of Peru.svg
+hb:peru,1840,1885,Q419,Flag of Peru.svg
+hb:peru-bolivian-confederation,1837,1839,Q899706,Flag of the Peru-Bolivian Confederation.svg
+hb:portugal,1800,1815,Q45670,Flag of Portugal (1707).svg
+hb:portugal,1816,1825,Q45670,"Flag of the United Kingdom of Portugal, Brazil, and the Algarves (1815-1825).svg"
+hb:portugal,1826,1829,Q45670,Flag of Portugal (1707).svg
+hb:portugal,1831,1885,Q45670,Flag of Portugal (1830–1910).svg
+hb:prussia,1800,1800,Q27306,Flag of the Kingdom of Prussia (1750-1801).svg
+hb:prussia,1803,1808,Q27306,Flag of the Kingdom of Prussia (1803-1892).svg
+hb:prussia,1814,1847,Q27306,Flag of the Kingdom of Prussia (1803-1892).svg
+hb:prussia,1863,1863,Q27306,Flag of the Kingdom of Prussia (1803-1892).svg
+hb:regency-of-algiers,1800,1829,Q3045696,Flag of Regency of Algiers.svg
+hb:republic-of-texas,1837,1838,Q170588,Flag of the Republic of Texas (1836–1839).svg
+hb:republic-of-texas,1839,1845,Q170588,Flag of Texas.svg
+hb:romania,1868,1885,Q203493,Flag of Romania.svg
+hb:russia,1800,1857,Q34266,Flag of Russia.svg
+hb:russia,1858,1885,Q34266,Flag of Russia (1858–1896).svg
+hb:sarawak,1871,1885,Q1658411,"Flag of Sarawak (1870–1946, 1963–1973).svg"
+hb:serbia,1836,1881,Q684030,Flag of Serbia (1835–1882).svg
+hb:serbia,1882,1885,Q241748,Flag of Serbia (1882–1918).svg
+hb:south-african-republic,1858,1876,Q550374,Flag of Transvaal.svg
+hb:south-african-republic,1885,1885,Q550374,Flag of Transvaal.svg
+hb:spain,1800,1807,Q80702,"Flag of Spain (1785–1873, 1875–1931).svg"
+hb:spain,1814,1872,Q80702,"Flag of Spain (1785–1873, 1875–1931).svg"
+hb:spain,1873,1874,Q80702,Flag of Spain (1873–1874).svg
+hb:spain,1875,1885,Q80702,"Flag of Spain (1785–1873, 1875–1931).svg"
+hb:state-of-buenos-aires,1853,1860,Q6553448,Flag of the State of Buenos Aires (1852-1861).svg
+hb:sultanate-of-aceh,1800,1872,Q1061057,Flag of Aceh Sultanate.svg
+hb:united-kingdom,1800,1800,Q161885,Flag of Great Britain (1707–1800).svg
+hb:united-kingdom,1801,1885,Q145,Flag of the United Kingdom (3-5).svg
+hb:united-provinces-of-central-america,1824,1824,Q811,Flag of the United Provinces of Central America.svg
+hb:united-provinces-of-central-america,1825,1838,Q190025,Flag of the Federal Republic of Central America.svg
+hb:united-states,1800,1818,Q30,Flag of the United States (1795-1818).svg
+hb:united-states,1819,1819,Q30,Flag of the United States (1818–1819).svg
+hb:united-states,1820,1820,Q30,Flag of the United States (1819–1820).svg
+hb:united-states,1821,1822,Q30,Flag of the United States (1820–1822).svg
+hb:united-states,1823,1836,Q30,Flag of the United States (1822–1836).svg
+hb:united-states,1837,1837,Q30,Flag of the United States (1836–1837).svg
+hb:united-states,1838,1845,Q30,Flag of the United States (1837–1845).svg
+hb:united-states,1846,1846,Q30,Flag of the United States (1845–1846).svg
+hb:united-states,1847,1847,Q30,Flag of the United States (1846–1847).svg
+hb:united-states,1848,1848,Q30,Flag of the United States (1847–1848).svg
+hb:united-states,1849,1851,Q30,Flag of the United States (1848–1851).svg
+hb:united-states,1852,1858,Q30,Flag of the United States (1851–1858).svg
+hb:united-states,1859,1859,Q30,Flag of the United States (1858–1859).svg
+hb:united-states,1860,1861,Q30,Flag of the United States (1859–1861).svg
+hb:united-states,1862,1863,Q30,Flag of the United States (1861–1863).svg
+hb:united-states,1866,1867,Q30,Flag of the United States (1865–1867).svg
+hb:united-states,1868,1877,Q30,Flag of the United States (1867-1877).svg
+hb:united-states,1878,1885,Q30,Flag of the United States (1877–1890).svg
+hb:uruguay,1831,1885,Q77,Flag of Uruguay.svg

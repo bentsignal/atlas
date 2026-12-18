@@ -55,7 +55,7 @@ Visual check without a browser session: `node scripts/screenshot.mjs http://loca
 - **Pipeline:** Python 3.13 via `uv`, with shapely for geometry. Run `pnpm install` at the root first for mapshaper.
   Run `borders` (Natural Earth), `cshapes` (July 1) and `cliopatria` (inclusive source years). Each updates the
   snapshot index. Both historical steps use the same unsimplified population crosswalk. Mapshaper simplifies
-  all versions in each snapshot together for display. Run `conflicts` after `borders` and `cshapes`, then `metrics`.
+  all versions in each snapshot together for display. Run `conflicts` after all three border steps, then `metrics`.
 
 ## Data contract (`public/data/`)
 
@@ -96,12 +96,12 @@ decades of border changes without duplicating unchanged geometry. Feature `prope
 
 ### Sovereignty (`public/data/sovereignty.json`)
 
-Run `uv run python -m chronoglobe_pipeline sovereignty` after `borders` and `cshapes`.
-Use July 1 and the active border key (`entity ?? id`) within the inclusive coverage years.
+Run `uv run python -m chronoglobe_pipeline sovereignty` after `borders`, `cshapes` and `cliopatria`.
+Use the active border key (`entity ?? id`), Cliopatria source years through 1885 and July 1 thereafter.
 
 ```json
 {
-  "startYear": 1886, "endYear": 2024,
+  "startYear": 1800, "endYear": 2024,
   "states": {
     "gw:200": {"name": "United Kingdom", "color": "#e76c86", "flags": [[1886, "flags/gw200-1886.svg"]]}
   },
@@ -109,11 +109,12 @@ Use July 1 and the active border key (`entity ?? id`) within the inclusive cover
 }
 ```
 
-- Each `owners[key]` entry is `[from, to, controller]` inclusive. Resolve this first. Without a matching
+- Each `owners[key]` entry is `[from, to, controller]` inclusive. Resolve this first, including explicit
+  `null` for unknown Cliopatria control even if the key was sovereign in other years. Without a matching
   entry a CShapes dependency is unknown. Otherwise use the feature's own key if present in `states`.
   Missing controllers and years outside coverage are gray. Never infer control from statistical members.
 - Use the controller's active border name for that year, with `states[key].name` as fallback. Colors identify
-  controllers and stay stable across the GW/ISO switch. They carry no value judgment.
+  controllers across linked hb/GW/ISO keys. They carry no value judgment.
 - The tooltip follows the hovered polygon's label point through all snapshots. Cache the barcode and controller
   spans per polygon version. Merge adjacent years only when both the displayed name and color match.
 - Run `metrics` to register `kind: "sovereignty"`. The legend ranks eight controllers by mapped area and
@@ -179,17 +180,19 @@ P is gray. The tooltip flags values that come from a different year or that are 
 ### Conflicts (`public/data/conflicts.json`)
 
 War is not a numeric choropleth: it is a per-year list of which political entities took part in which armed
-conflicts. Each year uses the active border keys (`entity ?? id`, e.g. `gw:369` or `iso:UKR`). The tooltip barcode
-joins modern and historical versions through `gwByIso3` and leaves years without a polygon gray.
+conflicts. Each year uses the active border keys (`entity ?? id`, e.g. `hb:france`, `gw:220` or `iso:FRA`).
+The tooltip barcode joins continuing Cliopatria entities to GW via `gwByHb` from `cliopatria_gw.csv`
+and modern entities via `gwByIso3`. Years without a polygon stay gray.
 
 ```json
 {
-  "startYear": 1900, "endYear": 2024,
+  "startYear": 1800, "endYear": 2024,
   "conflicts": [
     { "name": "World War I", "type": "interstate", "from": 1914, "to": 1918, "source": "wikidata" }
   ],
   "years": { "1914": { "gw:255": [[0, 2]], "gw:200": [[0, 2]] } },
-  "gwByIso3": { "DEU": 255, "FRA": 220 }
+  "gwByIso3": { "USA": 2, "FRA": 220 },
+  "gwByHb": { "hb:united-states": 2, "hb:france": 220 }
 }
 ```
 
@@ -197,9 +200,10 @@ joins modern and historical versions through `gwByIso3` and leaves years without
 - `years[Y][entity]` = list of `[conflictIndex, level]`; level `2` = war (selected war before 1946, ≥ 1,000 battle deaths that year thereafter),
   `1` = minor armed conflict (25–999 battle deaths, UCDP only, so only from 1946). Entities absent from a year were not
   recorded in any conflict that year.
-- Published sources are Wikidata (CC0, 1900–1945) and UCDP/PRIO (1946+). Only local builds may replace the
-  Wikidata period with Correlates of War (`CHRONOGLOBE_INCLUDE_COW=1`). Never publish COW without permission.
-- Wikidata coverage is selective. Use reviewed state QIDs, participation dates and active July 1 GW entities.
+- Published sources are Wikidata (CC0, 1800–1945) and UCDP/PRIO (1946+). Only local builds may replace the
+  Wikidata period with Correlates of War (`CHRONOGLOBE_INCLUDE_COW=1`, starts 1900). Never publish COW without permission.
+- Wikidata coverage is selective. Use reviewed state QIDs and participation dates. Check active Cliopatria
+  years through 1885 and July 1 GW entities from 1886. Min's battles only cross-check participants and years.
   Fold component conflicts into their parent for overlapping years. No minor level or annual death threshold applies.
   See `pipeline/README.md` for the selection rules and review tables.
 - In UCDP a country counts when it is a primary warring party at the conflict's intensity. Secondary parties count at the

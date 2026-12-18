@@ -46,7 +46,7 @@ export async function sovereigntyHistory(file: SovereigntyFile, snapshots: Borde
         const key = p.entity ?? p.id
         const span = file.owners[key]?.find(([from, to]) => from <= year && year <= to)
         // An unassigned dependency can have a state record from its independent years.
-        const owner = span?.[2] ?? (p.status === 'dependency' ? undefined : key)
+        const owner = span ? span[2] : (p.status === 'dependency' ? undefined : key)
         if (!owner || !file.states[owner]) {
           unknown += p.areaKm2
           continue

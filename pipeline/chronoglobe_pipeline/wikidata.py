@@ -12,6 +12,7 @@ from time import sleep
 from urllib.error import HTTPError
 from urllib.parse import urlencode, unquote
 
+from .borders import CSHAPES
 from .conflicts import START, UCDP_START, Conflict
 from .files import download
 
@@ -23,7 +24,7 @@ SELECT DISTINCT ?war ?warLabel ?class ?start ?end ?article ?deaths ?parent WHERE
   hint:Query hint:optimizer "None" .
   CLASSES
   ?war wdt:P31 ?class ; wdt:P580 ?start ; wdt:P582 ?end .
-  FILTER(YEAR(?start) <= 1945 && YEAR(?end) >= 1900)
+  FILTER(PERIOD)
   OPTIONAL { ?war wdt:P1120 ?deaths }
   OPTIONAL { ?war wdt:P361 ?parent }
   OPTIONAL { ?article schema:about ?war ; schema:isPartOf <https://en.wikipedia.org/> }
@@ -36,6 +37,12 @@ CLASSES = (
     "VALUES ?root { wd:Q198 wd:Q1361229 }\n  ?class wdt:P279* ?root .",
     "VALUES ?class { wd:Q124734 wd:Q6107280 wd:Q350604 wd:Q467011 wd:Q1078001 }",
 )
+
+# Dated interventions, campaigns and revolutions outside the class hierarchy.
+EXTRA = """VALUES ?war {
+    wd:Q199955 wd:Q228284 wd:Q689128 wd:Q952881 wd:Q223933 wd:Q133132
+    wd:Q385820 wd:Q2935371 wd:Q942561 wd:Q4127978
+  }"""
 
 GROUPS = """SELECT DISTINCT ?group ?actor ?actorLabel ?joined ?left WHERE {
   VALUES ?group { wd:Q215669 wd:Q152283 wd:Q329888 wd:Q43056 wd:Q177859 wd:Q239225 wd:Q320404 }
@@ -128,16 +135,24 @@ def candidates() -> tuple[dict[str, Candidate], dict[str, str]]:
             for member in groups.get(actor, []):
                 add(war, member, years, seen | {actor})
 
-    for classes in CLASSES:
+    # Keep the original query batches stable. Items crossing 1900 share one
+    # candidate and one set of participant years across both windows.
+    later = CANDIDATES.replace("PERIOD", f"YEAR(?start) <= {UCDP_START - 1} && YEAR(?end) >= 1900")
+    earlier = CANDIDATES.replace("PERIOD", f"YEAR(?start) < 1900 && YEAR(?end) >= {START}")
+    batches = [later.replace("CLASSES", c) for c in CLASSES]
+    batches.extend(earlier.replace("CLASSES", c) for c in (*CLASSES, EXTRA))
+    for sparql in batches:
         english = set()
-        for row in query(CANDIDATES.replace("CLASSES", classes)):
+        for row in query(sparql):
             qid = row["war"]
             start = max(START, int(row["start"][:4]))
             end = min(UCDP_START - 1, int(row["end"][:4]))
             war = wars.setdefault(qid, Candidate(qid, row["warLabel"], start, end))
             war.start, war.end = min(war.start, start), max(war.end, end)
             war.classes.add(row["class"])
-            war.deaths = max(war.deaths, int(row.get("deaths", 0)))
+            # Some P1120 claims explicitly say the number is unknown.
+            if row.get("deaths", "").isdigit():
+                war.deaths = max(war.deaths, int(row["deaths"]))
             if "parent" in row:
                 war.parents.add(row["parent"])
             if "article" in row:
@@ -156,17 +171,18 @@ def select(wars: dict[str, Candidate], states: dict) -> tuple[dict[str, str], di
     kinds, excluded, fold = {}, {}, {}
     for qid, war in wars.items():
         decision = review.get(qid, {}).get("decision", "")
-        codes = {states[a]["gwcode"] for a, years in war.actors.items() if a in states and years}
+        codes = {states[a]["code"] for a, years in war.actors.items() if a in states
+                 and any(int(states[a]["from"]) <= y <= int(states[a]["to"]) for y in years)}
         if not war.article:
             excluded[qid] = "no English article"
         elif decision == "exclude":
             excluded[qid] = review[qid]["note"]
-        elif "Q104212151" in war.classes:
-            excluded[qid] = "series of wars"
         elif decision.startswith("Q"):
             fold[qid] = decision
         elif decision:
             kinds[qid] = decision
+        elif "Q104212151" in war.classes:
+            excluded[qid] = "series of wars"
         elif war.deaths >= 1000 or len(codes) >= 2:
             if war.classes & {"Q8465", "Q124734", "Q6107280", "Q2908804"}:
                 kinds[qid] = "civil"
@@ -180,7 +196,9 @@ def select(wars: dict[str, Candidate], states: dict) -> tuple[dict[str, str], di
     # Fold even an otherwise ineligible component when it identifies an extra
     # combatant. Preserve years before the parent began (China/Japan in 1937).
     for qid, war in wars.items():
-        if not war.article or qid in fold or review.get(qid, {}).get("decision") == "exclude":
+        # Explicit decisions also distinguish independent wars linked by P361
+        # (the Spanish–American War has a wider scope than the Cuban revolt).
+        if not war.article or qid in review:
             continue
         for parent in sorted(war.parents & kinds.keys()):
             if war.years() & wars[parent].years():
@@ -210,7 +228,8 @@ def select(wars: dict[str, Candidate], states: dict) -> tuple[dict[str, str], di
     return kinds, excluded
 
 
-def wikidata_conflicts(active: dict[int, dict[str, str]]) -> list[Conflict]:
+def wikidata_conflicts(active: dict[int, dict[str, str]], gw_by_hb: dict[str, int]) -> list[Conflict]:
+    hb_by_gw = {str(gw): hb for hb, gw in gw_by_hb.items()}
     wars, labels = candidates()
     states = {r["qid"]: r for r in table("states")}
     kinds, excluded = select(wars, states)
@@ -244,11 +263,17 @@ def wikidata_conflicts(active: dict[int, dict[str, str]]) -> list[Conflict]:
                     reason = "no reviewed state mapping"
                 elif not int(state["from"]) <= year <= int(state["to"]):
                     reason = "outside state dates"
-                elif "gw:" + state["gwcode"] not in active[year]:
-                    reason = "no active July 1 polygon for GW " + state["gwcode"]
                 else:
-                    conflict.years[year][int(state["gwcode"])] = 2
-                    continue
+                    code = state["code"]
+                    if year < CSHAPES["from"]:
+                        entity = code if code.startswith("hb:") else hb_by_gw.get(code)
+                    else:
+                        entity = "gw:" + code
+                    if entity in active[year]:
+                        conflict.years[year][entity] = 2
+                        continue
+                    reason = (f"no active polygon for {entity}" if entity else
+                              f"no Cliopatria continuation for GW {code}")
                 label = state["label"] if state else labels[actor]
                 print(f"Drop {year} {qid} {actor} {label} ({reason})")
         if conflict.years:

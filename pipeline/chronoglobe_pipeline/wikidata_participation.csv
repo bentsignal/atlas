@@ -1,8 +1,8 @@
 war,qid,from,to,note
 Q1332160,Q252,,,July 1 polygon is still the colonial Dutch East Indies before the proclamation
-Q277450,Q29999,1900,1904,Dutch forces against Aceh (Q277450)
+Q277450,Q29999,1873,1904,Dutch forces against Aceh (Q277450)
 Q772814,Q174193,,,British role in the earlier phase only
-Q43378,Q739,1900,1902,Colombian government against Liberals (Q43378)
+Q43378,Q739,1899,1902,Colombian government against Liberals (Q43378)
 Q16512674,Q43287,1904,1908,German Empire in Q178842 Battle of Waterberg
 Q705553,Q43287,1905,1907,German colonial forces in German East Africa (Q153963)
 Q214426,Q96,1910,1920,Federal forces against revolutionaries (Q214426)
@@ -53,7 +53,7 @@ Q179975,Q13426199,1927,1936,Nationalist government before Second United Front
 Q179975,Q13426199,1945,1945,Fighting resumed after Japanese surrender
 Q1536533,Q739,1932,1933,Colombia fought for Leticia Q1536533
 Q1536533,Q419,1932,1933,Peru fought for Leticia Q1536533
-Q696389,Q212056,1939,1939,Khalkhin Gol; earlier border incidents were skirmishes, not war
+Q696389,Q212056,1939,1939,"Khalkhin Gol; earlier border incidents were skirmishes, not war"
 Q696389,Q15180,1938,1939,Lake Khasan (1938) and Khalkhin Gol (1939); 1932–1937 incidents were skirmishes
 Q696389,Q188712,1938,1939,Lake Khasan (1938) and Khalkhin Gol (1939); 1932–1937 incidents were skirmishes
 Q94916,Q172579,1935,1936,Capture of Addis Ababa in May 1936
@@ -95,3 +95,248 @@ Q252298,Q203493,1918,1919,Occupation continued into 1920 after August 1919 colla
 Q1604816,Q41304,1919,1919,German troops against Red Army from 1919
 Q4314901,Q45670,1902,1904,Bailundo revolt and Portuguese conquest
 Q234738,Q2949827,1920,1922,Mudanya armistice before 1923 peace treaty
+Q10747202,Q1034173,1800,1802,Tây Sơn forces until the fall of Hanoi
+Q10747202,Q6500483,1802,1802,Nguyễn dynasty established in the final campaign
+Q26749,Q30,,,Separate Quasi-War
+Q26749,Q34266,,,Russian withdrawal before 1800
+Q26749,Q153136,1800,1801,Austrian army until Lunéville
+Q26749,Q12560,1800,1801,Egyptian and continental campaigns before the Amiens settlement
+Q26749,Q173065,1800,1801,Egyptian and continental campaigns before the Amiens settlement
+Q26749,Q154849,1800,1801,Egyptian and continental campaigns before the Amiens settlement
+Q26749,Q45670,1800,1801,Egyptian and continental campaigns before the Amiens settlement
+Q26749,Q206696,1800,1801,Egyptian and continental campaigns before the Amiens settlement
+Q26749,Q2577303,,,Piedmont already occupied and Sardinian government in exile
+Q655480,Q161885,,,Naval cooperation without entry into the Franco-American conflict
+Q382116,Q34266,1817,1864,Yermolov offensive through the final Circassian campaign
+Q382116,Q2088141,1828,1859,Imamate to Shamil's surrender
+Q997220,Q8733,1800,1804,Qing suppression of the White Lotus
+Q468293,Q34,1801,1802,Swedish blockade until peace with Tripoli
+Q78994,Q58296,1803,1804,Renewal of war with Britain
+Q78994,Q71084,1804,1815,Empire through the Hundred Days
+Q78994,Q174193,1803,1815,Britain against France through Waterloo Q48314
+Q78994,Q34266,1805,1807,Third and Fourth coalitions then Finnish and Galician campaigns and invasion of Russia through Paris
+Q78994,Q34266,1808,1809,Third and Fourth coalitions then Finnish and Galician campaigns and invasion of Russia through Paris
+Q78994,Q34266,1812,1814,Third and Fourth coalitions then Finnish and Galician campaigns and invasion of Russia through Paris
+Q78994,Q131964,1805,1805,Austerlitz Q134114 and Fifth Coalition then auxiliary corps in Russia through Leipzig Q151005 and Italian campaign
+Q78994,Q131964,1809,1809,Austerlitz Q134114 and Fifth Coalition then auxiliary corps in Russia through Leipzig Q151005 and Italian campaign
+Q78994,Q131964,1812,1815,Austerlitz Q134114 and Fifth Coalition then auxiliary corps in Russia through Leipzig Q151005 and Italian campaign
+Q78994,Q27306,1806,1807,Fourth Coalition then auxiliary corps in Russia and Sixth and Seventh coalitions
+Q78994,Q27306,1812,1815,Fourth Coalition then auxiliary corps in Russia and Sixth and Seventh coalitions
+Q78994,Q34,1805,1809,Swedish Pomerania and Finnish war then Leipzig and Denmark
+Q78994,Q34,1813,1814,Swedish Pomerania and Finnish war then Leipzig and Denmark
+Q78994,Q62651,1807,1814,Gunboat War to Kiel
+Q78994,Q3399982,1804,1814,Anglo-Spanish hostilities then Peninsular War on both sides
+Q78994,Q45670,1807,1814,French invasion through the Toulouse campaign
+Q78994,Q12560,1807,1809,Anglo-Turkish fighting
+Q78994,Q154195,1805,1815,Bavarian army from the Ulm campaign through the French invasion of 1815
+Q78994,Q159631,1806,1815,German contingents on both sides including Russia and the final invasion of France
+Q78994,Q186320,1806,1815,German contingents on both sides including Russia and the final invasion of France
+Q78994,Q153015,1806,1814,Saxon army from Jena to the campaign in France
+Q78994,Q152115,1807,1813,Polish forces through Leipzig
+Q78994,Q223936,1805,1814,Italian army through the defense of northern Italy
+Q78994,Q153943,1808,1813,Westphalian contingents in Spain and Russia
+Q78994,Q48779892,1808,1815,Neapolitan army in Spain and Russia then Murat's Italian campaigns
+Q78994,Q188553,1803,1806,Dutch participation until the Kingdom of Holland
+Q78994,Q212278,1806,1810,Dutch troops and naval action until annexation
+Q368689,Q12560,1804,1813,Ottoman forces and Serbian insurgent government
+Q368689,Q16086793,1804,1813,Ottoman forces and Serbian insurgent government
+Q209312,Q34266,1806,1812,Russian and Ottoman armies before the Treaty of Bucharest
+Q209312,Q12560,1806,1812,Russian and Ottoman armies before the Treaty of Bucharest
+Q1123201,Q80702,1809,1826,Royalist campaigns through Callao and last Mexican expedition
+Q1123201,Q80702,1829,1829,Royalist campaigns through Callao and last Mexican expedition
+Q1123201,Q738144,1810,1824,Argentine independence and Army of the Andes
+Q1123201,Q2532976,1813,1815,Mexican insurgent government until dissolution by Terán
+Q1123201,Q285658,1821,1823,Independence and fighting at Veracruz
+Q1123201,Q96,1823,1825,San Juan de Ulúa and the Barradas expedition
+Q1123201,Q96,1829,1829,San Juan de Ulúa and the Barradas expedition
+Q1123201,Q750,1825,1825,Upper Peru at the end of the independence war
+Q1123201,Q298,1812,1814,Chilean independence and Chiloé expedition
+Q1123201,Q298,1817,1826,Chilean independence and Chiloé expedition
+Q1123201,Q419,1821,1826,Peruvian independence through the siege of Callao
+Q1123201,Q199821,1819,1826,Boyacá through the Peruvian campaigns
+Q1123201,Q2249661,1811,1816,United Provinces through Spanish reconquest
+Q1123201,Q8935,1811,1812,First Venezuelan republic
+Q1123201,Q8950,1813,1814,Second Venezuelan republic
+Q1809288,Q12560,1811,1818,Ottoman campaign by Muhammad Ali against Diriyah
+Q1809288,Q491507,1811,1818,Ottoman campaign by Muhammad Ali against Diriyah
+Q1809288,Q146871,1811,1818,Ottoman campaign by Muhammad Ali against Diriyah
+Q243585,Q12560,1815,1815,Fighting ended in 1815 before the autonomy settlement
+Q243585,Q16086793,1815,1815,Fighting ended in 1815 before the autonomy settlement
+Q2356791,Q738144,,,Buenos Aires did not send forces to fight the invasion
+Q28162775,Q1474791,,,Darfur conquered separately in the 1870s
+Q182062,Q528546,1822,1829,Greek government from the Epidaurus assembly
+Q182062,Q491507,1824,1828,Egyptian expedition through withdrawal from the Morea
+Q182062,Q174193,1827,1827,Navarino intervention
+Q182062,Q34266,1827,1827,Navarino intervention
+Q182062,Q142,1827,1828,Navarino and Morea expedition
+Q5887690,Q29,1822,1823,Spanish constitutional government
+Q5887690,Q207162,1823,1823,French expedition and Trocadero Q104541845
+Q3082702,Q903779,1822,1822,Portuguese union until Brazilian independence
+Q3082702,Q45670,1822,1824,Portuguese garrisons and resistance
+Q29122,Q83164,1824,1826,Company armies
+Q17633452,Q190025,1826,1829,Federal army against provincial forces
+Q6407091,Q6500483,,,Vietnamese asylum and mediation insufficient for combat
+Q1237867,Q45670,1828,1834,Miguelite and constitutional governments
+Q5816677,Q419,1828,1828,Peruvian invasion and Bolivian forces
+Q5816677,Q750,1828,1828,Peruvian invasion and Bolivian forces
+Q5098735,Q298,1829,1830,Chilean factions at Ochagavía and Lircay
+Q2629782,Q12560,,,Ottoman suzerainty alone
+Q2629782,Q3045696,1830,1830,Regency until the capitulation of Algiers
+Q2629782,Q58202,1830,1847,Invasion through the surrender of Abdelkader
+Q462964,Q3773905,1831,1831,Insurrectionary government in Warsaw
+Q2584439,Q491507,1831,1833,Egyptian invasion of Ottoman Syria and Anatolia
+Q2584439,Q12560,1831,1833,Egyptian invasion of Ottoman Syria and Anatolia
+Q2341073,Q29,1833,1840,Spanish government against Carlists
+Q2341073,Q45670,1835,1837,Portuguese auxiliary division
+Q601811,Q832554,1837,1839,Argentine declaration and northern campaign
+Q856168,Q30,,,Naval presence or mediation without entry into war
+Q856168,Q174193,,,Naval presence or mediation without entry into war
+Q856168,Q170588,,,Naval presence or mediation without entry into war
+Q989092,Q83164,1839,1842,Company Army of the Indus
+Q2600326,Q174193,1840,1840,British and Austrian naval intervention on the Syrian coast
+Q2600326,Q131964,1840,1840,British and Austrian naval intervention on the Syrian coast
+Q2600326,Q34266,,,Diplomacy or alignment without combat in the Syrian campaign
+Q2600326,Q3399982,,,Diplomacy or alignment without combat in the Syrian campaign
+Q2600326,Q27306,,,Diplomacy or alignment without combat in the Syrian campaign
+Q2600326,Q58202,,,Diplomacy or alignment without combat in the Syrian campaign
+Q2672972,Q77,1839,1851,Rival Uruguayan administrations
+Q2672972,Q832554,1843,1851,Argentine support in the siege of Montevideo
+Q2672972,Q174193,1845,1846,Anglo-French combat on the Paraná
+Q2672972,Q142,1845,1846,Anglo-French combat on the Paraná
+Q7524776,Q8733,1841,1842,Qing and Sikh forces in Ladakh and Tibet
+Q7524776,Q83572,1841,1842,Qing and Sikh forces in Ladakh and Tibet
+Q3439047,Q786,1844,1845,Principal Haitian invasions and Dominican resistance
+Q3439047,Q786,1849,1849,Principal Haitian invasions and Dominican resistance
+Q3439047,Q786,1855,1856,Principal Haitian invasions and Dominican resistance
+Q3439047,Q790,1844,1845,Principal Haitian invasions and Dominican resistance
+Q3439047,Q790,1849,1849,Principal Haitian invasions and Dominican resistance
+Q3439047,Q790,1855,1856,Principal Haitian invasions and Dominican resistance
+Q6683,Q17557,1846,1846,Bear Flag revolt only
+Q3025312,Q29,1846,1849,Government campaign in Catalonia
+Q688297,Q39,1847,1847,Swiss federal army
+Q243590,Q83572,1848,1849,Sikh and Company armies
+Q243590,Q83164,1848,1849,Sikh and Company armies
+Q685683,Q35,1848,1851,Denmark and Schleswig-Holstein to the dissolution of its army
+Q685683,Q704288,1848,1851,Denmark and Schleswig-Holstein to the dissolution of its army
+Q685683,Q38872,1848,1849,Prussian campaigns before the Berlin peace
+Q473716,Q34266,1849,1849,Russian intervention and independent Hungarian government
+Q473716,Q18331029,1849,1849,Russian intervention and independent Hungarian government
+Q920894,Q154849,1848,1848,Initial allied contingents before withdrawals
+Q920894,Q170174,1848,1848,Initial allied contingents before withdrawals
+Q920894,Q180393,1848,1848,Initial allied contingents before withdrawals
+Q20612501,Q174193,1850,1853,British regulars in the Cape frontier war
+Q192408,Q8733,1851,1864,Qing and Taiping armies
+Q192408,Q3486676,1851,1864,Qing and Taiping armies
+Q192408,Q174193,1862,1862,Anglo-French expeditions around Shanghai
+Q192408,Q71092,1862,1862,Anglo-French expeditions around Shanghai
+Q965649,Q8733,1851,1868,Qing government against Nian forces
+Q4513933,Q779011,1852,1853,Principality and Ottoman forces
+Q4513933,Q12560,1852,1853,Principality and Ottoman forces
+Q233500,Q83164,1852,1852,Company forces under Godwin
+Q254106,Q8680,1854,1856,British and French entry in March 1854
+Q254106,Q71092,1854,1856,British and French entry in March 1854
+Q254106,Q165154,1855,1856,Piedmontese expeditionary corps
+Q254106,Q209065,,,Greek volunteers do not imply war by Greece
+Q254106,Q2088141,1853,1854,Shamil's Georgian campaigns
+Q2908906,Q8733,1854,1873,Qing forces in Guizhou
+Q5027839,Q811,1855,1857,Nicaraguan factions and Walker government
+Q5027839,Q774,1856,1857,Central American armies against Walker
+Q5027839,Q783,1856,1857,Central American armies against Walker
+Q5027839,Q792,1856,1857,Central American armies against Walker
+Q5027839,Q800,1856,1857,Central American armies against Walker
+Q617772,Q1335260,,,Treaty partner without an Afghan expedition in Persia
+Q418151,Q71092,1857,1860,French expedition from Canton
+Q418151,Q30,1856,1856,US naval fighting at the Barrier Forts only
+Q1230569,Q8733,1856,1873,Qing government in Yunnan
+Q129864,Q33296,1857,1857,Mughal court at Delhi until its capture
+Q2091916,Q96,1857,1861,Rival Mexican governments
+Q3119117,Q736,1858,1860,Peruvian blockade and Guayaquil campaign
+Q3119117,Q419,1858,1860,Peruvian blockade and Guayaquil campaign
+Q1479636,Q717,1859,1863,Venezuelan federal and centralist forces
+Q540978,Q165154,1859,1859,Piedmontese and French armies against Austria
+Q540978,Q71092,1859,1859,Piedmontese and French armies against Austria
+Q540978,Q131964,1859,1859,Piedmontese and French armies against Austria
+Q16724471,Q779011,1861,1862,Ottoman campaign against Montenegro
+Q16724471,Q12560,1861,1862,Ottoman campaign against Montenegro
+Q7835391,Q550374,1862,1864,Rival Transvaal commands
+Q473670,Q34266,1863,1864,Russian suppression of Polish insurrection
+Q5919478,Q174193,1863,1864,Imperial regulars in the Waikato
+Q58947,Q414,1865,1870,Triple Alliance formed after invasion of Corrientes
+Q58947,Q77,1865,1870,Triple Alliance formed after invasion of Corrientes
+Q3042463,Q414,,,Argentine support for Flores without formal military intervention
+Q742813,Q298,1865,1866,Chilean entry after Spanish ultimatum
+Q742813,Q750,1866,1866,Bolivian and Ecuadorian entry
+Q742813,Q736,1866,1866,Bolivian and Ecuadorian entry
+Q153650,Q38872,1866,1866,German armies on both sides of the Seven Weeks War
+Q153650,Q154195,1866,1866,German armies on both sides of the Seven Weeks War
+Q153650,Q159631,1866,1866,German armies on both sides of the Seven Weeks War
+Q153650,Q186320,1866,1866,German armies on both sides of the Seven Weeks War
+Q153650,Q153015,1866,1866,German armies on both sides of the Seven Weeks War
+Q153650,Q164079,1866,1866,German armies on both sides of the Seven Weeks War
+Q957532,Q29,1872,1876,Spanish government through the restoration
+Q277450,Q1061057,1873,1885,Aceh Sultanate while separately drawn
+Q2258726,Q12560,1875,1878,Ottoman suppression in Herzegovina
+Q4513932,Q779011,1876,1876,Later fighting joins the 1877–1878 Russo-Turkish War Q174205
+Q4513932,Q12560,1876,1876,Later fighting joins the 1877–1878 Russo-Turkish War Q174205
+Q686564,Q34266,,,Volunteers only in the first Serbian campaign
+Q686564,Q12560,1876,1876,First campaign until the armistice
+Q686564,Q684030,1876,1876,First campaign until the armistice
+Q3068530,Q1061488,1876,1877,Federal forces against Conservatives
+Q174205,Q684030,1877,1878,Serbian return and Montenegrin campaigns
+Q174205,Q779011,1877,1878,Serbian return and Montenegrin campaigns
+Q152004,Q750,1879,1880,Bolivian field army withdrew after Tacna
+Q152004,Q419,1879,1883,Treaty of Ancón
+Q31944,Q127861,1881,1885,Khedival forces before the border transition
+Q31944,Q8680,1884,1885,Suakin and Nile campaigns then Suakin and reconquest
+Q31944,Q8680,1888,1888,Suakin and Nile campaigns then Suakin and reconquest
+Q31944,Q8680,1896,1899,Suakin and Nile campaigns then Suakin and reconquest
+Q31944,Q207521,1885,1889,Ethiopian frontier fighting through Gallabat
+Q31944,Q172579,1890,1890,Agordat and Kassala campaigns
+Q31944,Q172579,1893,1894,Agordat and Kassala campaigns
+Q31944,Q172579,1896,1896,Agordat and Kassala campaigns
+Q31944,Q76048,1897,1897,Congo Free State expedition at Rejaf
+Q616939,Q127861,1882,1882,Egyptian army under Urabi
+Q5918797,Q774,1885,1885,Guatemala and allied Honduran forces against El Salvador
+Q5918797,Q792,1885,1885,Guatemala and allied Honduran forces against El Salvador
+Q5918797,Q783,1885,1885,Guatemala and allied Honduran forces against El Salvador
+Q1506788,Q16,1885,1885,Canadian militia against the provisional government
+Q481590,Q43287,1888,1889,German naval and colonial troops
+Q2092939,Q70802,1890,1890,French expedition against Dahomey
+Q20313080,Q174193,1891,1891,British expedition to Manipur
+Q2704441,Q298,1891,1891,Chilean army and congressional navy
+Q2523337,Q2414171,1893,1895,Brazilian federal government
+Q2350166,Q2414171,1896,1897,Republican expeditions began in 1896
+Q701045,Q28179,1894,1895,Joseon and Japanese troops suppressing Donghak
+Q701045,Q188712,1894,1895,Joseon and Japanese troops suppressing Donghak
+Q12056729,Q8733,1895,1896,Qing armies in Gansu and Qinghai
+Q3966451,Q174193,1897,1897,Royal Navy expedition under Rawson
+Q17025641,Q174193,1897,1898,British and Indian regiments in Tirah
+Q17025641,Q129286,1897,1898,British and Indian regiments in Tirah
+Q5887712,Q750,1898,1899,Bolivian government and federalists
+Q150229,Q43287,1900,1901,Eight-Nation forces intervened from 1900
+Q150229,Q34266,1900,1901,Eight-Nation forces intervened from 1900
+Q150229,Q8680,1900,1901,Eight-Nation forces intervened from 1900
+Q150229,Q28513,1900,1901,Eight-Nation forces intervened from 1900
+Q150229,Q172579,1900,1901,Eight-Nation forces intervened from 1900
+Q150229,Q188712,1900,1901,Eight-Nation forces intervened from 1900
+Q150229,Q30,1900,1901,Eight-Nation forces intervened from 1900
+Q150229,Q70802,1900,1901,Eight-Nation forces intervened from 1900
+Q689128,Q58296,1802,1803,Leclerc expedition and French withdrawal
+Q689128,Q861551,1802,1803,Saint-Domingue forces fighting France
+Q223933,Q31,1830,1831,Belgian provisional government and Dutch forces
+Q223933,Q15864,1830,1831,Belgian provisional government and Dutch forces
+Q223933,Q58202,1831,1831,French intervention during the Ten Days campaign
+Q228284,Q165154,1860,1861,Piedmontese regulars against the Two Sicilies through Gaeta
+Q228284,Q180393,1860,1861,Piedmontese regulars against the Two Sicilies through Gaeta
+Q2935371,Q30,,,Isolated naval action outside the Franco-Spanish expedition
+Q133132,Q70802,1871,1871,French government at Versailles
+Q385820,Q4899891,1881,1881,Tunisian resistance to the French invasion
+Q31944,Q79,1886,1891,Egyptian frontier force through Tokar then reconquest
+Q31944,Q79,1896,1899,Egyptian frontier force through Tokar then reconquest
+Q881762,Q43287,1888,1888,German landing at Vailele
+Q989115,Q172579,1895,1896,Coatit campaign to Addis Ababa treaty
+Q989115,Q207521,1895,1896,Coatit campaign to Addis Ababa treaty
+Q4120277,Q43287,,,German backing without a German expedition against the Anglo-American forces
+Q4120277,Q174193,1899,1899,Naval bombardment of Apia and fighting around Vailele
+Q4120277,Q30,1899,1899,Naval bombardment of Apia and fighting around Vailele
+Q215112,Q129286,,,Indian transport and medical support without Indian Army combat

@@ -1,0 +1,370 @@
+entity,from,to,owner,note
+hb:afghanistan,1828,1839,hb:afghanistan,Emirate of Afghanistan. Separate regional government. Do not extend later British control backward.
+hb:afghanistan,1846,1885,hb:afghanistan,Emirate of Afghanistan. Separate regional government. Do not extend later British control backward.
+hb:andorra,1800,1808,,Principality of Andorra. Co-principality. No single controller.
+hb:andorra,1815,1885,,Principality of Andorra. Co-principality. No single controller.
+hb:argentina,1834,1885,hb:argentina,Argentine Confederation / Argentine Republic. Separately governed American state or federation on the mapped territory.
+hb:ashanti-empire,1800,1885,hb:ashanti-empire,Ashanti Empire. Separately governed African polity before annexation or formal protection.
+hb:austria,1800,1867,hb:austria,Habsburg Monarchy / Austrian Empire. Separate European state across the mapped regimes.
+hb:austria-hungary,1868,1885,hb:austria-hungary,Austria-Hungary. Separate European state across the mapped regimes.
+hb:awadh,1800,1802,,Nawab of Awadh. Changing Company protection and territorial cessions within the early polygon.
+hb:baden,1803,1870,hb:baden,Electorate of Baden / Grand Duchy of Baden. Separate German territorial ruler. Imperial estates and confederation members retain local rule until federal union or annexation.
+hb:bahrain,1803,1860,hb:bahrain,House of Khalifa. Khalifa government before the protection treaty. Earlier maritime truces alone do not convey sovereignty.
+hb:bahrain,1861,1885,hb:united-kingdom,House of Khalifa. Treaty of 31 May 1861 / MemberOf British Empire / COLDAT Bahrain-britain.
+hb:bahraini-dependencies,1820,1829,hb:bahrain,Bahrain. Mainland dependencies of the Khalifa rulers / MemberOf Bahrain.
+hb:bahraini-dependencies,1840,1845,hb:bahrain,Bahrain. Mainland dependencies of the Khalifa rulers / MemberOf Bahrain.
+hb:bali,1800,1885,,Balinese Kingdom. Local rulers with varying colonial ties. COLDAT Indonesia-netherlands cannot resolve this polity.
+hb:bamana-empire,1800,1821,hb:bamana-empire,Bamana Empire. Separately governed African polity before annexation or formal protection.
+hb:batavian-republic,1800,1810,hb:batavian-republic,Batavian Republic. Dutch home polity including the succeeding Kingdom of Holland. French influence alone does not imply annexation.
+hb:bavaria,1800,1870,hb:bavaria,Duchy of Bavaria / Kingdom of Bavaria. Separate German territorial ruler. Imperial estates and confederation members retain local rule until federal union or annexation.
+hb:belgium,1830,1885,hb:belgium,Kingdom of Belgium. Separate European state across the mapped regimes.
+hb:bessarabia,1812,1813,hb:russia,"Bessarabia. Treaty of Bucharest, May 1812."
+hb:beylik-of-tunis,1800,1880,hb:beylik-of-tunis,Beylik of Tunis. Local dynastic or regency government under nominal Ottoman suzerainty.
+hb:beylik-of-tunis,1881,1884,hb:france,"Beylik of Tunis. Treaty of Bardo, May 1881 / COLDAT Tunisia-france."
+hb:bhutan,1800,1885,hb:bhutan,Kingdom of Bhutan. Separate regional government. Do not extend later British control backward.
+hb:bolivia,1825,1835,hb:bolivia,Bolivia. Separately governed American state or federation on the mapped territory.
+hb:bolivia,1840,1885,hb:bolivia,Bolivia. Separately governed American state or federation on the mapped territory.
+hb:bornu-empire,1800,1885,hb:bornu-empire,Bornu Empire. Separately governed African polity before annexation or formal protection.
+hb:brazil,1822,1885,hb:brazil,Empire of Brazil. Separately governed American state or federation on the mapped territory.
+hb:british-africa,1885,1885,hb:united-kingdom,British Africa. MemberOf British Empire / COLDAT Egypt-britain and South Africa-britain. Composite includes Sudan.
+hb:british-ceylon,1800,1814,hb:united-kingdom,British Ceylon. MemberOf British Empire / COLDAT Sri Lanka-britain.
+hb:british-colonies,1800,1885,hb:united-kingdom,British Colonial Empire. MemberOf British Empire / COLDAT Australia-britain and Canada-britain. Includes self-governing colonies.
+hb:british-gold-coast,1873,1885,hb:united-kingdom,British Gold Coast. MemberOf British Empire / COLDAT Ghana-britain.
+hb:british-india,1859,1885,hb:united-kingdom,British Raj. MemberOf British Empire. Crown rule / COLDAT India-britain.
+hb:british-possessions,1803,1885,hb:united-kingdom,"British Empire. MemberOf British Empire. Residual possessions including Gibraltar and Malta, no separate COLDAT dyads."
+hb:bulgaria,1880,1885,hb:bulgaria,Principality of Bulgaria. Autonomous national government. Nominal Ottoman suzerainty alone is not counted as direct rule.
+hb:burma,1800,1884,hb:burma,Konbaung Dynasty / Burma. Separate dynasty or kingdom. Tributary relations alone do not imply control.
+hb:california-republic,1846,1847,,California Republic. Contested government or short revolt. Source intervals do not resolve effective rule.
+hb:cambodia,1800,1863,,Cambodia. Varying Siamese and Vietnamese claims before the French protectorate.
+hb:cambodia,1864,1865,hb:france,Cambodia. French protection treaty of August 1863. COLDAT Cambodia-france starts later.
+hb:cape-colony,1800,1884,hb:united-kingdom,British Cape Colony. MemberOf British Empire / COLDAT South Africa-britain. Only West African residue in 1803-05 when Dutch Cape is separate.
+hb:carnatic-sultanate,1800,1802,,Carnatic Sultanate. Changing Company protection and territorial cessions within the early polygon.
+hb:caucasian-imamate,1828,1858,hb:caucasian-imamate,Caucasian Imamate. Separate imamate or khanate before Russian conquest.
+hb:chiang-mai,1800,1884,hb:siam,Nakhon Chiang Mai. Dependent kingdom under Bangkok with Siamese oversight of succession or administration.
+hb:chile,1812,1814,hb:chile,Republic of Chile. Separately governed American state or federation on the mapped territory.
+hb:chile,1820,1885,hb:chile,Republic of Chile. Separately governed American state or federation on the mapped territory.
+hb:china,1800,1885,hb:china,Qing Dynasty. Separate dynasty or kingdom. Tributary relations alone do not imply control.
+hb:cispadane-republic,1800,1802,,Cispadane Republic. French client regime or inconsistent dates. No reliable separate controller throughout.
+hb:colombia,1834,1885,hb:colombia,Republic of New Granada / Granadine Confederation / United States of Colombia / Republic of Colombia. Separately governed American state or federation on the mapped territory.
+hb:confederate-states,1861,1864,hb:confederate-states,Confederate States of America. Separately governed American state or federation on the mapped territory.
+hb:confederate-states,1865,1865,hb:united-states,Confederate States of America. Confederate government collapsed before July 1865.
+hb:confederation-of-the-rhine,1809,1814,,Confederation of the Rhine. Residual group of territories under multiple rulers. No single state controls the whole polygon.
+hb:costa-rica,1840,1885,hb:costa-rica,Republic of Costa Rica. Separately governed American state or federation on the mapped territory.
+hb:cundinamarca,1814,1814,,Cundinamarca. Contested government or short revolt. Source intervals do not resolve effective rule.
+hb:dai-viet,1800,1833,,Đại Việt. Small enclave in southern Vietnam. Name and geometry disagree.
+hb:danish-gold-coast,1800,1813,hb:denmark-norway,Danish Gold Coast. Danish possessions before the Treaty of Kiel. No Danish COLDAT dyads.
+hb:danish-gold-coast,1814,1850,hb:denmark,Danish Gold Coast. Danish possessions after the Treaty of Kiel. No Danish COLDAT dyads.
+hb:danish-gold-coast,1851,1852,hb:united-kingdom,Danish Gold Coast. Sold to Britain in 1850. COLDAT Ghana-britain starts later.
+hb:danish-india,1800,1813,hb:denmark-norway,Danish India. Danish possessions before the Treaty of Kiel. No Danish COLDAT dyads.
+hb:danish-india,1814,1845,hb:denmark,Danish India. Danish possessions after the Treaty of Kiel. No Danish COLDAT dyads.
+hb:denmark,1814,1885,hb:denmark,Denmark. Home polity in the selected imperial grouping.
+hb:denmark-norway,1800,1813,hb:denmark-norway,Denmark-Norway. Home polity in the selected imperial grouping.
+hb:dominican-republic,1846,1860,hb:dominican-republic,Dominican Republic. Separately governed American state or federation on the mapped territory.
+hb:dominican-republic,1865,1885,hb:dominican-republic,Dominican Republic. Separately governed American state or federation on the mapped territory.
+hb:duchy-of-anhalt,1806,1867,hb:duchy-of-anhalt,Duchy of Anhalt. Separate German territorial ruler. Imperial estates and confederation members retain local rule until federal union or annexation.
+hb:duchy-of-anhalt,1868,1870,hb:north-german-confederation,Duchy of Anhalt. Member of the federal North German Confederation where separately mapped.
+hb:duchy-of-brunswick,1814,1867,hb:duchy-of-brunswick,Duchy of Brunswick. Separate German territorial ruler. Imperial estates and confederation members retain local rule until federal union or annexation.
+hb:duchy-of-brunswick,1868,1870,hb:north-german-confederation,Duchy of Brunswick. Member of the federal North German Confederation where separately mapped.
+hb:duchy-of-holstein,1848,1852,,Duchy of Holstein. Contested Danish and Schleswig-Holstein administration during the first Schleswig war.
+hb:duchy-of-modena-and-reggio,1815,1847,hb:duchy-of-modena-and-reggio,Duchy of Modena and Reggio. Separate Italian or Adriatic government.
+hb:duchy-of-modena-and-reggio,1849,1859,hb:duchy-of-modena-and-reggio,Duchy of Modena and Reggio. Separate Italian or Adriatic government.
+hb:duchy-of-nassau,1806,1865,hb:duchy-of-nassau,Duchy of Nassau. Separate German territorial ruler. Imperial estates and confederation members retain local rule until federal union or annexation.
+hb:duchy-of-warsaw,1809,1813,,Duchy of Warsaw. French client regime or inconsistent dates. No reliable separate controller throughout.
+hb:durrani-afghanistan,1840,1845,,Durrani Dynasty. Shah Shuja and competing rulers during and after British intervention.
+hb:durrani-empire,1800,1827,hb:durrani-empire,Durrani Empire. Separate regional government. Do not extend later British control backward.
+hb:dutch-cape-colony,1803,1805,hb:batavian-republic,Napoleonic Batavia Republic. Batavian Cape restoration / COLDAT South Africa-netherlands.
+hb:dutch-east-indies,1800,1810,hb:batavian-republic,Dutch East Indies. MemberOf Batavian Republic / COLDAT Indonesia-netherlands.
+hb:dutch-east-indies,1811,1811,hb:france,Dutch East Indies. Java under French administration after Dutch annexation and before the September 1811 capitulation.
+hb:dutch-east-indies,1814,1816,hb:united-kingdom,Dutch East Indies. British administration of Java until August 1816. COLDAT lacks this interruption.
+hb:dutch-east-indies,1817,1885,hb:netherlands,Dutch East Indies. MemberOf Netherlands / COLDAT Indonesia-netherlands. Java returned in August 1816.
+hb:dutch-gold-coast,1800,1810,hb:batavian-republic,Dutch Gold Coast. Dutch trading forts before French annexation. No separate COLDAT dyad.
+hb:dutch-gold-coast,1811,1813,,Dutch Gold Coast. Dutch home polity absent during French annexation.
+hb:dutch-gold-coast,1814,1871,hb:netherlands,Dutch Gold Coast. Dutch forts before transfer to Britain. No COLDAT Ghana-netherlands dyad.
+hb:dutch-gold-coast,1872,1872,hb:united-kingdom,Dutch Gold Coast. Transferred to Britain in April 1872. COLDAT Ghana-britain starts later.
+hb:dutch-west-indies,1815,1885,hb:netherlands,Netherlands Antilles. Netherlands Antilles group includes Dutch Guiana / COLDAT Suriname-netherlands.
+hb:east-india-company,1800,1858,hb:united-kingdom,British East India Company. MemberOf British Empire. Chartered Company administration under British parliamentary oversight / COLDAT India-britain.
+hb:ecuador,1834,1885,hb:ecuador,Republic of Ecuador. Separately governed American state or federation on the mapped territory.
+hb:egypt,1805,1882,hb:egypt,Muhammad Ali Dynasty / Khedivate of Egypt. Local dynastic or regency government under nominal Ottoman suzerainty.
+hb:egypt,1883,1884,hb:united-kingdom,Muhammad Ali Dynasty / Khedivate of Egypt. Occupation in September 1882 / COLDAT Egypt-britain.
+hb:el-salvador,1840,1885,hb:el-salvador,Republic of El Salvador. Separately governed American state or federation on the mapped territory.
+hb:electorate-of-hesse,1803,1805,hb:electorate-of-hesse,Electorate of Hesse. Separate German territorial ruler. Imperial estates and confederation members retain local rule until federal union or annexation.
+hb:electorate-of-hesse,1814,1866,hb:electorate-of-hesse,Electorate of Hesse. Separate German territorial ruler. Imperial estates and confederation members retain local rule until federal union or annexation.
+hb:electorate-of-hesse,1867,1867,,Electorate of Hesse. Prussian annexation in 1866. No separate Prussian controller here.
+hb:electorate-of-salzburg,1803,1805,hb:electorate-of-salzburg,Electorate of Salzburg. Separate German territorial ruler. Imperial estates and confederation members retain local rule until federal union or annexation.
+hb:emirate-of-bukhara,1800,1867,hb:emirate-of-bukhara,Emirate of Bukhara. Separate imamate or khanate before Russian conquest.
+hb:emirate-of-diriyah,1800,1818,hb:emirate-of-diriyah,Emirate of Diriyah. Separate government in the Arabian or Ottoman-Persian region.
+hb:emirate-of-diriyah,1819,1819,,Emirate of Diriyah. Diriyah fell in September 1818.
+hb:emirate-of-jabal-shammar,1825,1827,,Emirate of Jabal Shammar. Changing relationship to the Saudis and Ottoman authorities.
+hb:emirate-of-jabal-shammar,1840,1845,,Emirate of Jabal Shammar. Changing relationship to the Saudis and Ottoman authorities.
+hb:emirate-of-jabal-shammar,1866,1885,,Emirate of Jabal Shammar. Changing relationship to the Saudis and Ottoman authorities.
+hb:emirate-of-nejd,1824,1885,hb:emirate-of-nejd,Emirate of Nejd. Separate government in the Arabian or Ottoman-Persian region.
+hb:ethiopia,1800,1885,hb:ethiopia,Ethiopian Empire. Separately governed African polity before annexation or formal protection.
+hb:federal-league,1814,1819,,Federal League. Contested government or short revolt. Source intervals do not resolve effective rule.
+hb:france,1800,1885,hb:france,French Consulate / First French Empire / Bourbon Kingdom of France / French Second Republic / Second French Empire / French Third Republic. Home polity in the selected imperial grouping.
+hb:free-city-of-bremen,1806,1806,hb:free-city-of-bremen,Free City of Bremen. Self-governing free city before federal union.
+hb:free-city-of-bremen,1814,1867,hb:free-city-of-bremen,Free City of Bremen. Self-governing free city before federal union.
+hb:free-city-of-bremen,1868,1870,hb:north-german-confederation,Free City of Bremen. Member of the federal North German Confederation where separately mapped.
+hb:free-city-of-danzig,1809,1811,,Free City of Danzig. French garrison and joint Saxon and Prussian protection.
+hb:free-city-of-frankfurt,1820,1865,hb:free-city-of-frankfurt,Free City of Frankfurt. Self-governing free city before federal union.
+hb:free-city-of-hamburg,1814,1867,hb:free-city-of-hamburg,Free City of Hamburg. Self-governing free city before federal union.
+hb:free-city-of-hamburg,1868,1870,hb:north-german-confederation,Free City of Hamburg. Member of the federal North German Confederation where separately mapped.
+hb:free-city-of-krakow,1815,1845,,"Free City of Krakow. Joint protection by Austria, Russia and Prussia."
+hb:free-city-of-lubeck,1806,1867,hb:free-city-of-lubeck,Free City of Lübeck. Self-governing free city before federal union.
+hb:free-city-of-lubeck,1868,1870,hb:north-german-confederation,Free City of Lübeck. Member of the federal North German Confederation where separately mapped.
+hb:french-africa,1846,1885,hb:france,French Africa. MemberOf successive French regimes / COLDAT Senegal-france and Algeria-france.
+hb:french-algeria,1830,1830,,"French Algeria. Algiers fell July 5, after the July sample."
+hb:french-algeria,1831,1847,hb:france,French Algeria. MemberOf Bourbon Kingdom of France / COLDAT Algeria-france. Follow the mapped conquest footprint.
+hb:french-colonies-in-north-america,1805,1814,hb:united-kingdom,First French colonial empire. Saint Pierre and Miquelon under British occupation 1803-1816 despite French label. No COLDAT dyad.
+hb:french-indian-ocean-possessions,1800,1802,hb:france,French India. French India / MemberOf French Consulate and First French Empire. Includes Reunion. COLDAT Mauritius-france corroborates the regional presence only.
+hb:french-indian-ocean-possessions,1803,1816,,French India. British occupation dates differ across Indian enclaves and Indian Ocean islands.
+hb:french-indian-ocean-possessions,1817,1847,hb:france,French India. French India / MemberOf French Consulate and First French Empire. Includes Reunion. COLDAT Mauritius-france corroborates the regional presence only.
+hb:french-indochina-and-possessions,1860,1885,hb:france,French Indochina. MemberOf Second French Empire and French Third Republic / COLDAT Vietnam-france.
+hb:french-louisiana,1800,1802,hb:spain,French Louisiana. Spanish administration until November 1803 despite French label.
+hb:french-louisiana,1803,1804,,French Louisiana. Composite includes Hispaniola during the Haitian revolution and Louisiana transfer.
+hb:funj-sultanate,1800,1821,hb:funj-sultanate,Funj Sultanate. Separately governed African polity before annexation or formal protection.
+hb:german-africa,1871,1884,,"German Africa. Cameroon coastal fragment precedes the July 12, 1884 treaty / COLDAT Cameroon-germany."
+hb:german-africa,1885,1885,hb:germany,German Africa. German protectorates / COLDAT Namibia-germany and Cameroon-germany.
+hb:german-confederation,1815,1867,,German Confederation. Residual group of territories under multiple rulers. No single state controls the whole polygon.
+hb:germany,1871,1885,hb:germany,German Empire. Separate European state across the mapped regimes.
+hb:gran-colombia,1822,1829,hb:gran-colombia,Gran Colombia. Separately governed American state or federation on the mapped territory.
+hb:gran-colombia,1830,1833,,Gran Colombia. Composite lingers after secession of Venezuela and Ecuador.
+hb:grand-duchy-of-berg,1806,1827,,Grand Duchy of Berg. French client regime or inconsistent dates. No reliable separate controller throughout.
+hb:grand-duchy-of-hesse,1806,1865,hb:grand-duchy-of-hesse,Grand Duchy of Hesse. Separate German territorial ruler. Imperial estates and confederation members retain local rule until federal union or annexation.
+hb:grand-duchy-of-hesse,1868,1870,,Grand Duchy of Hesse. Only territory north of the Main joined the North German Confederation.
+hb:grand-duchy-of-saxe-weimar-eisenach,1806,1867,hb:grand-duchy-of-saxe-weimar-eisenach,Grand Duchy of Saxe-Weimar-Eisenach. Separate German territorial ruler. Imperial estates and confederation members retain local rule until federal union or annexation.
+hb:grand-duchy-of-saxe-weimar-eisenach,1868,1870,hb:north-german-confederation,Grand Duchy of Saxe-Weimar-Eisenach. Member of the federal North German Confederation where separately mapped.
+hb:grand-duchy-of-tuscany,1800,1800,hb:grand-duchy-of-tuscany,Grand Duchy of Tuscany. Separate Italian or Adriatic government.
+hb:grand-duchy-of-tuscany,1801,1813,,Grand Duchy of Tuscany. Source also maps Etruria or French departments in this period.
+hb:grand-duchy-of-tuscany,1815,1848,hb:grand-duchy-of-tuscany,Grand Duchy of Tuscany. Separate Italian or Adriatic government.
+hb:grand-duchy-of-wurzburg,1806,1814,hb:grand-duchy-of-wurzburg,Grand Duchy of Würzburg. Separate German territorial ruler. Imperial estates and confederation members retain local rule until federal union or annexation.
+hb:greece,1822,1885,hb:greece,First Hellenic Republic / Kingdom of Greece. Separate European state across the mapped regimes.
+hb:greenland,1800,1813,hb:denmark-norway,Greenland. Danish possessions before the Treaty of Kiel. No Danish COLDAT dyads.
+hb:greenland,1814,1885,hb:denmark,Greenland. Danish possessions after the Treaty of Kiel. No Danish COLDAT dyads.
+hb:guatemala,1840,1885,hb:guatemala,Guatemala. Separately governed American state or federation on the mapped territory.
+hb:guayaquil-junta,1812,1813,,Guayaquil Junta. Contested government or short revolt. Source intervals do not resolve effective rule.
+hb:haiti,1805,1885,hb:haiti,Empire of Haiti / Republic of Haiti / Second Empire of Haiti. Separately governed American state or federation on the mapped territory.
+hb:hanover,1800,1804,hb:hanover,Electorate of Hanover / Kingdom of Hanover. Separate German territorial ruler. Imperial estates and confederation members retain local rule until federal union or annexation.
+hb:hanover,1840,1865,hb:hanover,Electorate of Hanover / Kingdom of Hanover. Separate German territorial ruler. Imperial estates and confederation members retain local rule until federal union or annexation.
+hb:hawaiian-kingdom,1800,1885,hb:hawaiian-kingdom,Kingdom of Hawaï'i. Separate island kingdom.
+hb:honduras,1840,1885,hb:honduras,Honduras. Separately governed American state or federation on the mapped territory.
+hb:hungarian-revolutionaries,1849,1852,,Hungarian Nationalists. Insurgents or junta. Boundaries and dates do not establish a single government.
+hb:imamate-of-yemen,1814,1872,hb:imamate-of-yemen,Imamate of Yemen. Separate government in the Arabian or Ottoman-Persian region.
+hb:italian-revolutionaries,1848,1848,,Italian Nationalists. Insurgents or junta. Boundaries and dates do not establish a single government.
+hb:italy,1861,1885,hb:italy,Kingdom of Italy. Separate European state across the mapped regimes.
+hb:jammu-and-kashmir,1846,1884,hb:united-kingdom,"Kashmir and Jammu. Treaty of Amritsar, March 1846, article X / COLDAT India-britain."
+hb:japan,1868,1885,hb:japan,Empire of Japan. Separate dynasty or kingdom. Tributary relations alone do not imply control.
+hb:kamerun,1868,1870,,"Kamerun. Cameroon coastal fragment precedes the July 12, 1884 treaty / COLDAT Cameroon-germany."
+hb:karamanli-tripolitania,1800,1834,hb:karamanli-tripolitania,Karamanli Dynasty. Local dynastic or regency government under nominal Ottoman suzerainty.
+hb:karamanli-tripolitania,1835,1839,hb:ottoman-empire,Karamanli Dynasty. Restoration of direct Ottoman rule in May 1835.
+hb:kazakh-khanate,1800,1847,,Kazakh Khanate. Different hordes and stages of Russian incorporation within one footprint.
+hb:kedah-perlis,1842,1885,hb:siam,Kedah-Perlis District. Dependent kingdom under Bangkok with Siamese oversight of succession or administration.
+hb:kelantan,1800,1885,,Kelantan. Siamese tributary ties with changing local autonomy.
+hb:khanate-of-khiva,1800,1872,hb:khanate-of-khiva,Khanate of Khiva. Separate imamate or khanate before Russian conquest.
+hb:khanate-of-kokand,1800,1875,hb:khanate-of-kokand,Khanate of Kokand. Separate imamate or khanate before Russian conquest.
+hb:khanate-of-kokand,1876,1876,hb:russia,Khanate of Kokand. Annexed by Russia in February 1876.
+hb:kingdom-of-champasak,1800,1885,hb:siam,Kingdom of Champasak. Dependent kingdom under Bangkok with Siamese oversight of succession or administration.
+hb:kingdom-of-etruria,1803,1806,,Kingdom of Etruria. French client regime or inconsistent dates. No reliable separate controller throughout.
+hb:kingdom-of-fiji,1871,1874,hb:kingdom-of-fiji,Kingdom of Fiji. Separate island kingdom.
+hb:kingdom-of-fiji,1875,1876,hb:united-kingdom,"Kingdom of Fiji. Deed of Cession, October 1874 / COLDAT Fiji-britain."
+hb:kingdom-of-imereti,1800,1809,,Kingdom of Imereti. Contested Caucasian suzerainty before Russian absorption or protection.
+hb:kingdom-of-imereti,1810,1810,hb:russia,Kingdom of Imereti. Russian protection or annexation of the Georgian polity.
+hb:kingdom-of-kartli-kakheti,1800,1801,,Kingdom of Kartli-Kakheti. Contested Caucasian suzerainty before Russian absorption or protection.
+hb:kingdom-of-kartli-kakheti,1802,1802,hb:russia,Kingdom of Kartli-Kakheti. Russian protection or annexation of the Georgian polity.
+hb:kingdom-of-lunda,1800,1885,hb:kingdom-of-lunda,Kingdom of Lunda. Separately governed African polity before annexation or formal protection.
+hb:kingdom-of-naples,1800,1805,hb:kingdom-of-naples,Kingdom of Naples. Separate Italian or Adriatic government.
+hb:kingdom-of-sardinia,1800,1860,hb:kingdom-of-sardinia,Kingdom of Sardinia. Separate Italian or Adriatic government.
+hb:kingdom-of-the-two-sicilies,1815,1860,hb:kingdom-of-the-two-sicilies,Kingdom of the Two Sicilies. Separate Italian or Adriatic government.
+hb:kingdom-of-vientiane,1800,1827,hb:siam,Kingdom of Vientiane. Dependent kingdom under Bangkok with Siamese oversight of succession or administration.
+hb:kingdom-of-westphalia,1809,1813,,Kingdom of Westphalia. French client regime or inconsistent dates. No reliable separate controller throughout.
+hb:korea,1800,1885,hb:korea,Joseon. Separate dynasty or kingdom. Tributary relations alone do not imply control.
+hb:kuwait,1800,1872,,Emirate of Kuwait. Contested Gulf affiliations and varying Ottoman oversight.
+hb:liberia,1848,1885,hb:liberia,Republic of Liberia. Separately governed African polity before annexation or formal protection.
+hb:ligurian-republic,1803,1804,,Ligurian Republic. French client regime or inconsistent dates. No reliable separate controller throughout.
+hb:ligurian-republic,1814,1814,,Ligurian Republic. French client regime or inconsistent dates. No reliable separate controller throughout.
+hb:los-altos,1840,1841,,Los Altos. Contested government or short revolt. Source intervals do not resolve effective rule.
+hb:luang-prabang,1800,1885,hb:siam,Kingdom of Luang Phrabang. Dependent kingdom under Bangkok with Siamese oversight of succession or administration.
+hb:majeerteen-sultanate,1856,1885,hb:majeerteen-sultanate,Majeerteen Sultanate. Separately governed African polity before annexation or formal protection.
+hb:maratha-empire,1800,1818,hb:maratha-empire,Maratha Empire. Separate regional government. Do not extend later British control backward.
+hb:maratha-empire,1819,1819,,Maratha Empire. Postwar remnant after defeat of the Peshwa in 1818.
+hb:massina-empire,1820,1861,hb:massina-empire,Massina Empire. Separately governed African polity before annexation or formal protection.
+hb:mecklenburg,1806,1867,,Duchy of Mecklenburg. Mecklenburg-Schwerin and Mecklenburg-Strelitz grouped together.
+hb:mecklenburg,1868,1870,hb:north-german-confederation,Duchy of Mecklenburg. Member of the federal North German Confederation where separately mapped.
+hb:merina,1800,1885,hb:merina,Merina Kingdom. Separately governed African polity before annexation or formal protection.
+hb:mexican-insurgents,1811,1819,,Mexicans. Insurgents or junta. Boundaries and dates do not establish a single government.
+hb:mexico,1822,1885,hb:mexico,First Mexican Empire / Federated Republic of Mexico / Centralist Republic of Mexico / Second Federal Republic of Mexico / Second Mexican Empire / Mexico. Separately governed American state or federation on the mapped territory.
+hb:minor-states-of-the-holy-roman-empire,1800,1806,,Holy Roman Empire Minor States. Residual group of territories under multiple rulers. No single state controls the whole polygon.
+hb:monaco,1814,1860,,Principality of Monaco / Kingdom of Monaco. Successive foreign protections and disputed Menton and Roquebrune.
+hb:monaco,1861,1885,hb:monaco,Principality of Monaco / Kingdom of Monaco. Sovereignty recognised by treaty with France in 1861.
+hb:montenegro,1853,1885,hb:montenegro,Principality of Montenegro. Separate European state across the mapped regimes.
+hb:morocco,1800,1885,hb:morocco,Sharifian Empire. Separately governed African polity before annexation or formal protection.
+hb:mosquito-kingdom,1853,1859,hb:united-kingdom,Mosquito Kingdom. British protection before the Treaty of Managua. No matching COLDAT dyad.
+hb:mughal-empire,1800,1819,,Mughal Empire. Broad composite Rajput territory before the Delhi-only polygon.
+hb:mughal-empire,1820,1856,hb:united-kingdom,Mughal Empire. Delhi under Company protection / COLDAT India-britain.
+hb:mughal-empire,1857,1857,,Mughal Empire. Broad composite Rajput territory before the Delhi-only polygon.
+hb:mughal-empire,1858,1858,hb:united-kingdom,Mughal Empire. Delhi retaken in September 1857 / COLDAT India-britain.
+hb:muscat-and-oman,1800,1885,hb:muscat-and-oman,Sultanate of Oman. Separate government in the Arabian or Ottoman-Persian region.
+hb:napoleonic-italy,1803,1813,,Italian Republic (Napoleonic) / Kingdom of Italy (Napoleonic). French client regime or inconsistent dates. No reliable separate controller throughout.
+hb:napoleonic-kingdom-of-naples,1806,1814,,Kingdom of Naples (Napoleonic). French client regime or inconsistent dates. No reliable separate controller throughout.
+hb:natal,1846,1885,hb:united-kingdom,Colony of Natal. Colony of Natal / COLDAT South Africa-britain.
+hb:natalia-republic,1840,1843,hb:natalia-republic,Natalia Republic. Separately governed African polity before annexation or formal protection.
+hb:natalia-republic,1844,1845,hb:united-kingdom,Natalia Republic. British annexation in 1843 / COLDAT South Africa-britain.
+hb:negeri-sembilan,1800,1885,,Negeri Sembilan. Multiple chiefs and changing British involvement.
+hb:nepal,1800,1885,hb:nepal,Kingdom of Nepal. Separate regional government. Do not extend later British control backward.
+hb:netherlands,1814,1885,hb:netherlands,Sovereign Principality of the United Netherlands / Netherlands. Home polity in the selected imperial grouping.
+hb:new-caledonia-and-french-possessions,1856,1859,hb:france,New Caledonia. French annexation of New Caledonia in 1853. No COLDAT dyad.
+hb:new-granada,1811,1821,,New Granada. Contested government or short revolt. Source intervals do not resolve effective rule.
+hb:nguyen-vietnam,1800,1883,hb:nguyen-vietnam,Nguyễn Dynasty. Separate dynasty or kingdom. Tributary relations alone do not imply control.
+hb:nguyen-vietnam,1884,1884,hb:france,"Nguyễn Dynasty. Treaties of Hue, August 1883 and June 1884 / COLDAT Vietnam-france."
+hb:nicaragua,1840,1885,hb:nicaragua,Republic of Nicaragua. Separately governed American state or federation on the mapped territory.
+hb:nieuwe-republiek,1885,1885,hb:nieuwe-republiek,Nieuwe Republiek. Separately governed African polity before annexation or formal protection.
+hb:north-german-confederation,1868,1870,hb:north-german-confederation,North German Confederation. Federal state with common external policy.
+hb:north-west-company,1800,1821,hb:united-kingdom,North West Company. MemberOf British Empire. British fur company in Canada / COLDAT Canada-britain.
+hb:norway,1814,1814,hb:norway,Kingdom of Norway. Separate European state across the mapped regimes.
+hb:oldenburg,1806,1810,hb:oldenburg,Duchy of Oldenburg. Separate German territorial ruler. Imperial estates and confederation members retain local rule until federal union or annexation.
+hb:oldenburg,1814,1867,hb:oldenburg,Duchy of Oldenburg. Separate German territorial ruler. Imperial estates and confederation members retain local rule until federal union or annexation.
+hb:oldenburg,1868,1870,hb:north-german-confederation,Duchy of Oldenburg. Member of the federal North German Confederation where separately mapped.
+hb:omani-east-africa,1814,1855,hb:muscat-and-oman,Omani Slave Coast. Omani coastal possessions before the Zanzibar split.
+hb:orange-free-state,1856,1885,hb:orange-free-state,Free Orange State. Separately governed African polity before annexation or formal protection.
+hb:ottoman-empire,1800,1885,hb:ottoman-empire,Ottoman Empire. Separate government in the Arabian or Ottoman-Persian region.
+hb:ottoman-tripolitania,1840,1885,hb:ottoman-empire,Ottoman Tripolitania. Direct Ottoman province.
+hb:oyo-empire,1800,1835,hb:oyo-empire,Oyo Empire. Separately governed African polity before annexation or formal protection.
+hb:pahang-kingdom,1853,1885,hb:pahang-kingdom,Pahang Kingdom. Separate Malay or Bornean government before formal protection.
+hb:panthay-sultanate,1856,1872,hb:panthay-sultanate,Panthay Rebellion. Separate de facto rebel government on the mapped territory.
+hb:papal-states,1800,1808,hb:papal-states,Papal States. Separate Italian or Adriatic government.
+hb:papal-states,1809,1810,hb:france,Papal States. French annexation of the Papal States in 1809.
+hb:papal-states,1814,1870,hb:papal-states,Papal States. Separate Italian or Adriatic government.
+hb:paraguay,1811,1869,hb:paraguay,Paraguay. Separately governed American state or federation on the mapped territory.
+hb:paraguay,1877,1885,hb:paraguay,Paraguay. Separately governed American state or federation on the mapped territory.
+hb:parma-and-piacenza,1815,1847,hb:parma-and-piacenza,Duchy of Parma and Piacenza. Separate Italian or Adriatic government.
+hb:parma-and-piacenza,1849,1859,hb:parma-and-piacenza,Duchy of Parma and Piacenza. Separate Italian or Adriatic government.
+hb:persia,1800,1885,hb:persia,Qajar Dynasty. Separate government in the Arabian or Ottoman-Persian region.
+hb:peru,1822,1835,hb:peru,Republic of Peru. Separately governed American state or federation on the mapped territory.
+hb:peru,1840,1885,hb:peru,Republic of Peru. Separately governed American state or federation on the mapped territory.
+hb:peru-bolivian-confederation,1836,1839,hb:peru-bolivian-confederation,Peru-Bolivian Confederation. Separately governed American state or federation on the mapped territory.
+hb:polish-insurgents,1830,1833,,Poles. Insurgents or junta. Boundaries and dates do not establish a single government.
+hb:pontianak-kadriyah-sultanate,1800,1827,,Pontianak Kadriyah Sultanate. Local rulers with varying colonial ties. COLDAT Indonesia-netherlands cannot resolve this polity.
+hb:portugal,1800,1885,hb:portugal,Kingdom of Portugal. Home polity in the selected imperial grouping.
+hb:portuguese-overseas-territories,1800,1823,hb:portugal,Portuguese Empire. MemberOf Portuguese Empire / COLDAT Brazil-portugal. Residual colonial possessions after Brazil separates.
+hb:portuguese-possessions-in-asia,1800,1885,hb:portugal,Portuguese Colonies. MemberOf Portuguese Empire / COLDAT Timor-Leste-portugal.
+hb:principality-of-abkhazia,1800,1810,,Principality of Abkhazia. Contested Caucasian suzerainty before Russian absorption or protection.
+hb:principality-of-abkhazia,1811,1829,hb:russia,Principality of Abkhazia. Russian protection or annexation of the Georgian polity.
+hb:principality-of-guria,1800,1810,,Principality of Guria. Contested Caucasian suzerainty before Russian absorption or protection.
+hb:principality-of-guria,1811,1829,hb:russia,Principality of Guria. Russian protection or annexation of the Georgian polity.
+hb:principality-of-hohenzollern-sigmaringen,1806,1849,hb:principality-of-hohenzollern-sigmaringen,Principality of Hohenzollern-Sigmaringen. Separate German territorial ruler. Imperial estates and confederation members retain local rule until federal union or annexation.
+hb:principality-of-hohenzollern-sigmaringen,1850,1852,,Principality of Hohenzollern-Sigmaringen. Prussian annexation in 1850. No separate Prussian controller here.
+hb:principality-of-lichtenberg,1820,1827,,Principality of Lichtenberg. Saxe-Coburg-Saalfeld lacks a distinct active key.
+hb:principality-of-liechtenstein,1800,1814,hb:principality-of-liechtenstein,Principality of Liechtenstein. Separate German territorial ruler. Imperial estates and confederation members retain local rule until federal union or annexation.
+hb:principality-of-lippe,1806,1867,hb:principality-of-lippe,Principality of Lippe. Separate German territorial ruler. Imperial estates and confederation members retain local rule until federal union or annexation.
+hb:principality-of-lippe,1868,1870,hb:north-german-confederation,Principality of Lippe. Member of the federal North German Confederation where separately mapped.
+hb:principality-of-mingrelia,1800,1803,,Principality of Mingrelia. Contested Caucasian suzerainty before Russian absorption or protection.
+hb:principality-of-mingrelia,1804,1810,hb:russia,Principality of Mingrelia. Russian protection or annexation of the Georgian polity.
+hb:principality-of-moldavia,1800,1806,,Principality of Moldavia. Ottoman suzerainty and varying foreign supervision before union. No consistent single controller.
+hb:principality-of-moldavia,1814,1827,,Principality of Moldavia. Ottoman suzerainty and varying foreign supervision before union. No consistent single controller.
+hb:principality-of-moldavia,1834,1848,,Principality of Moldavia. Ottoman suzerainty and varying foreign supervision before union. No consistent single controller.
+hb:principality-of-moldavia,1857,1858,,Principality of Moldavia. Ottoman suzerainty and varying foreign supervision before union. No consistent single controller.
+hb:principality-of-regensburg,1806,1813,hb:principality-of-regensburg,Principality of Regensberg. Separate German territorial ruler. Imperial estates and confederation members retain local rule until federal union or annexation.
+hb:principality-of-reuss-gera,1806,1867,hb:principality-of-reuss-gera,Principality of Reuss-Gera. Separate German territorial ruler. Imperial estates and confederation members retain local rule until federal union or annexation.
+hb:principality-of-reuss-gera,1868,1870,hb:north-german-confederation,Principality of Reuss-Gera. Member of the federal North German Confederation where separately mapped.
+hb:principality-of-svaneti,1800,1833,,Principality of Svaneti. Contested Caucasian suzerainty before Russian absorption or protection.
+hb:principality-of-waldeck-and-pyrmont,1806,1867,hb:principality-of-waldeck-and-pyrmont,Principality of Waldeck and Pyrmont. Separate German territorial ruler. Imperial estates and confederation members retain local rule until federal union or annexation.
+hb:principality-of-waldeck-and-pyrmont,1868,1870,hb:north-german-confederation,Principality of Waldeck and Pyrmont. Member of the federal North German Confederation where separately mapped.
+hb:principality-of-wallachia,1800,1806,,Principality of Wallachia. Ottoman suzerainty and varying foreign supervision before union. No consistent single controller.
+hb:principality-of-wallachia,1812,1827,,Principality of Wallachia. Ottoman suzerainty and varying foreign supervision before union. No consistent single controller.
+hb:principality-of-wallachia,1834,1848,,Principality of Wallachia. Ottoman suzerainty and varying foreign supervision before union. No consistent single controller.
+hb:principality-of-wallachia,1857,1858,,Principality of Wallachia. Ottoman suzerainty and varying foreign supervision before union. No consistent single controller.
+hb:prussia,1800,1808,hb:prussia,Kingdom of Prussia. Separate German territorial ruler. Imperial estates and confederation members retain local rule until federal union or annexation.
+hb:prussia,1814,1847,hb:prussia,Kingdom of Prussia. Separate German territorial ruler. Imperial estates and confederation members retain local rule until federal union or annexation.
+hb:prussia,1863,1863,hb:prussia,Kingdom of Prussia. Separate German territorial ruler. Imperial estates and confederation members retain local rule until federal union or annexation.
+hb:qasimid-yemen,1800,1802,hb:qasimid-yemen,Qasimids. Separate government in the Arabian or Ottoman-Persian region.
+hb:qatar,1820,1885,,Qatar Dynasty. Contested Gulf affiliations and varying Ottoman oversight.
+hb:regency-of-algiers,1800,1829,hb:regency-of-algiers,Regency of Algiers. Local dynastic or regency government under nominal Ottoman suzerainty.
+hb:regency-of-algiers,1830,1845,,Regency of Algiers. Residual resistance territory after the fall of Algiers. Excludes separately mapped French Algeria.
+hb:republic-of-baja-california,1853,1855,,Republic of Baja California. Contested government or short revolt. Source intervals do not resolve effective rule.
+hb:republic-of-ragusa,1800,1805,hb:republic-of-ragusa,Republic of Ragusa. Separate Italian or Adriatic government.
+hb:republic-of-ragusa,1806,1808,,Republic of Ragusa. French occupation and dissolution of the Republic.
+hb:republic-of-texas,1836,1845,hb:republic-of-texas,Republic of Texas. Separately governed American state or federation on the mapped territory.
+hb:republic-of-the-rio-grande,1840,1841,,Republic of the Rio Grande. Contested government or short revolt. Source intervals do not resolve effective rule.
+hb:riau-lingga-sultanate,1820,1856,,Riau-Lingga Sultanate. Local rulers with varying colonial ties. COLDAT Indonesia-netherlands cannot resolve this polity.
+hb:rio-de-la-plata,1811,1833,hb:rio-de-la-plata,Río de la Plata. Separately governed American state or federation on the mapped territory.
+hb:riograndense-republic,1836,1845,hb:riograndense-republic,Riograndense Republic. Separately governed American state or federation on the mapped territory.
+hb:romania,1859,1885,hb:romania,United Principalities of Moldavia and Wallachia / Kingdom of Romania. Autonomous national government. Nominal Ottoman suzerainty alone is not counted as direct rule.
+hb:russia,1800,1885,hb:russia,Russian Empire. Separate European state across the mapped regimes.
+hb:saint-domingue,1800,1802,hb:france,Saint-Domingue. French colony before Haitian independence / COLDAT Haiti-france.
+hb:sarawak,1842,1885,hb:sarawak,Kingdom of Sarawak. Separate Malay or Bornean government before formal protection.
+hb:saxe-altenburg,1806,1867,hb:saxe-altenburg,Saxe-Altenburg. Separate German territorial ruler. Imperial estates and confederation members retain local rule until federal union or annexation.
+hb:saxe-altenburg,1868,1870,hb:north-german-confederation,Saxe-Altenburg. Member of the federal North German Confederation where separately mapped.
+hb:saxe-coburg-and-gotha,1820,1867,hb:saxe-coburg-and-gotha,Saxe-Coburg and Gotha. Separate German territorial ruler. Imperial estates and confederation members retain local rule until federal union or annexation.
+hb:saxe-coburg-and-gotha,1868,1870,hb:north-german-confederation,Saxe-Coburg and Gotha. Member of the federal North German Confederation where separately mapped.
+hb:saxony,1800,1814,hb:saxony,Electorate of Saxony / Kingdom of Saxony. Separate German territorial ruler. Imperial estates and confederation members retain local rule until federal union or annexation.
+hb:saxony,1820,1865,hb:saxony,Electorate of Saxony / Kingdom of Saxony. Separate German territorial ruler. Imperial estates and confederation members retain local rule until federal union or annexation.
+hb:saxony,1868,1870,hb:north-german-confederation,Electorate of Saxony / Kingdom of Saxony. Member of the federal North German Confederation where separately mapped.
+hb:schwarzburg-rudolstadt,1820,1867,hb:schwarzburg-rudolstadt,Schwarzburg-Rudolstadt. Separate German territorial ruler. Imperial estates and confederation members retain local rule until federal union or annexation.
+hb:schwarzburg-rudolstadt,1868,1870,hb:north-german-confederation,Schwarzburg-Rudolstadt. Member of the federal North German Confederation where separately mapped.
+hb:septinsular-republic,1800,1815,,Septinsular Republic. Joint Ottoman and Russian protection followed by divided occupation.
+hb:septinsular-republic,1816,1819,hb:united-kingdom,Septinsular Republic. British protectorate of the Ionian Islands from November 1815.
+hb:serbia,1805,1813,,Principality of Serbia / Kingdom of Serbia. Insurgent Serbia before the autonomous principality.
+hb:serbia,1815,1815,,Principality of Serbia / Kingdom of Serbia. Insurgent Serbia before the autonomous principality.
+hb:serbia,1816,1885,hb:serbia,Principality of Serbia / Kingdom of Serbia. Autonomous national government. Nominal Ottoman suzerainty alone is not counted as direct rule.
+hb:siam,1800,1885,hb:siam,Rattanakosin Kingdom. Separate dynasty or kingdom. Tributary relations alone do not imply control.
+hb:sikh-confederacy,1800,1806,hb:sikh-confederacy,Sikh Confederacy. Separate regional government. Do not extend later British control backward.
+hb:sikh-empire,1800,1848,hb:sikh-empire,Sikh Empire. Separate regional government. Do not extend later British control backward.
+hb:sokoto-caliphate,1805,1885,hb:sokoto-caliphate,Sokoto Caliphate. Separately governed African polity before annexation or formal protection.
+hb:south-african-republic,1856,1876,hb:south-african-republic,South African Republic. Separately governed African polity before annexation or formal protection.
+hb:south-african-republic,1885,1885,hb:south-african-republic,South African Republic. Separately governed African polity before annexation or formal protection.
+hb:spain,1800,1885,hb:spain,Kingdom of Spain / First Spanish Republic. Home polity in the selected imperial grouping.
+hb:spanish-overseas-territories,1800,1872,hb:spain,"Spanish Empire. MemberOf Spanish Empire / COLDAT Cuba-spain, Mexico-spain and Philippines-spain. Use the mapped residual holdings."
+hb:spanish-overseas-territories,1877,1879,hb:spain,"Spanish Empire. MemberOf Spanish Empire / COLDAT Cuba-spain, Mexico-spain and Philippines-spain. Use the mapped residual holdings."
+hb:state-of-buenos-aires,1853,1860,hb:state-of-buenos-aires,State of Buenos Aires. Separately governed American state or federation on the mapped territory.
+hb:sultanate-of-aceh,1800,1873,hb:sultanate-of-aceh,Sultanate of Aceh. Separately governed sultanate before effective colonial rule.
+hb:sultanate-of-aceh,1874,1885,,Sultanate of Aceh. Contested during the Aceh War. Dutch claims alone do not establish control.
+hb:sultanate-of-banjar,1800,1859,,Sultanate of Banjar. Local rulers with varying colonial ties. COLDAT Indonesia-netherlands cannot resolve this polity.
+hb:sultanate-of-banten,1800,1808,,Sultanate of Banten. Local rulers with varying colonial ties. COLDAT Indonesia-netherlands cannot resolve this polity.
+hb:sultanate-of-bima,1800,1885,,Sultanate of Bima. Local rulers with varying colonial ties. COLDAT Indonesia-netherlands cannot resolve this polity.
+hb:sultanate-of-bone,1800,1858,hb:sultanate-of-bone,Sultanate of Bone. Separately governed sultanate before effective colonial rule.
+hb:sultanate-of-brunei,1800,1885,hb:sultanate-of-brunei,Sultanate of Brunei. Separate Malay or Bornean government before formal protection.
+hb:sultanate-of-darfur,1800,1874,hb:sultanate-of-darfur,Sultanate of Darfur. Separately governed African polity before annexation or formal protection.
+hb:sultanate-of-darfur,1875,1876,,Sultanate of Darfur. Egyptian conquest and resistance from late 1874.
+hb:sultanate-of-hobyo,1880,1885,hb:sultanate-of-hobyo,Sultanate of Hobyo. Separately governed African polity before annexation or formal protection.
+hb:sultanate-of-jambi,1800,1885,,Sultanate of Jambi. Local rulers with varying colonial ties. COLDAT Indonesia-netherlands cannot resolve this polity.
+hb:sultanate-of-johor,1800,1884,hb:sultanate-of-johor,Sultanate of Johor. Separate Malay or Bornean government before formal protection.
+hb:sultanate-of-kedah,1800,1821,,Sultanate of Kedah. Siamese tributary ties with changing local autonomy.
+hb:sultanate-of-kedah,1842,1885,,Sultanate of Kedah. Siamese tributary ties with changing local autonomy.
+hb:sultanate-of-kutai-kartanegara,1800,1845,,Sultanate of Kutai Kartanegara. Local rulers with varying colonial ties. COLDAT Indonesia-netherlands cannot resolve this polity.
+hb:sultanate-of-maguindanao,1800,1852,hb:sultanate-of-maguindanao,Sultanate of Maguindanao. Separately governed sultanate before effective colonial rule.
+hb:sultanate-of-mempawah,1800,1827,,Sultanate of Mempawah. Local rulers with varying colonial ties. COLDAT Indonesia-netherlands cannot resolve this polity.
+hb:sultanate-of-palembang,1800,1821,,Sultanate of Palembang. Local rulers with varying colonial ties. COLDAT Indonesia-netherlands cannot resolve this polity.
+hb:sultanate-of-perak,1800,1873,hb:sultanate-of-perak,Sultanate of Perak. Separate Malay or Bornean government before formal protection.
+hb:sultanate-of-perak,1874,1876,hb:united-kingdom,"Sultanate of Perak. Pangkor agreement, January 1874 / COLDAT Malaysia-britain."
+hb:sultanate-of-sambaliung,1830,1848,,Sultanate of Sambaliung. Local rulers with varying colonial ties. COLDAT Indonesia-netherlands cannot resolve this polity.
+hb:sultanate-of-sambas,1800,1821,,Sultanate of Sambas. Local rulers with varying colonial ties. COLDAT Indonesia-netherlands cannot resolve this polity.
+hb:sultanate-of-selangor,1800,1874,hb:sultanate-of-selangor,Sultanate of Selangor. Separate Malay or Bornean government before formal protection.
+hb:sultanate-of-selangor,1875,1876,hb:united-kingdom,Sultanate of Selangor. British Resident from late 1874 / COLDAT Malaysia-britain.
+hb:sultanate-of-sukadana,1800,1833,,Sultanate of Sukadana. Local rulers with varying colonial ties. COLDAT Indonesia-netherlands cannot resolve this polity.
+hb:sultanate-of-sulu,1800,1850,hb:sultanate-of-sulu,Sultanate of Sulu. Separately governed sultanate before effective colonial rule.
+hb:sultanate-of-sulu,1851,1879,,Sultanate of Sulu. Spanish claims disputed after the 1851 treaty.
+hb:sultanate-of-terengganu,1800,1885,,Sultanate of Terengganu. Siamese tributary ties with changing local autonomy.
+hb:sultanate-of-yogyakarta,1800,1829,,Sultan of Yogyakarta. Local rulers with varying colonial ties. COLDAT Indonesia-netherlands cannot resolve this polity.
+hb:sultanate-of-zanzibar,1856,1885,hb:sultanate-of-zanzibar,Sultanate of Zanzibar. Separately governed African polity before annexation or formal protection.
+hb:surakarta-sunanate,1800,1829,,Surakarta Sunanate. Local rulers with varying colonial ties. COLDAT Indonesia-netherlands cannot resolve this polity.
+hb:swaziland,1885,1885,hb:swaziland,Swaziland. Separately governed African polity before annexation or formal protection.
+hb:sweden,1800,1814,hb:sweden,Kingdom of Sweden. Separate European state across the mapped regimes.
+hb:sweden-and-norway,1815,1885,hb:sweden-and-norway,United Kingdoms of Sweden and Norway. Separate European state across the mapped regimes.
+hb:switzerland,1800,1885,hb:switzerland,Helvetic Republic / Swiss Confederation. Separate European state across the mapped regimes.
+hb:taiping-heavenly-kingdom,1853,1864,hb:taiping-heavenly-kingdom,Taiping Heavenly Kingdom. Separate de facto rebel government on the mapped territory.
+hb:talpur-domains,1820,1821,hb:talpur-domains,Talpur Dynasty. Early Talpur Sindh before the composite geometry.
+hb:talpur-domains,1822,1885,,Talpur Dynasty. Composite Sindh and northern fragments persist outside Talpur rule.
+hb:tay-son-dynasty,1800,1802,hb:tay-son-dynasty,Tây Sơn Dynasty. Separate dynasty or kingdom. Tributary relations alone do not imply control.
+hb:tokugawa-shogunate,1800,1867,hb:tokugawa-shogunate,Tokugawa Shogunate. Separate dynasty or kingdom. Tributary relations alone do not imply control.
+hb:tokugawa-shogunate,1868,1869,,Tokugawa Shogunate. Competing governments during the Meiji transition.
+hb:trucial-states,1820,1885,,Trucial States. MemberOf British Empire but the maritime treaties precede exclusive protection in 1892. Multiple rulers.
+hb:united-kingdom,1800,1885,hb:united-kingdom,Kingdom of Great Britain / United Kingdom. Home polity in the selected imperial grouping.
+hb:united-provinces-of-central-america,1824,1839,hb:united-provinces-of-central-america,United Provinces of Central America. Separately governed American state or federation on the mapped territory.
+hb:united-states,1800,1885,hb:united-states,United States of America. Separately governed American state or federation on the mapped territory.
+hb:uruguay,1828,1885,hb:uruguay,Oriental Republic of Uruguay. Separately governed American state or federation on the mapped territory.
+hb:venezuela,1811,1811,hb:venezuela,Republic of Venezuela / Venezuela. Separately governed American state or federation on the mapped territory.
+hb:venezuela,1814,1814,hb:venezuela,Republic of Venezuela / Venezuela. Separately governed American state or federation on the mapped territory.
+hb:venezuela,1834,1885,hb:venezuela,Republic of Venezuela / Venezuela. Separately governed American state or federation on the mapped territory.
+hb:wadai-empire,1800,1885,hb:wadai-empire,Wadai Empire. Separately governed African polity before annexation or formal protection.
+hb:wurttemberg,1803,1870,hb:wurttemberg,Electorate of Württemberg / Kingdom of Württemberg. Separate German territorial ruler. Imperial estates and confederation members retain local rule until federal union or annexation.
+hb:zululand,1820,1879,hb:zululand,Zululand. Separately governed African polity before annexation or formal protection.
+hb:zululand,1880,1885,,Zululand. Territorial partition and competing rulers following the Anglo-Zulu War.

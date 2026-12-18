@@ -19,7 +19,7 @@ export async function conflictHistory(file: ConflictFile, snapshots: BorderSnaps
 
   // Only join keys across snapshots for the history. Annual records use the polygon's own key.
   function key(entity: string) {
-    const gw = entity.startsWith('iso:') ? file.gwByIso3[entity.slice(4)] : undefined
+    const gw = entity.startsWith('iso:') ? file.gwByIso3[entity.slice(4)] : file.gwByHb[entity]
     return gw == null ? entity : `gw:${gw}`
   }
 

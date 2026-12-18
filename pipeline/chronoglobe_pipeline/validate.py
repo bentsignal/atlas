@@ -219,12 +219,12 @@ def validate() -> None:
 
 
 def validate_conflicts(data: dict) -> None:
-    from .conflicts import END, ISO_BY_GW, START, UCDP_START, UCDP_TYPES, active_entities
+    from .conflicts import (COW_START, END, ISO_BY_GW, START, UCDP_START, UCDP_TYPES,
+                            active_entities, historical_codes)
 
     active = active_entities()
-    if (data["startYear"] != START or data["endYear"] != END
-            or set(data["years"]) != {str(y) for y in active}):
-        raise ValueError("Invalid conflict year coverage")
+    if data["gwByHb"] != historical_codes(active):
+        raise ValueError("Invalid conflict Cliopatria mapping")
     mapping = data["gwByIso3"]
     if (any(type(code) is not int for code in mapping.values())
             or mapping != {iso: gw for gw, iso in ISO_BY_GW.items()}):
@@ -236,9 +236,13 @@ def validate_conflicts(data: dict) -> None:
     early = wars[0]["source"]
     if early not in {"wikidata", "cow"}:
         raise ValueError("Expected Wikidata or local COW before 1946")
+    start = COW_START if early == "cow" else START
+    if (data["startYear"] != start or data["endYear"] != END
+            or set(data["years"]) != {str(y) for y in range(start, END + 1)}):
+        raise ValueError("Invalid conflict year coverage")
     for i, war in enumerate(wars):
         if (not war["name"].strip() or len(war["name"]) > 60 or war["type"] not in UCDP_TYPES.values()
-                or not START <= war["from"] <= war["to"] <= END
+                or not start <= war["from"] <= war["to"] <= END
                 or war["source"] != (early if war["from"] < UCDP_START else "ucdp")
                 or war["from"] < UCDP_START <= war["to"]):
             raise ValueError(f"Invalid conflict {i}: {war}")

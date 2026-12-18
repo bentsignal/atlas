@@ -64,7 +64,7 @@ export interface SovereigntyFile {
     color: string
     flags: [year: number, path: string | null][]
   }>
-  owners: Record<string, [from: number, to: number, controller: string][]>
+  owners: Record<string, [from: number, to: number, controller: string | null][]>
 }
 
 export interface MetricFile {
@@ -88,4 +88,5 @@ export interface ConflictFile {
   }[]
   years: Record<number, Record<string, [index: number, level: 1 | 2][]>>
   gwByIso3: Record<string, number>
+  gwByHb: Record<string, number>
 }

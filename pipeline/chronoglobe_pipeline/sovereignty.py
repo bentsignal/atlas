@@ -16,11 +16,12 @@ from urllib.error import HTTPError
 from urllib.parse import unquote, urlencode
 from urllib.request import Request, urlopen
 
-from .borders import CSHAPES, MODERN
+from .borders import CLIOPATRIA, CSHAPES, MODERN
+from .cliopatria import read_review
 from .conflicts import ISO_BY_GW
 from .files import OUTPUT, RAW, ROOT, write_json
 
-START, END = CSHAPES["from"], 2024
+START, END = CLIOPATRIA["from"], 2024
 FLAGS = OUTPUT / "flags"
 
 
@@ -141,17 +142,18 @@ MODERN_GROUPS = {
 }
 UNASSIGNED = {"iso:ESH": "Western Sahara disputed", "iso:KAS": "Siachen Glacier disputed"}
 GW = {"iso:" + iso: str(code) for code, iso in ISO_BY_GW.items()}
+GW.update({r["entity"]: r["gwcode"] for r in read_review("cliopatria_gw.csv")})
 
 
 def code(key):
-    """Share colors and flag history across the 2019/20 border change."""
-    return GW.get(key, key.split(":")[1])
+    """Share colors across snapshots without changing active controller keys."""
+    return GW.get(key, key if key.startswith("hb:") else key.split(":")[1])
 
 
 def borders():
     active = {year: {} for year in range(START, END + 1)}
     features = []
-    for snapshot in (CSHAPES, MODERN):
+    for snapshot in (CLIOPATRIA, CSHAPES, MODERN):
         path = OUTPUT / "borders" / snapshot["file"]
         for f in json.loads(path.read_bytes())["features"]:
             p = f["properties"]
@@ -174,11 +176,24 @@ def ownership(active, report=False):
     owners = defaultdict(list)
     reviewed = {}
     unknown = []
+    # Cliopatria has no status. Require a decision even for self-rule and gaps.
+    for row in read_review("cliopatria_owners.csv"):
+        key, owner = row["entity"], row["owner"] or None
+        first, last = int(row["from"]), int(row["to"])
+        if not START <= first <= last <= CLIOPATRIA["to"]:
+            raise ValueError(f"Invalid Cliopatria review {row}")
+        for y in range(first, last + 1):
+            if key not in active[y] or (y, key) in reviewed:
+                raise ValueError(f"Overlapping or inactive polity {key} in {y}")
+            reviewed[y, key] = owner
+        if not owner:
+            unknown.append(f"{key} {first}-{last} {row['note']}")
+
     for row in table("owners"):
         key = "gw:" + row["gwcode"]
         owner = "gw:" + row["owner_gwcode"] if row["owner_gwcode"] else None
         first, last = int(row["from"]), int(row["to"])
-        if not row["note"].strip() or not START <= first <= last <= CSHAPES["to"]:
+        if not row["note"].strip() or not CSHAPES["from"] <= first <= last <= CSHAPES["to"]:
             raise ValueError(f"Invalid owner review {row}")
         for y in range(first, last + 1):
             status = active[y].get(key, {}).get("status")
@@ -196,8 +211,11 @@ def ownership(active, report=False):
         if (owner in DOMINIONS or owner in BOER_REPUBLICS) and (y, owner) in reviewed:
             reviewed[y, key] = reviewed[y, owner]
     for (y, key), owner in sorted(reviewed.items(), key=lambda item: (item[0][1], item[0][0])):
+        # An explicit null overrides the self-rule fallback for mixed histories.
+        if owner == key:
+            continue
         spans = owners[key]
-        if not owner:
+        if not owner and not key.startswith("hb:"):
             continue
         if spans and spans[-1][1] == y - 1 and spans[-1][2] == owner:
             spans[-1][1] = y
@@ -218,18 +236,18 @@ def ownership(active, report=False):
     versions = set()
     for y, entities in active.items():
         for key, p in entities.items():
-            if p.get("status") == "dependency":
+            if y <= CLIOPATRIA["to"] or p.get("status") == "dependency":
                 versions.add(p["id"])
                 if (y, key) not in reviewed:
-                    raise ValueError(f"Missing dependency review {key} in {y}")
+                    raise ValueError(f"Missing ownership review {key} in {y}")
             owner = reviewed.get((y, key), None if key in UNASSIGNED else key)
-            if owner and (owner not in entities or (y, owner) in reviewed or owner in UNASSIGNED):
+            if owner and (owner not in entities or reviewed.get((y, owner), owner) != owner or owner in UNASSIGNED):
                 raise ValueError(f"Invalid sovereign {owner} for {key} in {y}")
             controllers[y, key] = owner
             if key == owner:
                 states[key] = p.get("names", [[y, p["name"]]])[-1][1]
     if report:
-        print(f"{len(versions)} dependency versions reviewed. Unknown:")
+        print(f"{len(versions)} Cliopatria and dependency versions reviewed. Unknown:")
         print("\n".join(unknown))
     return {k: sorted(v) for k, v in sorted(owners.items())}, controllers, states
 
@@ -249,27 +267,42 @@ PALETTE = (
 
 
 def colors(features, controllers, states):
-    from shapely import STRtree
+    from shapely import STRtree, prepare
     from shapely.geometry import shape
 
     # A pair is adjacent if its polygons touch in at least one shared year.
     # Include overseas territories and retain the assignment across years.
-    neighbors = {code(k): set() for k in states}
+    later = {code(k): set() for k in states if not k.startswith("hb:")}
+    earlier = {code(k): set() for k in states if k.startswith("hb:")}
     tree = STRtree([shape(g) for _, _, _, g in features])
     for i, (a, start, end, _) in enumerate(features):
-        for j in tree.query(tree.geometries[i], predicate="intersects"):
+        neighbors = earlier if end <= CLIOPATRIA["to"] else later
+        # Most historical versions overlap spatially but never coexist.
+        geom = tree.geometries[i]
+        prepare(geom)
+        for j in tree.query(geom):
             if j >= i:
                 continue
             b, first, last, _ = features[j]
+            if first > end or last < start or not geom.intersects(tree.geometries[j]):
+                continue
             for y in range(max(first, start), min(last, end) + 1):
                 x, z = controllers[y, a], controllers[y, b]
                 if x and z and x != z:
                     neighbors[code(x)].add(code(z))
                     neighbors[code(z)].add(code(x))
 
-    rgb = {c: bytes.fromhex(c[1:]) for c in (*PALETTE, *MAJOR.values())}
+    # Preserve the published GW/ISO colors, then color the earlier states
+    # around their already assigned neighbors, including linked continuations.
     result = dict(MAJOR)
     used = Counter()
+    for neighbors in (later, earlier):
+        assign_colors(neighbors, result, used)
+    return result
+
+
+def assign_colors(neighbors, result, used):
+    rgb = {c: bytes.fromhex(c[1:]) for c in (*PALETTE, *MAJOR.values())}
     for k in sorted(neighbors, key=lambda key: (-len(neighbors[key]), key)):
         if k in result:
             continue
@@ -281,7 +314,6 @@ def colors(features, controllers, states):
 
         result[k] = max(PALETTE, key=score)
         used[result[k]] += 1
-    return result
 
 
 def resize_thumbnails():
@@ -309,13 +341,18 @@ def resize_thumbnails():
 
 
 def flag_stem(row):
-    prefix = "gw" if row["gwcode"].isdigit() else "iso"
-    return f"{prefix}{row['gwcode']}-{row['from']}"
+    k = row["code"]
+    if k.startswith("hb:"):
+        return f"hb-{k[3:]}-{row['from']}"
+    prefix = "gw" if k.isdigit() else "iso"
+    return f"{prefix}{k}-{row['from']}"
 
 
 def flag_files(rows):
     FLAGS.mkdir(parents=True, exist_ok=True)
-    files = metadata(r["file"] for r in rows)
+    # Keep the existing Commons review batches cached when adding earlier flags.
+    files = metadata(r["file"] for r in rows if not r["code"].startswith("hb:"))
+    files.update(metadata({r["file"] for r in rows} - files.keys()))
     paths, skipped, thumbnails = {}, Counter(), []
     credits = [
         "# Sovereign flags", "",
@@ -361,11 +398,16 @@ def flag_history(rows, paths, controllers, states):
     by_year = {}
     for r in rows:
         first, last = int(r["from"]), int(r["to"])
-        k = r["gwcode"]
+        k = r["code"]
         if not START <= first <= last <= END or not re.fullmatch(r"Q\d+", r["qid"]):
             raise ValueError(f"Invalid flag period {r}")
         for y in range(first, last + 1):
-            entity = "gw:" + k if y < MODERN["from"] else "iso:" + (ISO_BY_GW[int(k)] if k.isdigit() else k)
+            if y <= CLIOPATRIA["to"]:
+                entity = k
+            elif y < MODERN["from"]:
+                entity = "gw:" + k
+            else:
+                entity = "iso:" + (ISO_BY_GW[int(k)] if k.isdigit() else k)
             if entity in DOMINIONS and controllers.get((y, entity)) != entity:
                 continue  # Flag rows also cover dominion years, shown under the owner's flag.
             if controllers.get((y, entity)) != entity or (y, entity) in by_year:
@@ -386,13 +428,17 @@ def flag_history(rows, paths, controllers, states):
 
 
 def report_areas(active, controllers):
-    for year in (START, 1899, 1900, 1920, 1938, 1950, 1960, 1970):
+    for year in (START, 1850, CLIOPATRIA["to"], CSHAPES["from"], 1899, 1900, 1920, 1938, 1950, 1960, 1970):
         area = Counter()
+        foreign = 0
         for key, p in active[year].items():
-            area[controllers[year, key]] += p["areaKm2"]
+            owner = controllers[year, key]
+            area[owner] += p["areaKm2"]
+            if owner and owner != key:
+                foreign += p["areaKm2"]
         total = area.total()
-        print(f"{year} mapped {total:,} km², UK {area['gw:200']/total:.3%}, France {area['gw:220']/total:.3%}")
-        if year in (START, 1899, 1920, 1960):
+        print(f"{year} mapped {total:,} km², foreign {foreign/total:.3%}, unknown {area[None]/total:.3%}")
+        if year <= CSHAPES["from"] or year in (1899, 1920, 1960):
             for k, size in [(k, v) for k, v in area.most_common() if k][:8]:
                 p = active[year][k]
                 name = next((n for y, n in reversed(p.get("names", [])) if y <= year), p["name"])

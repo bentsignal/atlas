@@ -70,3 +70,205 @@ Q12960723,Q362,Yugoslav theatre
 Q3118964,Q362,Italian theatre
 Q131724619,Q362,Albanian theatre
 Q714644,interstate,Italian invasion of Albania before the start of World War II
+Q26962116,exclude,Multiple Tunisian and Algerian wars. Retain the dated 1807 war
+Q5150525,exclude,Comanche Wars span distinct campaigns and long gaps
+Q233559,exclude,Centuries of Anglo-French rivalry
+Q8049168,exclude,Intermittent Yaqui campaigns across governments
+Q207318,exclude,Keep the Second Coalition and Quasi-War separately for the final years
+Q5887880,exclude,Declaration without sustained combat
+Q8543350,exclude,Separate Russo-Persian wars retained
+Q125503739,Q468293,Overlapping US and Swedish naval action against Tripoli
+Q26749,interstate,Final coalition of the French Revolutionary Wars
+Q4065191,Q26749,Overlap with the Second Coalition
+Q2737628,exclude,Intermittent campaigns. Use the dated Caucasian War from 1817
+Q2889339,exclude,Frontier campaigns across a century
+Q849680,exclude,American Indian Wars is a series
+Q382116,extrastate,Russian imperial conquest in the Caucasus from Yermolov's campaign
+Q15053704,exclude,Separate Revolutionary and Napoleonic periods
+Q997220,civil,White Lotus revolt against the Qing
+Q132132698,exclude,Barbary campaigns span successive wars
+Q1190696,Q26749,Iberian front of the Second Coalition
+Q807741,exclude,Retain the two Barbary wars separately
+Q233642,extrastate,East India Company conquest
+Q78994,interstate,Coalition wars III to VII and related campaigns with reviewed participation spells
+Q368689,civil,Serbian revolt against Ottoman rule
+Q249232,Q78994,Third Coalition
+Q3362247,Q78994,Swedish front
+Q209312,interstate,Russia and the Ottoman Empire at the Danube
+Q605977,Q78994,Fourth Coalition
+Q16931955,Q78994,Naples campaign
+Q587151,Q78994,River Plate campaigns
+Q31301,Q78994,Anglo-Ottoman front
+Q426201,Q78994,Gunboat War
+Q2441248,Q78994,Anglo-Russian fighting
+Q20949591,Q78994,Danish West Indies
+Q3153847,Q78994,Portugal campaigns
+Q3402214,Q78994,Portugal campaign
+Q1269777,Q78994,Scandinavian front
+Q152499,Q78994,Peninsular War
+Q1123201,extrastate,Spanish imperial wars. Limit parties to individual independence campaigns
+Q736268,Q78994,Finnish War
+Q3202164,exclude,Includes Brazil as well as the Spanish American campaigns
+Q107335240,Q78994,Capri
+Q39194,Q78994,Santo Domingo campaign
+Q684324,Q78994,Fifth Coalition
+Q3025322,Q78994,Portugal campaign
+Q113024,Q78994,Martinique
+Q1116646,exclude,No Anglo-Swedish combat in the nominal war
+Q76495389,Q78994,Spice Islands
+Q3403857,Q78994,Isle de France
+Q6059656,Q78994,Guadeloupe
+Q1809288,interstate,Ottoman and Egyptian expedition against the first Saudi state
+Q179250,Q78994,Russian campaign
+Q26013,interstate,US and Britain including the Chesapeake campaign
+Q1186260,Q26013,Creek fighting overlaps the War of 1812
+Q195378,extrastate,East India Company against Nepal
+Q298864,Q78994,Naples campaign of the Hundred Days
+Q16848306,Q78994,Guadeloupe
+Q243585,civil,Renewed Serbian uprising
+Q900693,exclude,Multiple Seminole wars
+Q23129421,Q382116,Eastern Caucasus campaigns
+Q617210,extrastate,Company and British forces against the Marathas
+Q28162775,extrastate,Egyptian conquest of Sudan
+Q474891,exclude,Multiple campaigns and governments
+Q880629,extrastate,British colonial frontier in Tasmania
+Q182062,civil,Greek revolt and subsequent foreign intervention
+Q5887690,civil,Royalist War including the French intervention of 1823
+Q3082702,extrastate,Independence from Portugal
+Q722051,exclude,Four separate campaigns with long gaps
+Q29122,extrastate,British conquest in Burma
+Q2248139,exclude,Retain individual Anglo-Burmese wars
+Q2045508,extrastate,Dutch colonial war in Java
+Q17633452,civil,Central American federal civil war
+Q6407091,civil,Vientiane revolt against Siam
+Q1237867,civil,Portuguese dynastic civil war
+Q5816677,interstate,Peruvian intervention in Bolivia
+Q5098735,civil,Chilean civil war between liberal and conservative forces
+Q2629782,extrastate,French invasion and war against Abdelkader. Omit later distinct campaigns
+Q462964,civil,Polish insurrection against Russia
+Q2584439,interstate,Egyptian and Ottoman armies
+Q879980,extrastate,United States against Black Hawk's band
+Q2341073,civil,Spanish government against the Carlists
+Q209297,civil,Separatist war in southern Brazil
+Q2976715,extrastate,United States against Seminoles
+Q638530,civil,Texas revolt against Mexico
+Q601811,interstate,Chile and Argentina against the Peru-Bolivian Confederation
+Q9001194,Q601811,Argentine front of the War of the Confederation
+Q2466441,Q1560445,Lower Canada campaign
+Q1560445,extrastate,British suppression of the Canadian rebellions
+Q698312,exclude,Aroostook boundary confrontation without a battle
+Q220984,exclude,Separate Opium wars
+Q989092,extrastate,British invasion of Afghanistan
+Q2672972,civil,Uruguayan factions and Argentine intervention
+Q7524776,interstate,Qing and Sikh forces
+Q117355480,interstate,Central American intervention in Nicaragua
+Q2470023,extrastate,British campaign against Māori in the Bay of Islands
+Q582584,extrastate,Company conquest of Punjab
+Q1545405,exclude,Multiple New Zealand wars
+Q6683,interstate,US against Mexico including the California campaign
+Q3025312,civil,Spanish government against the Carlists
+Q688297,civil,Swiss federal forces against the Sonderbund
+Q243590,extrastate,Second Company campaign in Punjab
+Q685683,interstate,Denmark and the Schleswig-Holstein revolt with Prussian intervention
+Q473716,civil,Hungarian revolt and Russian intervention
+Q920894,interstate,Sardinian and allied intervention against Austria
+Q20612501,extrastate,British colonial war on the Cape frontier
+Q965649,civil,Qing suppression of the Nian
+Q4513933,interstate,Ottoman expedition into Montenegro
+Q233500,extrastate,British annexation of Lower Burma
+Q254106,interstate,Ottoman and Russian war with staggered allied entry
+Q2908906,civil,Qing suppression in Guizhou
+Q5027839,interstate,Central American forces against Walker's government
+Q1230569,civil,Qing government against the Panthay
+Q129864,extrastate,Company and British troops with Nepalese support
+Q2091916,civil,Conservative and Liberal governments in Mexico
+Q10747195,exclude,Campaigns separated by years of peace. Retain Cochinchina and the Sino-French War
+Q3119117,interstate,Peruvian blockade of Ecuador
+Q1479636,civil,Federal War in Venezuela
+Q1064335,exclude,Pig War resolved without combat
+Q540978,interstate,Sardinia and France against Austria
+Q368594,extrastate,Dutch conquest in Borneo
+Q8676,civil,Union and Confederate armies
+Q16724471,interstate,Ottoman campaign against Montenegro
+Q7835391,civil,Transvaal government and rival factions
+Q1851858,extrastate,United States against Dakota
+Q3815421,extrastate,Dominican revolt against Spanish annexation
+Q473670,civil,Polish revolt against Russian rule
+Q5919478,extrastate,British invasion of the Waikato
+Q1202331,exclude,German unification spans three separate wars
+Q1248722,Q153650,Italian front of the Seven Weeks War
+Q153650,interstate,Prussia and allies against Austria and allies including the Italian front
+Q2060306,extrastate,United States against the northern Plains nations
+Q2668235,civil,Ottoman and Egyptian suppression of the Cretan revolt
+Q184637,extrastate,Spanish colonial war in Cuba
+Q3458306,extrastate,French suppression of the Algerian uprising
+Q957532,civil,Spanish government against Carlists
+Q2635052,extrastate,US Army against Modoc
+Q133799808,extrastate,Egyptian conquest of Darfur
+Q2258726,civil,Insurrection against Ottoman rule in Herzegovina
+Q4513932,interstate,Fighting before the joint campaign under Q174205
+Q430053,extrastate,United States against Lakota and allies
+Q686564,interstate,First Serbian campaign only. Second campaign joins the Russo-Turkish War
+Q3068530,civil,Federal government against Colombian conservatives
+Q1456086,extrastate,United States against Nez Perce
+Q12294927,Q174205,Second Serbian campaign
+Q3778687,Q174205,Romanian front
+Q174205,interstate,Russia and Balkan allies against the Ottoman Empire
+Q233507,extrastate,British invasion of Afghanistan
+Q7565812,exclude,Multiple wars in Southern Africa
+Q228911,extrastate,British conquest of Zululand
+Q400465,extrastate,Renewed Cuban revolt
+Q2143253,exclude,Retain the distinct Anglo-Egyptian intervention in 1882
+Q329203,extrastate,British campaign against the Transvaal
+Q31944,extrastate,Egyptian and British campaigns against the Mahdist state
+Q131455853,extrastate,First French campaign against Samori
+Q616939,extrastate,British invasion of Egypt
+Q5918797,interstate,Guatemalan invasion of El Salvador
+Q1209946,extrastate,British conquest of Upper Burma
+Q1506788,civil,Canadian government and Métis uprising
+Q481590,extrastate,German suppression of the East African revolt
+Q2092939,extrastate,First French campaign in Dahomey
+Q139375315,extrastate,Second French campaign against Samori
+Q20313080,extrastate,British campaign in Manipur
+Q2704441,civil,Congressional and presidential forces
+Q2090475,extrastate,Second French campaign in Dahomey
+Q2523337,civil,Federalist revolt in Brazil
+Q2350166,civil,Republican expeditions against Canudos
+Q701045,civil,Joseon government and Japanese troops against Donghak
+Q1514908,extrastate,Cuban rebellion against Spain
+Q133886445,extrastate,Portuguese conquest in Mozambique
+Q136955873,extrastate,Afghan conquest of Kafiristan
+Q717373,Q178687,Taiwan campaign of the First Sino-Japanese War
+Q12056729,civil,Qing suppression of the Dungan revolt
+Q170850,extrastate,British intervention in Zanzibar
+Q422082,extrastate,Spanish colonial war in the Philippines
+Q28162777,Q31944,Reconquest of Sudan
+Q139406732,extrastate,Third French campaign against Samori
+Q3966451,extrastate,British invasion of Benin
+Q17025641,extrastate,British frontier campaign
+Q930925,Q657055,Cretan fighting during the Greco-Turkish War
+Q5887712,civil,Bolivian federal war
+Q4120277,civil,Anglo-American naval intervention against Mata'afa
+Q199955,Q78994,Seventh Coalition
+Q228284,interstate,Garibaldi and Sardinian campaign against the Two Sicilies
+Q689128,extrastate,French expedition against the Haitian revolution
+Q952881,interstate,French expedition and Mexican republican resistance
+Q223933,civil,Belgian revolt and Dutch invasion
+Q133132,civil,Versailles government against the Commune
+Q385820,extrastate,French invasion of Tunisia
+Q2935371,extrastate,French and Spanish campaign against Vietnam
+Q942561,extrastate,First French expedition to Madagascar
+Q4127978,extrastate,Second French expedition to Madagascar
+Q10747202,civil,Nguyễn and Tây Sơn armies
+Q138748478,exclude,Centuries of territorial expansion
+Q8961,Q1123201,Spanish reconquest within the Colombian campaign
+Q6052195,exclude,No dated spells for Persian and Ottoman involvement against Soran
+Q55633506,exclude,Intermittent European interventions in local conflicts
+Q3042457,interstate,Platine War continued in Argentina after Uruguay's civil war
+Q2996302,exclude,Separate raids in 1866 and 1870–1871
+Q4122567,extrastate,US and Mexican campaigns against Victorio
+Q12583,interstate,US conflict with Spain in the Caribbean and Pacific
+Q135797958,civil,Brunei succession struggle
+Q134254356,civil,Liberian government against Grebo forces
+Q519546,exclude,Nauru has no separate active polygon. German disarmament ended the conflict without combat
+Q881762,civil,German naval intervention during Samoan civil war
