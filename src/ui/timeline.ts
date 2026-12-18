@@ -240,7 +240,7 @@ export function createTimeline(
     if (event.ctrlKey || event.metaKey || event.altKey) return
     const target = event.target
     if (target instanceof HTMLElement && (target.isContentEditable || target.closest('#metric-options') ||
-      (event.key === ' ' && target.matches('#metric-title')) ||
+      (event.key === ' ' && target.matches('#metric-title, #legend-toggle')) ||
       target.matches('textarea, select, input:not([type=range])'))) return
 
     switch (event.key) {

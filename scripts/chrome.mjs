@@ -5,7 +5,7 @@ import { join } from 'node:path'
 
 export const sleep = ms => new Promise(r => setTimeout(r, ms))
 
-export async function withChrome(width, height, run, { software = false, timeout } = {}) {
+export async function withChrome(width, height, run, { software = false, mobile = false, timeout } = {}) {
   const candidates = [
     process.env.CHROME_PATH,
     'C:/Program Files/Google/Chrome/Application/chrome.exe',
@@ -47,7 +47,8 @@ export async function withChrome(width, height, run, { software = false, timeout
     const send = (method, params = {}) => new Promise(r => { const id = nextId++; pending.set(id, r); ws.send(JSON.stringify({ id, method, params })) })
 
     await send('Runtime.enable')
-    await send('Emulation.setDeviceMetricsOverride', { width: +width, height: +height, deviceScaleFactor: 1, mobile: false })
+    await send('Emulation.setDeviceMetricsOverride', { width: +width, height: +height, deviceScaleFactor: mobile ? 3 : 1, mobile })
+    if (mobile) await send('Emulation.setTouchEmulationEnabled', { enabled: true })
     const work = run({ send, logs })
     if (!timeout) return await work
     await Promise.race([work, new Promise((_, reject) => {

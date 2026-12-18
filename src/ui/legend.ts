@@ -122,6 +122,15 @@ function rankedLegend(container: HTMLElement, byYear: Map<number, LegendRow[]>) 
 
 export function createLegend(metrics: MetricMeta[], select: (metric: MetricMeta) => void) {
   const panel = document.querySelector<HTMLElement>('#legend')!
+  const toggle = panel.querySelector<HTMLButtonElement>('#legend-toggle')!
+  function expand(open: boolean) {
+    panel.classList.toggle('expanded', open)
+    toggle.setAttribute('aria-expanded', String(open))
+  }
+  toggle.addEventListener('click', () => expand(!panel.classList.contains('expanded')))
+  document.addEventListener('pointerdown', event => {
+    if (panel.classList.contains('expanded') && !(event.target as Element).closest('#legend > :not(#picker)')) expand(false)
+  })
   const setTitle = createPicker(metrics, select)
   const domain = panel.querySelector<HTMLElement>('.domain')!
   const swatches = panel.querySelector<HTMLElement>('.swatches')!

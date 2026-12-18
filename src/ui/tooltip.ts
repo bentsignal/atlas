@@ -4,6 +4,7 @@ import { displayName, snapshotForYear } from '../data/borders'
 import type { BorderCollection, BorderFeatureProps, BorderSnapshot } from '../data/types'
 import type { Choropleth, MetricView } from '../map/choropleth'
 import type { Countries, CountryHit } from '../map/countries'
+import { phone } from '../map/map'
 import type { Metric } from '../metric'
 
 function historyLine({ entityFrom, entityTo, status }: BorderFeatureProps, snapshot?: BorderSnapshot) {
@@ -34,6 +35,20 @@ function chartFor(snapshot: BorderCollection, country: BorderFeatureProps, metri
 }
 
 function position(card: HTMLElement, x: number, y: number, legend: DOMRect, timeline: DOMRect) {
+  if (phone.matches) {
+    // Dock across the map from the selection. Long histories scroll inside the card.
+    const wide = innerWidth > 500
+    const left = wide && x > innerWidth / 2
+    const top = wide && !left ? legend.top + 48 : legend.bottom + 8
+    const bottom = timeline.top - 8
+    const above = !wide && y > (top + bottom) / 2
+    card.style.top = above ? `${top}px` : 'auto'
+    card.style.bottom = above ? 'auto' : `${innerHeight - bottom}px`
+    card.style.left = !wide || left ? `${timeline.left}px` : 'auto'
+    card.style.right = left ? 'auto' : `${innerWidth - timeline.right}px`
+    card.style.maxHeight = `${wide ? bottom - top : Math.max(y - top, bottom - y) - 16}px`
+    return
+  }
   const offset = 14
   const width = card.offsetWidth
   const height = card.offsetHeight
@@ -154,13 +169,20 @@ export function createTooltip(map: MapLibreMap, countries: Countries, choropleth
   }
 
   countries.onHover(country => {
+    if (phone.matches) return
     hovered = country
     countries.highlight(hovered)
     if (!pinned) update()
   })
   countries.onClick(country => {
+    if (phone.matches && pinned?.id === country?.id) country = null
     pinned = hovered = country
     countries.highlight(country)
+    update()
+  })
+  phone.addEventListener('change', () => {
+    card.removeAttribute('style')
+    hovered = pinned
     update()
   })
   window.addEventListener('keydown', event => {

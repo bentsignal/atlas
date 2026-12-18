@@ -5,8 +5,14 @@ import { basemap, type Projection } from './style'
 // Vite cannot discover MapLibre's dynamically constructed sibling worker URL.
 setWorkerUrl(workerUrl)
 
-// Keep the globe's southern edge clear of the timeline at overview zoom.
-const timelineHeight = 112
+export const phone = matchMedia('(pointer: coarse) and ((width <= 620px) or (height <= 500px))')
+
+// Include the home indicator clearance in the space reserved for the timeline.
+function timelineHeight() {
+  if (!phone.matches) return 112
+  const style = getComputedStyle(document.querySelector('#timeline')!)
+  return parseFloat(style.height) + parseFloat(style.bottom)
+}
 
 // MapLibre's globe sky is transparent beyond the atmosphere.
 function addStars(map: Map) {
@@ -40,21 +46,36 @@ export function overviewZoom(container: HTMLElement, projection: Projection): nu
   const { clientWidth, clientHeight } = container
   // Perspective foreshortens the globe more in a landscape viewport.
   const worldSize = projection === 'globe'
-    ? Math.min(clientWidth * 2.95, Math.max(clientHeight - timelineHeight, clientHeight / 2) * 3.3)
+    ? Math.min(clientWidth * 2.95, Math.max(clientHeight - timelineHeight(), clientHeight / 2) * 3.3)
     : Math.max(clientWidth, clientHeight)
   return Math.log2(worldSize / 512)
 }
 
 export function createMap(container: HTMLElement, projection: Projection): Map {
+  let overview = overviewZoom(container, projection)
   const map = new Map({
     container,
     style: basemap(projection),
     center: [14, 22],
-    zoom: overviewZoom(container, projection),
+    zoom: overview,
+    // A quick second tap dismisses the country card. Pinch still zooms.
+    doubleClickZoom: !phone.matches,
     canvasContextAttributes: { antialias: true },
     attributionControl: false,
   })
-  map.setPadding({ bottom: timelineHeight })
+  map.setPadding({ bottom: timelineHeight() })
+  // Refit on rotation, preserving any zoom the user chose.
+  function currentOverview() {
+    return overviewZoom(container, map.getProjection().type === 'globe' ? 'globe' : 'mercator')
+  }
+  map.on('projectiontransition', () => { if (phone.matches) overview = currentOverview() })
+  map.on('resize', () => {
+    if (!phone.matches) return
+    const atOverview = Math.abs(map.getZoom() - overview) < 0.01
+    overview = currentOverview()
+    map.setPadding({ bottom: timelineHeight() })
+    if (atOverview) map.setZoom(overview)
+  })
   addStars(map)
   map.addControl(new AttributionControl({
     compact: true,
@@ -62,6 +83,14 @@ export function createMap(container: HTMLElement, projection: Projection): Map {
       + '<a href="https://github.com/Seshat-Global-History-Databank/cliopatria" target="_blank" rel="noopener">Cliopatria</a> · '
       + '<a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a>',
   }), 'bottom-left')
+  const attribution = container.querySelector<HTMLDetailsElement>('.maplibregl-ctrl-attrib')!
+  function collapse() {
+    if (phone.matches && attribution.open) attribution.querySelector('summary')!.click()
+  }
+  collapse()
+  document.addEventListener('pointerdown', event => {
+    if (!attribution.contains(event.target as Node)) collapse()
+  })
   // Allow the headless screenshot script to frame a region in development.
   if (import.meta.env.DEV) Object.assign(window, { __map: map })
   return map
