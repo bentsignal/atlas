@@ -164,6 +164,71 @@ To refresh, update the `FAST_TRACK` commit, review the workbook versions,
 definitions and projection cutoffs, and update [source links](../docs/DATA_SOURCES.md#gapminder-estimates).
 Cache filenames include the commit prefix. Rerun `metrics` and `validate`.
 
+### Metric certainty
+
+Grade only stored country-years, before display rounding or tolerance lookup.
+`estimated` (2) and `uncertain` (1) contain disjoint lists of calendar years by
+ISO3. Grade 1 takes precedence. An unlisted value has no qualifying signal in
+the reviewed sources. The world series has no grade field. The validator checks
+both lists for existing values, integer years, strict ordering and overlap.
+See [source files and credits](../docs/DATA_SOURCES.md#metric-certainty-sources).
+
+- **Life expectancy.** The [historical input](https://www.gapminder.org/data/documentation/gd004/)
+  is Gapminder v7 through 1949. Join its `Data & meta data` by name and year,
+  using `V7_CODES` for renamed countries. Both source quality classes labelled
+  “guesstimate” (3 and 4) get grade 1. This includes automatic interpolations
+  explicitly placed in class 4 by the authors. For direct yearly or trend
+  data, mark grade 2 only where the 1851–1949 adjustment towards IHME changes
+  the v7 value by more than half a hundredth of a year, the Fast Track rounding
+  margin. Leave modern IHME and UN values ungraded.
+- **Child mortality.** In v7's `Data & sources by observation`, mark the two
+  models based on life expectancy or infant mortality as grade 2 only through
+  1949 and only if the v12 rate matches within half a hundredth per thousand.
+  Country-specific switches to UN data prevent carrying tags across mismatches.
+  The v12 `ABOUT` sheet describes extending the series with expected UN changes
+  after 2019, so 2020–2021 get grade 2. Leave direct rates and unidentified
+  historical fills ungraded.
+- **Extreme poverty ($2.15).** [Income Mountains](https://www.gapminder.org/data/documentation/income-mountains-dataset/)
+  estimates curves outside PovcalNet coverage. The Gapminder input starts
+  in 1981. Earlier years get grade 2. The v1 release has no country-year
+  flag separating survey curves from later fills, and the available input
+  archive postdates v1. The $3 series uses its own survey rule below.
+- **GDP per capita.** Through 1940 check the v32 series against the HIST
+  workbook's `output` after allowing for a constant PPP conversion. Preserve
+  `MAD_raw` benchmarks. Mark matching `manual_estimates` and gaps filled by
+  `MADetxrap` (interpolated Maddison series extended using historical growth)
+  as grade 2. The [v32 method](https://www.gapminder.org/data/documentation/gd001/)
+  blends the historical and modern series over 1940–2010. Mark the interior
+  years 1941–2009 as grade 2. Leave other historical inputs and later
+  source substitutions ungraded where the method gives no specific flag.
+- **Undernourishment.** Match FAOSTAT SDG item 24000, element 6121 to OWID
+  by numeric country code, year and value. Grade 2 requires a note identifying
+  projected inputs. FAO's `<2.5` bound (stored as 2.5 by OWID) stays
+  ungraded: it lies at the best end of the color domain, so the color is
+  exact. FAO's general model flag and three-year averaging are common
+  to the indicator.
+- **Literacy.** OWID's 1950 country values are UNESCO mid-century range
+  midpoints (grade 2). For contemporary OWID and WDI rows, match UIS by ISO3,
+  year and value to 0.01 percentage points. Mark `UIS_EST`, `NAT_EST` and
+  explicit estimate source notes as grade 2. Other historical differences in
+  age or definition alone give no grade.
+- **Democracy.** The [review table](chronoglobe_pipeline/democracy_imputed.csv)
+  gives grade 2 to scores inherited from another polity. To refresh, filter
+  OWID's V-Dem garden `metadata.parquet` to `regime_imputed = true`, map
+  country names through the Grapher CSV and group consecutive years by ISO3
+  and `regime_imputed_country`. This preserves gaps and excludes overlaps with
+  original V-Dem records. Only existing scores receive a grade.
+  Join v16 high, central and low indicators by entity and year and verify the
+  central score. The [V-Dem intervals](https://www.v-dem.net/documents/71/methodology_v16.pdf)
+  capture 68% posterior probability. For the 28,997 included country-years
+  the median width is 0.034 and the 95th percentile is 0.122. Grade 1 flags
+  the widest tail, strictly above 0.122 at source precision (0.001), leaving
+  ties together. This cutoff is a Chronoglobe choice. Recheck the distribution
+  and imputation table together on a version change.
+- **Happiness.** Gallup survey responses are averaged over a three-year
+  window ending in the displayed year. OWID provides no country-year flag
+  for a modeled replacement. Leave these survey averages ungraded.
+
 ### Long-run GDP per capita
 
 The [Maddison Project Database 2023](https://doi.org/10.34894/INZBF2) supplies
@@ -176,8 +241,16 @@ leaves 166 ISO3 codes. Use only `World GDP pc` from `Regional data` for the worl
 series, which has 21 values starting in 1820. Preserve source precision and
 round to whole dollars for display.
 
-Early estimates are uncertain, and territorial definitions vary. The release
-has no per-value estimate flag, so omit `estimated`. A ±25-year tolerance lets
+The [2023 update](https://doi.org/10.1111/joes.12618) describes both direct
+benchmarks and indirect models before 1820. Use the workbook's `Sources` and
+the paper's discussion of new estimates to identify grade 2 series. Through
+1799 these include Spain from 1270, France from 1276, Poland from 1409,
+Mexico from 1550 and Peru from 1600. Wu's model covers China in 1952–2008.
+Krantz explicitly calls the Swedish series tentative, so mark 1300–1559 as
+grade 1. Another Swedish source begins in 1560. Leave other benchmarks ungraded
+where no source-specific signal was identified. Territorial definitions vary.
+
+A ±25-year tolerance lets
 nearby years show a dated benchmark while leaving 49 years uncovered between
 isolated benchmarks a century apart. This also applies to later gaps and the
 world series. The fixed logarithmic range of 400–60,000 gives equal color
@@ -242,7 +315,7 @@ To refresh, replace `data/raw/wdi-SE.ADT.LITR.ZS.zip` and the OWID CSV and
 metadata together. The reviewed WDI data CSV has SHA-256
 `889a249445e143fc84c4630a4e1aab4f867b10dc67e6997d0e38dded6b69accc`.
 Compare new country-years with UIS footnotes and WDI's `footnote=y` API.
-Update `LITERACY_EXCLUSIONS`, `LITERACY_ESTIMATES` and the table above.
+Refresh `uis-LR.AG15T99.json` too. Update `LITERACY_EXCLUSIONS` and the table above.
 
 ## Conflicts
 

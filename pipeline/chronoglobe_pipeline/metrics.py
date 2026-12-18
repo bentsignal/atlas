@@ -6,6 +6,7 @@ from contextlib import closing
 from dataclasses import dataclass
 from functools import cache
 from io import TextIOWrapper
+from math import isclose
 from pathlib import Path
 from typing import Literal
 from zipfile import ZipFile
@@ -17,6 +18,7 @@ from .files import ISO3, OUTPUT, download, write_json
 QUERY = "?v=1&csvType=full&useColumnShortNames=true"
 FAST_TRACK = "1f82fd693b2cf3cdba4e55c1a3770350d01b6c30"
 WDI_LITERACY = "SE.ADT.LITR.ZS"
+Grades = dict[tuple[str, int], int]
 
 # Reviewed against UIS LR.AG15T99 footnotes, November 2026. See README for exceptions.
 LITERACY_EXCLUSIONS = {
@@ -24,9 +26,13 @@ LITERACY_EXCLUSIONS = {
     ("HUN", 2001), ("HUN", 2022), ("ZAF", 2022),  # Schooling proxies
     ("KIR", 2010), ("PAK", 2025), ("SLE", 2025),  # Restricted language or reading only
 }
-LITERACY_ESTIMATES = {
-    ("ARG", 2025), ("CRI", 2025), ("ETH", 2024), ("IRQ", 2025),
-    ("MWI", 2024), ("RWA", 2025), ("TUV", 2019),
+# Names in the v7 mortality workbooks that differ from Fast Track.
+V7_CODES = {
+    "Central African Rep.": "CAF", "Czech Rep.": "CZE", "Dominican Rep.": "DOM",
+    "Korea, Dem. Rep.": "PRK", "Korea, Rep.": "KOR", "Kyrgyzstan": "KGZ", "Laos": "LAO",
+    "Macedonia, FYR": "MKD", "Saint Lucia": "LCA", "Saint Vincent and the Grenadines": "VCT",
+    "Swaziland": "SWZ", "United Arab Emirates": "ARE", "United Kingdom": "GBR",
+    "United States": "USA", "West Bank and Gaza": "PSE", "Yemen, Rep.": "YEM",
 }
 
 
@@ -218,7 +224,7 @@ METRICS = [
 ]
 
 
-def observations_for(slug: str, column: str, start_year: int | None, decimals: int) -> dict:
+def observations_for(slug: str, column: str, start_year: int | None, decimals: int | None = None) -> dict:
     csv_path = download(f"https://ourworldindata.org/grapher/{slug}.csv" + QUERY, slug + ".csv")
     observations: dict[str, dict[int, float]] = defaultdict(dict)
     with csv_path.open(encoding="utf-8-sig", newline="") as file:
@@ -230,14 +236,14 @@ def observations_for(slug: str, column: str, start_year: int | None, decimals: i
                 continue
             year = int(row["year"])
             if (start_year is None or year >= start_year) and row[column]:
-                observations[code][year] = round(float(row[column]), decimals)
+                value = float(row[column])
+                observations[code][year] = value if decimals is None else round(value, decimals)
     return observations
 
 
-def fill_literacy(metric: Metric, observations: dict[str, dict[int, float]]) -> dict[str, set[int]]:
+def fill_literacy(metric: Metric, observations: dict[str, dict[int, float]]) -> None:
     url = f"https://api.worldbank.org/v2/en/indicator/{WDI_LITERACY}?downloadformat=csv"
     path = download(url, f"wdi-{WDI_LITERACY}.zip")
-    estimated: dict[str, set[int]] = defaultdict(set)
     added = 0
     with ZipFile(path) as archive:
         def table(prefix: str) -> TextIOWrapper:
@@ -265,12 +271,60 @@ def fill_literacy(metric: Metric, observations: dict[str, dict[int, float]]) -> 
                     series = observations.setdefault(code, {})
                     if year in series:
                         continue
-                    series[year] = round(float(value), metric.decimals)
-                    if (code, year) in LITERACY_ESTIMATES:
-                        estimated[code].add(year)
+                    series[year] = float(value)
                     added += 1
     print(f"literacy: filled {added} country-years from WDI")
-    return estimated
+
+
+def literacy_grades(observations: dict) -> Grades:
+    # OWID converts UNESCO's mid-century ranges to single points.
+    grades = {(code, 1950): 2 for code, series in observations.items() if 1950 in series}
+    path = download("https://api.uis.unesco.org/api/public/data/indicators?"
+                    "indicator=LR.AG15T99&footnotes=true&indicatorMetadata=true", "uis-LR.AG15T99.json")
+    for row in json.loads(path.read_bytes())["records"]:
+        code, year = row["geoUnit"], row["year"]
+        value = observations.get(code, {}).get(year)
+        # UIS exports float32 values. Compare at the source's hundredth of a percent.
+        if row["value"] is None or value is None or round(value, 2) != round(row["value"], 2):
+            continue
+        if row["qualifier"] in ("UIS_EST", "NAT_EST") or any(
+            note["type"] == "Source" and "estimat" in note["value"].lower()
+            for note in row["footnotes"] or []
+        ):
+            grades[code, year] = 2
+    return grades
+
+
+def democracy_grades(observations: dict) -> Grades:
+    grades: Grades = {}
+    with Path(__file__).with_name("democracy_imputed.csv").open(encoding="utf-8", newline="") as file:
+        for row in csv.DictReader(file):
+            code = row["iso3"]
+            for year in range(int(row["from"]), int(row["to"]) + 1):
+                if year in observations.get(code, {}):
+                    grades[code, year] = 2
+
+    # Join by OWID entity and year, never by row position across indicator files.
+    def indicator(number: int, variant: str) -> dict:
+        url = f"https://api.ourworldindata.org/v1/indicators/{number}"
+        meta = json.loads(download(url + ".metadata.json", f"owid-{number}.json").read_bytes())
+        if meta["datasetVersion"] != "2026-03-17" or meta["shortName"] != f"electdem_vdem__estimate_{variant}":
+            raise ValueError(f"Unexpected V-Dem indicator {number}")
+        codes = {e["id"]: e.get("code") for e in meta["dimensions"]["entities"]["values"]}
+        data = json.loads(download(url + ".data.json", f"owid-{number}.data.json").read_bytes())
+        return {("XKX" if codes[e] == "OWID_KOS" else codes[e], year): value
+                for e, year, value in zip(data["entities"], data["years"], data["values"], strict=True)}
+
+    high, best, low = indicator(1209752, "high"), indicator(1209753, "best"), indicator(1209754, "low")
+    for code, series in observations.items():
+        for year, value in series.items():
+            key = code, year
+            if best[key] != value or low[key] > high[key]:
+                raise ValueError(f"V-Dem series mismatch for {key}")
+            # Strictly above the v16 95th percentile. Source precision is 0.001.
+            if round(high[key] - low[key], 3) > 0.122:
+                grades[key] = 1
+    return grades
 
 
 def fast_track_file(path: str) -> Path:
@@ -278,19 +332,115 @@ def fast_track_file(path: str) -> Path:
     return download(url, f"gapminder-{FAST_TRACK[:12]}-{Path(path).name}")
 
 
-@cache
-def gapminder_codes() -> dict[str, str]:
+def country_rows() -> Iterator[dict[str, str]]:
     path = fast_track_file("ddf--entities--geo--country.csv")
     with path.open(encoding="utf-8-sig", newline="") as file:
-        codes = {row["country"]: row["iso3166_1_alpha3"] for row in csv.DictReader(file)}
+        yield from csv.DictReader(file)
+
+
+def undernourishment_grades(observations: dict) -> Grades:
+    path = download("https://bulks-faostat.fao.org/production/SDG_BulkDownloads_E_All_Data_(Normalized).zip",
+                    "fao-sdg.zip")
+    codes = {r["iso3166_1_numeric"].zfill(3): r["iso3166_1_alpha3"]
+             for r in country_rows() if r["iso3166_1_numeric"]}
+    grades: Grades = {}
+    with ZipFile(path) as archive, archive.open("SDG_BulkDownloads_E_All_Data_(Normalized).csv") as raw:
+        for row in csv.DictReader(TextIOWrapper(raw, encoding="utf-8-sig", newline="")):
+            if row["Item Code"] != "24000" or row["Element Code"] != "6121" or not row["Value"]:
+                continue
+            code, year = codes.get(row["Area Code (M49)"].lstrip("'")), int(row["Year"])
+            if not code or observations.get(code, {}).get(year) != float(row["Value"].lstrip("<")):
+                continue
+            # "<2.5" is a bound at the best end of the color domain, so the
+            # color is exact. Leave it ungraded.
+            if "based on projected values" in row["Note"]:
+                grades[code, year] = 2
+    return grades
+
+
+@cache
+def gapminder_codes() -> dict[str, str]:
+    codes = {row["country"]: row["iso3166_1_alpha3"] for row in country_rows()}
     codes["kos"] = "XKX"  # Same convention as OWID_KOS in observations_for.
     return codes
 
 
-def gapminder_series(metric: Metric, source: Gapminder) -> tuple[dict, dict]:
+def mortality_grades(life: bool, published: dict) -> Grades:
+    number = "004" if life else "005"
+    path = download(f"https://www.gapminder.org/documentation/documentation/gapdata{number}%20v7.xlsx",
+                    f"gapdata{number}-v7.xlsx")
+    codes = {r["name"]: gapminder_codes()[r["country"]] for r in country_rows()} | V7_CODES
+    grades: Grades = {}
+    with closing(load_workbook(path, read_only=True, data_only=True)) as workbook:
+        sheet = workbook["Data & meta data" if life else "Data & sources by observation"]
+        for row in sheet.iter_rows(min_row=2, max_col=5, values_only=True):
+            name, year = row[:2]
+            key = codes.get(name), year
+            if key not in published or year >= 1950:
+                continue
+            # Fast Track rounds both series to 0.01 before the app's unit conversion.
+            if life:
+                value, quality = row[3:5]
+                if value is None:
+                    continue
+                # v15 blends the v7 history towards IHME. A v7 guess remains a guess.
+                if quality in ("3. Yearly, guesstimate", "4. Trend, guesstimate"):
+                    grades[key] = 1
+                elif year > 1850 and not isclose(value, published[key], abs_tol=0.005001):
+                    grades[key] = 2
+            else:
+                value, source = row[2:4]
+                # v12 switches to UN data at different dates. Only transfer matching models.
+                if (source in ("Model based on Life Expectancy", "Gap model based on IMR.")
+                        and value is not None and isclose(value, published[key], abs_tol=0.005001)):
+                    grades[key] = 2
+    if not life:
+        grades.update({key: 2 for key in published if key[1] > 2019})
+    return grades
+
+
+def gapminder_gdp_grades(published: dict) -> Grades:
+    path = download("https://docs.google.com/spreadsheets/d/1Pf5oYIrmDDD3lkTiR_cEE-3950l2BbsIYkiDh5ioNS8/"
+                    "export?format=xlsx", "gdp-hist.xlsx")
+    # Between the endpoints, v32 blends historical and rewound modern income.
+    grades = {key: 2 for key in published if 1940 < key[1] < 2010}
+    with closing(load_workbook(path, read_only=True, data_only=True)) as workbook:
+        codes = gapminder_codes()
+
+        def historical(sheet: str, header: int, geo: int) -> dict:
+            rows = workbook[sheet].iter_rows(min_row=header, values_only=True)
+            columns = next(rows)
+            years = range(1800, 1941)
+            start = geo + 2
+            if columns[geo] != "geo" or columns[start:start + len(years)] != tuple(years):
+                raise ValueError(f"Unexpected historical GDP layout in {sheet}")
+            return {(codes[row[geo]], year): value
+                    for row in rows if len(row) > geo and row[geo] in codes
+                    for year, value in zip(years, row[start:]) if value is not None}
+
+        output = historical("output", 3, 1)
+        raw = historical("MAD_raw", 2, 0)
+        extended = historical("MADetxrap", 3, 8)
+        manual = historical("manual_estimates", 3, 8)
+    for key, value in output.items():
+        if key not in published:
+            continue
+        # The PPP conversion changes levels by a constant factor through 1940.
+        base = key[0], 1800
+        if not isclose(published[key] / value, published[base] / output[base], rel_tol=1e-7):
+            raise ValueError(f"Historical GDP series mismatch for {key}")
+        if raw.get(key) == value:
+            continue
+        if manual.get(key) == value or (key not in raw and isclose(extended.get(key, 0), value, rel_tol=1e-8)):
+            grades[key] = 2
+    return grades
+
+
+def gapminder_series(metric: Metric, source: Gapminder) -> tuple[dict, dict, Grades]:
     codes = gapminder_codes()
     unmapped = set()
     countries: dict[str, dict[int, float]] = defaultdict(dict)
+    published = {}
     world: dict[int, float] = {}
     for folder, dimension in (("countries_etc", "country"), ("global_regions", "global")):
         path = fast_track_file(f"{folder}_datapoints/ddf--datapoints--{metric.column}--by--{dimension}--time.csv")
@@ -301,8 +451,6 @@ def gapminder_series(metric: Metric, source: Gapminder) -> tuple[dict, dict]:
                     continue
                 geo = row[dimension]
                 value = float(row[metric.column])
-                if source.per_thousand:
-                    value /= 10  # Per 1,000 live births to percent, including the world series.
                 if dimension == "global":
                     if geo != "world":
                         continue
@@ -315,12 +463,38 @@ def gapminder_series(metric: Metric, source: Gapminder) -> tuple[dict, dict]:
                     # Exclude a suspect run of 32 consecutive zeros, preserving isolated zeros.
                     if metric.id == "child-mortality" and code == "MCO" and 1950 <= year <= 1981 and value == 0:
                         continue
+                    published[code, year] = value
                     series = countries[code]
+                if source.per_thousand:
+                    value /= 10  # Per 1,000 live births to percent, including the world series.
                 if year in series:
                     raise ValueError(f"Duplicate {metric.id} for {geo} in {year}")
                 series[year] = round(value, metric.decimals)
     print(f"{metric.id} unmapped Gapminder codes: {sorted(unmapped)}")
-    return countries, world
+    if metric.id in ("life-expectancy", "child-mortality"):
+        grades = mortality_grades(metric.id == "life-expectancy", published)
+    elif metric.id == "gdp-per-capita":
+        grades = gapminder_gdp_grades(published)
+    elif metric.id == "extreme-poverty":
+        # Income Mountains reconstructs distributions before PovcalNet coverage.
+        grades = {key: 2 for key in published if key[1] < 1981}
+    else:
+        grades = {}
+    return countries, world, grades
+
+
+def maddison_grades(observations: dict) -> Grades:
+    # MPD 2023 Sources sheet and Bolt & van Zanden (2024), section on new estimates.
+    # Restrict indirect reconstructions to the periods identified in both sources.
+    models = {
+        "ESP": (1270, 1799), "FRA": (1276, 1799), "POL": (1409, 1799),
+        "MEX": (1550, 1799), "PER": (1600, 1799), "CHN": (1952, 2008),
+    }
+    grades = {(code, year): 2 for code, (start, end) in models.items()
+              for year in observations[code] if start <= year <= end}
+    # Krantz calls this reconstruction tentative. 1560 also starts another source.
+    grades.update({("SWE", year): 1 for year in observations["SWE"] if 1300 <= year < 1560})
+    return grades
 
 
 def maddison_series(metric: Metric, source: Maddison) -> tuple[dict, dict]:
@@ -369,7 +543,7 @@ def pip_rows(source: Pip, endpoint: str, option: str) -> Iterator[dict[str, str]
                 yield row
 
 
-def pip_series(metric: Metric, source: Pip) -> tuple[dict, dict, dict]:
+def pip_series(metric: Metric, source: Pip) -> tuple[dict, dict, Grades]:
     # The lineup omits survey_year and can project even in a survey's reporting
     # year when fieldwork spans two years. Keep the direct survey in that case.
     surveys = {}
@@ -381,7 +555,7 @@ def pip_series(metric: Metric, source: Pip) -> tuple[dict, dict, dict]:
             surveys[key] = float(row[metric.column])
 
     countries: dict[str, dict[int, float]] = defaultdict(dict)
-    estimated: dict[str, set[int]] = defaultdict(set)
+    grades: Grades = {}
     subnational = set()
     for row in pip_rows(source, "pip", "fill_gaps=true"):
         code, year = row["country_code"], int(row["reporting_year"])
@@ -398,7 +572,7 @@ def pip_series(metric: Metric, source: Pip) -> tuple[dict, dict, dict]:
             if row["estimate_type"] not in ("projection", "nowcast") or row["estimation_type"] == "survey":
                 raise ValueError(f"Missing PIP survey for {code} in {year}")
             value = float(row[metric.column])
-            estimated[code].add(year)
+            grades[code, year] = 2
         countries[code][year] = round(100 * value, metric.decimals)
     print(f"{metric.id} PIP subnational only: {sorted(subnational - countries.keys())}")
 
@@ -409,13 +583,13 @@ def pip_series(metric: Metric, source: Pip) -> tuple[dict, dict, dict]:
             world[year] = round(100 * float(row[metric.column]), metric.decimals)
     if not world:
         raise ValueError("Missing PIP world aggregate")
-    return countries, world, estimated
+    return countries, world, grades
 
 
 def build_metric(metric: Metric) -> dict:
-    estimated = {}
+    grades: Grades = {}
     if isinstance(metric.source, Gapminder):
-        observations, world = gapminder_series(metric, metric.source)
+        observations, world, grades = gapminder_series(metric, metric.source)
         description = metric.source.description
         source = {
             "name": "Gapminder",
@@ -425,6 +599,7 @@ def build_metric(metric: Metric) -> dict:
         }
     elif isinstance(metric.source, Maddison):
         observations, world = maddison_series(metric, metric.source)
+        grades = maddison_grades(observations)
         description = ("Real GDP per capita in constant 2011 international dollars. "
                        "Early estimates are sparse and uncertain. Territorial definitions vary.")
         source = {
@@ -437,7 +612,7 @@ def build_metric(metric: Metric) -> dict:
         }
     elif isinstance(metric.source, Pip):
         pip = metric.source
-        observations, world, estimated = pip_series(metric, pip)
+        observations, world, grades = pip_series(metric, pip)
         description = (f"Share living below ${pip.poverty_line}/day ({pip.ppp_version} PPP). "
                        "National surveys and World Bank estimates, including nowcasts.")
         source = {
@@ -450,7 +625,7 @@ def build_metric(metric: Metric) -> dict:
     else:
         slug = metric.source
         url = f"https://ourworldindata.org/grapher/{slug}"
-        observations = observations_for(slug, metric.column, metric.start_year, metric.decimals)
+        observations = observations_for(slug, metric.column, metric.start_year)
         # The 1950 Netherlands Antilles literacy estimate has no single modern ISO3.
         observations.pop("ANT", None)
         world = observations.pop("OWID_WRL", {})
@@ -464,15 +639,23 @@ def build_metric(metric: Metric) -> dict:
             "citation": metadata["chart"]["citation"],
         }
         if metric.id == "democracy":
+            grades = democracy_grades(observations)
             source["license"] = "CC BY-SA 4.0"
             source["citation"] = "Coppedge et al. (2026), V-Dem v16, via Our World in Data."
-        if metric.id == "literacy":
-            estimated = fill_literacy(metric, observations)
+        elif metric.id == "undernourishment":
+            grades = undernourishment_grades(observations)
+        elif metric.id == "literacy":
+            fill_literacy(metric, observations)
+            grades = literacy_grades(observations)
             source["name"] = "Our World in Data and World Bank"
             source["citation"] += (
                 " via Our World in Data. Gaps filled from World Bank, World Development Indicators "
                 f"({WDI_LITERACY}), UNESCO Institute for Statistics (2026)."
             )
+        # Grade against provider precision before rounding for display.
+        for series in [world, *observations.values()]:
+            for year, value in series.items():
+                series[year] = round(value, metric.decimals)
     # Sparse releases remain available on the timeline even when we open on an earlier year.
     counts = defaultdict(int)
     for series in observations.values():
@@ -496,11 +679,9 @@ def build_metric(metric: Metric) -> dict:
         "world": [world.get(year) for year in years],
         "values": values,
     }
-    if estimated:
-        data["estimated"] = {
-            code: sorted(year for year in flagged if year in years)
-            for code, flagged in sorted(estimated.items())
-        }
+    fields_by_grade = {2: "estimated", 1: "uncertain"}
+    for (code, year), grade in sorted(grades.items()):
+        data.setdefault(fields_by_grade[grade], {}).setdefault(code, []).append(year)
     write_json(OUTPUT / "metrics" / filename, data)
     return {
         **fields,

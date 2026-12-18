@@ -123,19 +123,22 @@ def check_versions(snapshot: dict, features: list[dict]) -> None:
         print(f"{len(changes)} border configurations, year (count): {', '.join(changes)}")
 
 
-def validate_estimated(data: dict) -> None:
-    estimated = data.get("estimated", {})
-    if not isinstance(estimated, dict):
-        raise ValueError(f"Invalid estimated field for {data['id']}")
-    for code, years in estimated.items():
-        if code not in data["values"] or not isinstance(years, list):
-            raise ValueError(f"Invalid estimated series for {data['id']} / {code}")
-        previous = data["startYear"] - 1
-        for year in years:
-            if (type(year) is not int or not previous < year <= data["endYear"]
-                    or data["values"][code][year - data["startYear"]] is None):
-                raise ValueError(f"Invalid estimated year for {data['id']} / {code}: {year}")
-            previous = year
+def validate_metric_grades(data: dict) -> None:
+    for field in ("estimated", "uncertain"):
+        flags = data.get(field, {})
+        if not isinstance(flags, dict):
+            raise ValueError(f"Invalid {field} field for {data['id']}")
+        for code, years in flags.items():
+            if code not in data["values"] or not isinstance(years, list):
+                raise ValueError(f"Invalid {field} series for {data['id']} / {code}")
+            previous = data["startYear"] - 1
+            for year in years:
+                if (type(year) is not int or not previous < year <= data["endYear"]
+                        or data["values"][code][year - data["startYear"]] is None):
+                    raise ValueError(f"Invalid {field} year for {data['id']} / {code}: {year}")
+                previous = year
+            if field == "uncertain" and set(years).intersection(data.get("estimated", {}).get(code, [])):
+                raise ValueError(f"Overlapping metric grades for {data['id']} / {code}")
 
 
 def validate() -> None:
@@ -224,7 +227,7 @@ def validate() -> None:
         opening = max(year for year, n in enumerate(counts, data["startYear"]) if n >= peak / 4)
         if entry.get("defaultYear", entry["endYear"]) != opening:
             raise ValueError(f"Invalid defaultYear for {entry['id']}")
-        validate_estimated(data)
+        validate_metric_grades(data)
         print(f"Validated {entry['id']}: {len(data['values'])} countries, {length} years")
 
 
