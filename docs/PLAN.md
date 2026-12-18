@@ -49,4 +49,5 @@ timeline with non-linear scale (more room for recent centuries).
 - [x] Sovereignty view — controller per territory and year, ranked legend with flags
 - [x] Feedback round 2 — place ruler history, tooltip source line, estimate flags, PIP lineup poverty, WDI literacy
 - [x] M4 — 1000 CE–present: Cliopatria 1000–1885, CShapes 1886–2019, sovereignty 1000+, wars 1800+,
-  Maddison long-run GDP, piecewise timeline and chart scale. Open: wars before 1800, sparse metrics before 1800
+  Maddison long-run GDP, piecewise timeline and chart scale. Open: sparse metrics before 1800
+- [x] Certainty grades (estimate/uncertain hatching) for metrics and wars; wars from Wikidata and reviewed Wikipedia facts back to 1000. Open: 111 checklist wars still unresolved (see pipeline/wikidata-review.md)

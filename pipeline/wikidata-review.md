@@ -1,10 +1,61 @@
 # Wikidata conflict review · 18 December 2026
 
-Local review copy. The [published data](../public/data/conflicts.json) uses Wikidata through 1945 and UCDP from 1946. The COW comparison used a separate temporary build. Only counts are shown for that build. Do not publish the local comparison without permission.
+Local review copy. The [published data](../public/data/conflicts.json) uses Wikidata through 1945, with reviewed English Wikipedia facts before 1800, and UCDP from 1946. The COW comparison used a separate temporary build. Only counts are shown for that build. Do not publish the local comparison without permission.
 
 [Extension to 1000](#extension-to-1000) · [Min cross-check](#min-cross-check) · [Included wars](#included-wars) · [Annual checks](#annual-checks) · [Supplemental participants](#supplemental-participants) · [Exclusions](#exclusions) · [Participant drops](#participant-drops)
 
+## Early war coverage audit
+
+The [checklist](chronoglobe_pipeline/wikidata_checklist.csv) has 429 war or series entries and 17 additional rows for folded components. Against commit `78e830e`, 151 entries were present directly or through another war, 167 gained mapped participation and 111 remain unselected as distinct wars. Of the 167, 160 were missing and seven had partial coverage through other campaigns. Every fix adds at least one conflict, polygon and year combination. A fix can cover only one side or part of a war. A missing umbrella can have several mapped campaigns.
+
+### Scope and review
+
+1. Check the English Wikipedia lists for [1000–1499](https://en.wikipedia.org/w/index.php?oldid=1392106136) and [1500–1799](https://en.wikipedia.org/w/index.php?oldid=1382955639). Screen linked names, aliases and belligerents against the largest historical keys. Include all 33 entries overlapping the period on the [death-toll list](https://en.wikipedia.org/w/index.php?oldid=1390831904). These exceed 10,000 reported deaths. The counts are a selection aid only. No early candidate in the cached Wikidata selection has P1120 at that threshold.
+2. Rank `entity ?? id` by its maximum `areaKm2` over 1000–1799 in `cliopatria-early.geojson`. Use the largest 30 across the period, counting each key once. Check direct P710 matches against the active state mapping in each year too. These checks yield 279 chronology entries and 96 additional P710 entries. Another 21 campaign checks cover regional examples and gaps in the large series. The lists overlap, so each war has one checklist origin. Individual battles and sieges are outside the general screen, with a few reviewed operations to represent distinct campaigns. Inconsistent names, redirects, unlinked parties and incomplete lists limit recall.
+3. Match the war QID through the article sitelink. Use the original candidate, exclusions and parent assignments to identify the cause. Of the repairs, 66 had no P710, 45 lacked two mapped states, 44 lacked a start or end, seven fell outside the class filter, four were series and one had an explicit exclusion. The 111 outstanding items include 24 with missing dates, 22 review exclusions, 19 without P710, 18 series, 13 without two mapped parties, ten without a distinct identified war QID, three outside the class filter and two without an English sitelink. The note records the reason for withholding or restricting each claim.
+4. Use the [state table](chronoglobe_pipeline/wikidata_states.csv) and [decisions](chronoglobe_pipeline/wikidata_wars.csv) first. The [curated table](chronoglobe_pipeline/wikidata_curated.csv) supplies 342 intervals for 128 wars. The article URLs identify the date and belligerent sources. See [selection and grading](README.md#reviewing-missing-early-wars). The checklist dates describe the reviewed item, sometimes clipped to the candidate range. Individual campaign intervals and polygon lifetimes determine what appears.
+
+The 30 keys in rank order, omitting the `hb:` prefix, are
+`mongol-empire`, `russia`, `yuan-china`, `china`, `spanish-overseas-territories`,
+`portuguese-overseas-territories`, `ming-china`, `timurid-empire`, `northern-yuan`, `golden-horde`,
+`khanate-of-sibir`, `ottoman-empire`, `great-seljuk-empire`, `khwarazm`, `four-oirats`,
+`ilkhanate`, `mughal-empire`, `dzungar-khanate`, `afsharid-persia`, `kimek-kipchak-confederation`,
+`ghaznavid-empire`, `safavid-dynasty`, `song`, `khalkha-mongols`, `kazakh-khanate`,
+`tumed`, `qara-khitai`, `white-horde`, `later-jin-dynasty` and `chagatai-khanate`.
+This ranks map units. It can count a successor separately or combine unrelated overseas possessions. Spanish and Portuguese imperial participation uses the reviewed metropole keys.
+
+### Comparison with the baseline
+
+Run `uv run python compare_wars.py path/to/baseline.json` from `pipeline` with a copy of `public/data/conflicts.json` from `78e830e`. The [comparison](compare_wars.py) uses the same Wikidata cache as the build. Run `uv run python -m unittest test_wikidata` for the offline validation and grading checks.
+
+The build covers 451 wars and 723 of 800 years before 1800. The first year is 1000. The 7,714 participation-years include 292 uncertain (3.8%), 5,126 estimates (66.5%) and 2,296 documented (29.8%). The 1,643 additions include 229 uncertain (13.9%), 1,029 estimates (62.6%) and 385 documented (23.4%). Another 111 existing estimates gained dated evidence. The map gains 1,139 previously unrecorded polygon-years.
+
+Each addition counts one war, mapped polygon and year. Assign the whole war to one principal theater, including participating states based elsewhere. These are additions before subtracting corrections. The bins use calendar hundreds.
+
+| Years | Europe | East Asia | West Asia | South Asia | Southeast Asia | Central Asia | Africa | Americas | Added |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 1000–1099 | 5 | 0 | 3 | 5 | 0 | 0 | 0 | 0 | 13 |
+| 1100–1199 | 0 | 45 | 41 | 0 | 0 | 0 | 0 | 0 | 86 |
+| 1200–1299 | 37 | 164 | 43 | 0 | 26 | 0 | 18 | 0 | 288 |
+| 1300–1399 | 20 | 35 | 21 | 12 | 4 | 0 | 0 | 0 | 92 |
+| 1400–1499 | 49 | 12 | 12 | 2 | 21 | 2 | 0 | 7 | 105 |
+| 1500–1599 | 175 | 24 | 36 | 34 | 27 | 10 | 19 | 14 | 339 |
+| 1600–1699 | 196 | 130 | 27 | 54 | 28 | 28 | 1 | 8 | 472 |
+| 1700–1799 | 129 | 8 | 25 | 32 | 15 | 17 | 15 | 7 | 248 |
+| Total | 611 | 418 | 208 | 139 | 121 | 57 | 53 | 36 | 1,643 |
+
+Resolve indices to names and use the new parent in overlapping years before comparing the early records. Eight former rows merge when phases share a parent and polygon. Restrict Spain in the Irish Nine Years’ War to the [Kinsale expedition](https://en.wikipedia.org/wiki/Siege_of_Kinsale), removing nine inferred years. The net gain over 6,088 records is 1,626. For 1800–2024 compare the multiset of year, polygon, full conflict metadata including name and both endpoints, level and grade. All 6,031 entries and both continuity maps match exactly.
+
+### Checks and limits
+
+- [Ming–Qing transition](https://en.wikipedia.org/wiki/Transition_from_Ming_to_Qing) has a circa date. In 1640 Ming also appears in the [peasant rebellions](https://en.wikipedia.org/wiki/Late_Ming_peasant_rebellions). The Later Jin polygon represents the Qing court from 1636 until Cliopatria switches keys in 1645. The [Imjin War](https://en.wikipedia.org/wiki/Imjin_War) includes the earlier invasion and continuing Japanese and Joseon participation. Limit Ming expeditions to 1592–93 and 1597–98.
+- The [Song conquest](https://en.wikipedia.org/wiki/Mongol_conquest_of_the_Song_dynasty) leaves gaps between campaign phases. Song disappears after 1278. Yuan uses the combined Mongol key through 1293. A combined polygon cannot identify which forces fought. The Maratha key is absent in 1691–1717 during part of the [Deccan fighting](https://en.wikipedia.org/wiki/Deccan_wars).
+- The [Saadi expedition](https://en.wikipedia.org/wiki/Moroccan_invasion_of_the_Songhai_Empire) includes Songhai through Tondibi and Mali at Djenné in 1599. The Aztec conquest was present. The [Inca conquest](https://en.wikipedia.org/wiki/Spanish_conquest_of_the_Inca_Empire) includes Spanish campaigns without treating the entire occupation as continuous fighting. The last expedition lacks a separate Inca polygon.
+- Keep the Dutch truce, the breaks between French religious wars and the gaps between Mongol invasions. The 1795 Miao rebellion is reviewed only through 1799. The earlier Haitian uprising and the later Qing intervention in Nepal remain gaps. A missing row means no selected record.
+
 ## Extension to 1000
+
+This section records the initial extension at `78e830e`. The coverage audit above supersedes its counts and the earlier decision to omit both Dutch revolt labels.
 
 The 18 December build includes 298 wars with participation before 1800, covering 680 of 800 years. The first mapped record is in 1006. Of these wars 294 are new. Four existing entries gained earlier years — the Vietnamese civil war, White Lotus Rebellion, Quasi-War and War of the Second Coalition. All 6,031 annual participation records from 1800 onward match the previous build after resolving renumbered conflicts and clipping start dates at 1800.
 

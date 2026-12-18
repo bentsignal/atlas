@@ -203,12 +203,16 @@ and modern entities via `gwByIso3`. Years without a polygon stay gray.
 - `years[Y][entity]` = list of `[conflictIndex, level]`; level `2` = war (selected war before 1946, ≥ 1,000 battle deaths that year thereafter),
   `1` = minor armed conflict (25–999 battle deaths, UCDP only, so only from 1946). Entities absent from a year were not
   recorded in any conflict that year.
-- Published sources are Wikidata (CC0, 1000–1945) and UCDP/PRIO (1946+). Only local builds may replace the
+- Published sources are Wikidata (CC0, 1000–1945), reviewed English Wikipedia facts (CC BY-SA, before
+  1800) and UCDP/PRIO (1946+). Only local builds may replace the
   Wikidata period with Correlates of War (`CHRONOGLOBE_INCLUDE_COW=1`, starts 1900). Never publish COW without permission.
 - Wikidata coverage is selective. Resolve each state QID by year using non-overlapping inclusive intervals
   in `wikidata_states.csv`. Leave gaps unmapped. Apply reviewed participation dates and check active Cliopatria
   years through 1885 and July 1 GW entities from 1886. Min's battles only cross-check participants and years.
   Fold component conflicts into their parent for overlapping years. No minor level or annual death threshold applies.
+  Check early omissions against `wikidata_checklist.csv`. Use `wikidata_curated.csv` for sourced belligerents
+  and inclusive campaign dates. These replace that party's P710 span before folding. Grade 2 unless a dated
+  event corroborates the year. Mark disputed or approximate claims 1. Keep gaps between campaigns.
   See `pipeline/README.md` for the selection rules and review tables.
 - In UCDP a country counts when it is a primary warring party at the conflict's intensity. Secondary parties count at the
   conflict's intensity in interstate conflicts, as level 1 in internationalized civil conflicts, and not at all when

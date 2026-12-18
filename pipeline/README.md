@@ -323,7 +323,8 @@ Run `uv run python -m chronoglobe_pipeline conflicts` after `borders`, `cshapes`
 Then run `uv run python -m chronoglobe_pipeline metrics` to refresh the War index
 before running `validate`.
 
-- **1000–1945** uses [Wikidata](https://www.wikidata.org/). See
+- **1000–1945** uses [Wikidata](https://www.wikidata.org/) with reviewed
+  English Wikipedia dates and belligerents before 1800. See
   [wikidata.py](chronoglobe_pipeline/wikidata.py) for the SPARQL. Queries use a
   generic user agent, deterministic batches and a cache keyed by query text.
   Refresh all `data/raw/wikidata-*.json` together and review the build log.
@@ -360,6 +361,8 @@ before running `validate`.
   The pipeline reports exclusions and each dropped party by year.
 - The [early review](wikidata-review.md#extension-to-1000) covers long
   series, shared polygons, campaign dates and sparse early coverage.
+  The [coverage audit](wikidata-review.md#early-war-coverage-audit) describes
+  the list selection, area ranking, known gaps and comparison with the previous build.
   The [Min cross-check](wikidata-review.md#min-cross-check) checks 1823–1899 participants and years
   against Eric Min's battles. No annual intensity is derived from battles.
 - **Local only**. Setting `CHRONOGLOBE_INCLUDE_COW=1` starts the file at 1900
@@ -374,6 +377,36 @@ before running `validate`.
 - COW 345 through 1918 and UCDP 345 from 2006 identify Serbia (GW 340).
   Unmatched July 1 participants are logged and omitted. From 2020 a checked
   GW-to-ISO3 table identifies Natural Earth features.
+
+### Reviewing missing early wars
+
+Start with the [checklist](chronoglobe_pipeline/wikidata_checklist.csv).
+Check the English sitelink, classes, dates, P710 qualifiers and parent before
+adding a decision. Verify active polygon keys in every proposed year, including
+any changes of dynasty or shared map. Record a war once by QID. Leave the QID
+empty for list entries without an identified war item. Never substitute a
+ruler, state or unlinked battle for the war.
+
+For a `fixed` item missed by the original queries the pipeline verifies its
+QID against the English sitelink, uses the reviewed checklist title and
+inclusive article dates, logs any disagreement with P580/P582 and requests
+P710. Existing candidates retain their Wikidata bounds. Explicit decisions
+in [the war table](chronoglobe_pipeline/wikidata_wars.csv) allow a single
+mapped government, or dated campaigns within a series. Keep separate wars
+distinct. The `folded` checklist rows track extra P361 components for
+evidence only in overlapping years. Both groups use separate query batches.
+
+Use [curated participation](chronoglobe_pipeline/wikidata_curated.csv) for
+English Wikipedia infobox belligerents and dates. Check the article for
+later entry, withdrawals, truces, uncertainty and disputed parties. Record
+only facts, a source URL and a short original note. Each row is one inclusive
+interval for a war and state QID. Repeated rows replace that pair’s P710 span
+with the union of their intervals before selection and folding. A gap removes
+that claim. Other parties and independently dated components still count.
+The build rejects unknown wars and participants, overlapping intervals,
+unmapped years, dates outside the war or after 1799, missing sources or notes,
+and collisions with the explicit participation review. Keep the JSON source
+as `wikidata` for this QID-based series. Article provenance stays in the CSV.
 
 ### War participation certainty
 
@@ -397,6 +430,11 @@ separately and ends the Wikidata series in 1945.
   for the QIDs, including circa, disputed, possibly and presumably.
   A folded claim retains the originating war's date and participant flags.
 - **Estimate (2)** covers all other years inferred from war or participant spans.
+
+Curated rows start at 2, including single-year expeditions. Only matching
+dated Wikidata events can promote these claims to 3. Explicitly approximate,
+disputed or conflicting article claims use 1 even when an event matches.
+An independent stronger claim for the same mapped entity can still win.
 
 Eric Min's [reviewed battles](wikidata-review.md#min-cross-check) also
 corroborate grade 3 for 1823–1899. Match `iwdNum` to a war and an individual

@@ -707,6 +707,7 @@ def build() -> None:
         conflicts = json.loads(path.read_bytes())
         local = conflicts["conflicts"][0]["source"] == "cow"
         early = "Correlates of War (local only)" if local else "Wikidata"
+        supplement = "" if local else " English Wikipedia contributors (selected pre-1800 belligerents and dates)."
         entries.append({
             "id": "war",
             "kind": "conflict",
@@ -717,10 +718,10 @@ def build() -> None:
             "description": f"State participation in selected wars from {conflicts['startYear']} through 1945. From 1946, "
                            "armed conflicts with at least 25 battle deaths per year, wars with 1,000 or more.",
             "source": {
-                "name": f"{early} and UCDP/PRIO",
+                "name": f"{early} and UCDP/PRIO" if local else "Wikidata, Wikipedia and UCDP/PRIO",
                 "url": "https://ucdp.uu.se/downloads/",
-                "license": ("COW restrictions" if local else "CC0 1.0") + " and CC BY 4.0",
-                "citation": f"{early} ({conflicts['startYear']}–1945). Davies, Pettersson & Öberg (2026), “Organized violence 1989–2025, "
+                "license": ("COW restrictions" if local else "CC0 1.0, CC BY-SA 4.0") + " and CC BY 4.0",
+                "citation": f"{early} ({conflicts['startYear']}–1945).{supplement} Davies, Pettersson & Öberg (2026), “Organized violence 1989–2025, "
                             "and violent political protests” and Gleditsch, Wallensteen, Eriksson, "
                             "Sollenberg & Strand (2002), “Armed Conflict 1946–2001: A New Dataset”, "
                             "Journal of Peace Research",

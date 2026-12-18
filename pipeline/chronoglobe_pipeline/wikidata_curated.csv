@@ -1,0 +1,343 @@
+war,qid,from,to,grade,source,note
+Q134936356,Q249578,1000,1002,1,https://en.wikipedia.org/wiki/Ghaznavid%E2%80%93Saffarid_war,Ghaznavids against the Saffarids. Conflicting endpoints
+Q1187521,Q170174,1064,1064,2,https://en.wikipedia.org/wiki/Crusade_of_Barbastro,Aragon and papal forces at Barbastro
+Q1187521,Q199442,1064,1064,2,https://en.wikipedia.org/wiki/Crusade_of_Barbastro,Aragon and papal forces at Barbastro
+Q18008716,Q13534654,1084,1084,1,https://en.wikipedia.org/wiki/Siege_of_Toledo_(1085),Wikidata starts in 1081 and the infobox in 1084. Final siege only. Taifa key ends before surrender
+Q18008716,Q179293,1084,1085,1,https://en.wikipedia.org/wiki/Siege_of_Toledo_(1085),Wikidata starts in 1081 and the infobox in 1084. Final siege only. Taifa key ends before surrender
+Q51653,Q12544,1101,1101,2,https://en.wikipedia.org/wiki/Crusade_of_1101,Crusader and Seljuk armies in Anatolia
+Q51653,Q12548,1101,1101,2,https://en.wikipedia.org/wiki/Crusade_of_1101,Crusader and Seljuk armies in Anatolia
+Q51653,Q3708094,1101,1101,2,https://en.wikipedia.org/wiki/Crusade_of_1101,Crusader and Seljuk armies in Anatolia
+Q51653,Q70972,1101,1101,2,https://en.wikipedia.org/wiki/Crusade_of_1101,Crusader and Seljuk armies in Anatolia
+Q51653,Q975405,1101,1101,2,https://en.wikipedia.org/wiki/Crusade_of_1101,Crusader and Seljuk armies in Anatolia
+Q847851,Q160307,1110,1110,2,https://en.wikipedia.org/wiki/Norwegian_Crusade,Norwegian expedition. Jerusalem and Venice and Fatimid garrison at Sidon
+Q847851,Q2196956,1107,1110,2,https://en.wikipedia.org/wiki/Norwegian_Crusade,Norwegian expedition. Jerusalem and Venice and Fatimid garrison at Sidon
+Q847851,Q4948,1110,1110,2,https://en.wikipedia.org/wiki/Norwegian_Crusade,Norwegian expedition. Jerusalem and Venice and Fatimid garrison at Sidon
+Q847851,Q55502,1110,1110,2,https://en.wikipedia.org/wiki/Norwegian_Crusade,Norwegian expedition. Jerusalem and Venice and Fatimid garrison at Sidon
+Q16830128,Q160307,1123,1124,2,https://en.wikipedia.org/wiki/Venetian_Crusade,Venetian expedition and Levantine campaigns
+Q16830128,Q4948,1122,1124,2,https://en.wikipedia.org/wiki/Venetian_Crusade,Venetian expedition and Levantine campaigns
+Q16830128,Q55502,1123,1124,2,https://en.wikipedia.org/wiki/Venetian_Crusade,Venetian expedition and Levantine campaigns
+Q4446152,Q5066,1126,1142,2,https://en.wikipedia.org/wiki/Jin%E2%80%93Song_wars,Four dated campaigns. Final 1233–34 campaign already under the Mongol conquest of Jin
+Q4446152,Q5066,1161,1165,2,https://en.wikipedia.org/wiki/Jin%E2%80%93Song_wars,Four dated campaigns. Final 1233–34 campaign already under the Mongol conquest of Jin
+Q4446152,Q5066,1206,1208,2,https://en.wikipedia.org/wiki/Jin%E2%80%93Song_wars,Four dated campaigns. Final 1233–34 campaign already under the Mongol conquest of Jin
+Q4446152,Q5066,1217,1224,2,https://en.wikipedia.org/wiki/Jin%E2%80%93Song_wars,Four dated campaigns. Final 1233–34 campaign already under the Mongol conquest of Jin
+Q4446152,Q7462,1125,1142,2,https://en.wikipedia.org/wiki/Jin%E2%80%93Song_wars,Four dated campaigns. Final 1233–34 campaign already under the Mongol conquest of Jin
+Q4446152,Q7462,1161,1165,2,https://en.wikipedia.org/wiki/Jin%E2%80%93Song_wars,Four dated campaigns. Final 1233–34 campaign already under the Mongol conquest of Jin
+Q4446152,Q7462,1206,1208,2,https://en.wikipedia.org/wiki/Jin%E2%80%93Song_wars,Four dated campaigns. Final 1233–34 campaign already under the Mongol conquest of Jin
+Q4446152,Q7462,1217,1224,2,https://en.wikipedia.org/wiki/Jin%E2%80%93Song_wars,Four dated campaigns. Final 1233–34 campaign already under the Mongol conquest of Jin
+Q51655,Q12548,1189,1190,2,https://en.wikipedia.org/wiki/Third_Crusade,Acre and Levant with separate dates for royal expeditions and the Anatolian crossing
+Q51655,Q179876,1190,1192,2,https://en.wikipedia.org/wiki/Third_Crusade,Acre and Levant with separate dates for royal expeditions and the Anatolian crossing
+Q51655,Q55502,1189,1192,2,https://en.wikipedia.org/wiki/Third_Crusade,Acre and Levant with separate dates for royal expeditions and the Anatolian crossing
+Q51655,Q63135869,1189,1192,2,https://en.wikipedia.org/wiki/Third_Crusade,Acre and Levant with separate dates for royal expeditions and the Anatolian crossing
+Q51655,Q70972,1190,1191,2,https://en.wikipedia.org/wiki/Third_Crusade,Acre and Levant with separate dates for royal expeditions and the Anatolian crossing
+Q51655,Q975405,1190,1190,2,https://en.wikipedia.org/wiki/Third_Crusade,Acre and Levant with separate dates for royal expeditions and the Anatolian crossing
+Q646409,Q12548,1197,1198,2,https://en.wikipedia.org/wiki/Crusade_of_1197,Imperial expedition against the Ayyubids
+Q646409,Q63135869,1197,1198,2,https://en.wikipedia.org/wiki/Crusade_of_1197,Imperial expedition against the Ayyubids
+Q51656,Q12544,1203,1204,2,https://en.wikipedia.org/wiki/Fourth_Crusade,Venice at Zara and Constantinople. French crusaders are not equated with the crown
+Q51656,Q171150,1202,1202,2,https://en.wikipedia.org/wiki/Fourth_Crusade,Venice at Zara and Constantinople. French crusaders are not equated with the crown
+Q51656,Q4948,1202,1204,2,https://en.wikipedia.org/wiki/Fourth_Crusade,Venice at Zara and Constantinople. French crusaders are not equated with the crown
+Q14750447,Q12557,1206,1210,2,https://en.wikipedia.org/wiki/Mongol_conquest_of_Western_Xia,Two campaigns clipped to each polity’s polygon
+Q14750447,Q12557,1225,1227,2,https://en.wikipedia.org/wiki/Mongol_conquest_of_Western_Xia,Two campaigns clipped to each polity’s polygon
+Q14750447,Q7427,1205,1210,2,https://en.wikipedia.org/wiki/Mongol_conquest_of_Western_Xia,Two campaigns clipped to each polity’s polygon
+Q14750447,Q7427,1225,1226,2,https://en.wikipedia.org/wiki/Mongol_conquest_of_Western_Xia,Two campaigns clipped to each polity’s polygon
+Q51657,Q1334322,1211,1215,2,https://en.wikipedia.org/wiki/Albigensian_Crusade,Toulouse after the break with the crusaders. Direct royal expedition from 1226
+Q51657,Q70972,1226,1229,2,https://en.wikipedia.org/wiki/Albigensian_Crusade,Toulouse after the break with the crusaders. Direct royal expedition from 1226
+Q51659,Q12548,1218,1221,2,https://en.wikipedia.org/wiki/Fifth_Crusade,Hungarian expedition and Ayyubid and crusader forces in the Levant and Egypt
+Q51659,Q1470101,1217,1218,2,https://en.wikipedia.org/wiki/Fifth_Crusade,Hungarian expedition and Ayyubid and crusader forces in the Levant and Egypt
+Q51659,Q55502,1217,1221,2,https://en.wikipedia.org/wiki/Fifth_Crusade,Hungarian expedition and Ayyubid and crusader forces in the Levant and Egypt
+Q51659,Q63135869,1217,1221,2,https://en.wikipedia.org/wiki/Fifth_Crusade,Hungarian expedition and Ayyubid and crusader forces in the Levant and Egypt
+Q96177307,Q12557,1217,1217,2,https://en.wikipedia.org/wiki/Mongol_conquest_of_Eastern_Xia,Eastern Xia campaigns within the broader Wikidata dates
+Q96177307,Q12557,1222,1233,2,https://en.wikipedia.org/wiki/Mongol_conquest_of_Eastern_Xia,Eastern Xia campaigns within the broader Wikidata dates
+Q2917513,Q12557,1220,1221,2,https://en.wikipedia.org/wiki/Mongol_invasions_of_Georgia,First incursions and return to Georgia
+Q2917513,Q12557,1236,1236,2,https://en.wikipedia.org/wiki/Mongol_invasions_of_Georgia,First incursions and return to Georgia
+Q2917513,Q154667,1220,1221,2,https://en.wikipedia.org/wiki/Mongol_invasions_of_Georgia,First incursions and return to Georgia
+Q2917513,Q154667,1236,1236,2,https://en.wikipedia.org/wiki/Mongol_invasions_of_Georgia,First incursions and return to Georgia
+Q1134220,Q1108445,1223,1223,2,https://en.wikipedia.org/wiki/Mongol_invasion_of_Kievan_Rus',Kalka and the main invasion only. Cliopatria combines the Rus principalities
+Q1134220,Q1108445,1237,1240,2,https://en.wikipedia.org/wiki/Mongol_invasion_of_Kievan_Rus',Kalka and the main invasion only. Cliopatria combines the Rus principalities
+Q1134220,Q12557,1223,1223,2,https://en.wikipedia.org/wiki/Mongol_invasion_of_Kievan_Rus',Kalka and the main invasion only. Cliopatria combines the Rus principalities
+Q1134220,Q12557,1237,1240,2,https://en.wikipedia.org/wiki/Mongol_invasion_of_Kievan_Rus',Kalka and the main invasion only. Cliopatria combines the Rus principalities
+Q51660,Q12548,1228,1229,2,https://en.wikipedia.org/wiki/Sixth_Crusade,Imperial and Sicilian expedition against the Ayyubids
+Q51660,Q188586,1228,1229,2,https://en.wikipedia.org/wiki/Sixth_Crusade,Imperial and Sicilian expedition against the Ayyubids
+Q51660,Q63135869,1228,1229,2,https://en.wikipedia.org/wiki/Sixth_Crusade,Imperial and Sicilian expedition against the Ayyubids
+Q702266,Q12557,1231,1232,2,https://en.wikipedia.org/wiki/Mongol_invasions_of_Korea,Nine dated expeditions. Omit years between invasions
+Q702266,Q12557,1235,1239,2,https://en.wikipedia.org/wiki/Mongol_invasions_of_Korea,Nine dated expeditions. Omit years between invasions
+Q702266,Q12557,1247,1248,2,https://en.wikipedia.org/wiki/Mongol_invasions_of_Korea,Nine dated expeditions. Omit years between invasions
+Q702266,Q12557,1253,1259,2,https://en.wikipedia.org/wiki/Mongol_invasions_of_Korea,Nine dated expeditions. Omit years between invasions
+Q702266,Q28208,1231,1232,2,https://en.wikipedia.org/wiki/Mongol_invasions_of_Korea,Nine dated expeditions. Omit years between invasions
+Q702266,Q28208,1235,1239,2,https://en.wikipedia.org/wiki/Mongol_invasions_of_Korea,Nine dated expeditions. Omit years between invasions
+Q702266,Q28208,1247,1248,2,https://en.wikipedia.org/wiki/Mongol_invasions_of_Korea,Nine dated expeditions. Omit years between invasions
+Q702266,Q28208,1253,1259,2,https://en.wikipedia.org/wiki/Mongol_invasions_of_Korea,Nine dated expeditions. Omit years between invasions
+Q400061,Q12557,1235,1248,2,https://en.wikipedia.org/wiki/Mongol_conquest_of_the_Song_dynasty,Campaign phases excluding the succession breaks. Yuan uses the combined Mongol key. No Song polygon in 1279
+Q400061,Q12557,1251,1260,2,https://en.wikipedia.org/wiki/Mongol_conquest_of_the_Song_dynasty,Campaign phases excluding the succession breaks. Yuan uses the combined Mongol key. No Song polygon in 1279
+Q400061,Q12557,1265,1270,2,https://en.wikipedia.org/wiki/Mongol_conquest_of_the_Song_dynasty,Campaign phases excluding the succession breaks. Yuan uses the combined Mongol key. No Song polygon in 1279
+Q400061,Q7313,1271,1279,2,https://en.wikipedia.org/wiki/Mongol_conquest_of_the_Song_dynasty,Campaign phases excluding the succession breaks. Yuan uses the combined Mongol key. No Song polygon in 1279
+Q400061,Q7462,1235,1248,2,https://en.wikipedia.org/wiki/Mongol_conquest_of_the_Song_dynasty,Campaign phases excluding the succession breaks. Yuan uses the combined Mongol key. No Song polygon in 1279
+Q400061,Q7462,1251,1260,2,https://en.wikipedia.org/wiki/Mongol_conquest_of_the_Song_dynasty,Campaign phases excluding the succession breaks. Yuan uses the combined Mongol key. No Song polygon in 1279
+Q400061,Q7462,1265,1278,2,https://en.wikipedia.org/wiki/Mongol_conquest_of_the_Song_dynasty,Campaign phases excluding the succession breaks. Yuan uses the combined Mongol key. No Song polygon in 1279
+Q4301654,Q12557,1241,1242,2,https://en.wikipedia.org/wiki/First_Mongol_invasion_of_Hungary,Mongol and Hungarian armies
+Q4301654,Q1470101,1241,1242,2,https://en.wikipedia.org/wiki/First_Mongol_invasion_of_Hungary,Mongol and Hungarian armies
+Q7510393,Q199688,1247,1248,2,https://en.wikipedia.org/wiki/Siege_of_Seville,Castile against the Almohads at Seville
+Q51661,Q282428,1250,1250,2,https://en.wikipedia.org/wiki/Seventh_Crusade,French P710. Separate the Egyptian campaign from the subsequent stay in the Levant
+Q51661,Q55502,1250,1254,2,https://en.wikipedia.org/wiki/Seventh_Crusade,French P710. Separate the Egyptian campaign from the subsequent stay in the Levant
+Q51661,Q63135869,1249,1249,2,https://en.wikipedia.org/wiki/Seventh_Crusade,French P710. Separate the Egyptian campaign from the subsequent stay in the Levant
+Q2448644,Q12557,1258,1258,2,https://en.wikipedia.org/wiki/Mongol_invasions_of_Vietnam,Separate invasions of Đại Việt and Champa
+Q2448644,Q216786,1283,1285,2,https://en.wikipedia.org/wiki/Mongol_invasions_of_Vietnam,Separate invasions of Đại Việt and Champa
+Q2448644,Q3111454,1258,1258,2,https://en.wikipedia.org/wiki/Mongol_invasions_of_Vietnam,Separate invasions of Đại Việt and Champa
+Q2448644,Q3111454,1285,1285,2,https://en.wikipedia.org/wiki/Mongol_invasions_of_Vietnam,Separate invasions of Đại Việt and Champa
+Q2448644,Q3111454,1287,1288,2,https://en.wikipedia.org/wiki/Mongol_invasions_of_Vietnam,Separate invasions of Đại Việt and Champa
+Q2448644,Q7313,1283,1285,2,https://en.wikipedia.org/wiki/Mongol_invasions_of_Vietnam,Separate invasions of Đại Việt and Champa
+Q2448644,Q7313,1287,1288,2,https://en.wikipedia.org/wiki/Mongol_invasions_of_Vietnam,Separate invasions of Đại Việt and Champa
+Q369560,Q12557,1258,1258,2,https://en.wikipedia.org/wiki/Siege_of_Baghdad,Hülegü commanded the Mongol army. The Ilkhanate is not separately mapped yet
+Q2397066,Q178084,1299,1303,2,https://en.wikipedia.org/wiki/Mongol_invasions_of_Syria,Mamluk operations and the Ilkhanate after its separate map begins. No interpolation between invasions
+Q2397066,Q178084,1312,1313,2,https://en.wikipedia.org/wiki/Mongol_invasions_of_Syria,Mamluk operations and the Ilkhanate after its separate map begins. No interpolation between invasions
+Q2397066,Q282428,1260,1260,2,https://en.wikipedia.org/wiki/Mongol_invasions_of_Syria,Mamluk operations and the Ilkhanate after its separate map begins. No interpolation between invasions
+Q2397066,Q282428,1271,1271,2,https://en.wikipedia.org/wiki/Mongol_invasions_of_Syria,Mamluk operations and the Ilkhanate after its separate map begins. No interpolation between invasions
+Q2397066,Q282428,1280,1281,2,https://en.wikipedia.org/wiki/Mongol_invasions_of_Syria,Mamluk operations and the Ilkhanate after its separate map begins. No interpolation between invasions
+Q2397066,Q282428,1299,1303,2,https://en.wikipedia.org/wiki/Mongol_invasions_of_Syria,Mamluk operations and the Ilkhanate after its separate map begins. No interpolation between invasions
+Q2397066,Q282428,1312,1313,2,https://en.wikipedia.org/wiki/Mongol_invasions_of_Syria,Mamluk operations and the Ilkhanate after its separate map begins. No interpolation between invasions
+Q243684,Q188586,1270,1270,2,https://en.wikipedia.org/wiki/Eighth_Crusade,Tunis expedition against the Hafsids
+Q243684,Q200262,1270,1270,2,https://en.wikipedia.org/wiki/Eighth_Crusade,Tunis expedition against the Hafsids
+Q243684,Q70972,1270,1270,2,https://en.wikipedia.org/wiki/Eighth_Crusade,Tunis expedition against the Hafsids
+Q243684,Q752662,1270,1270,2,https://en.wikipedia.org/wiki/Eighth_Crusade,Tunis expedition against the Hafsids
+Q316743,Q179876,1271,1272,2,https://en.wikipedia.org/wiki/Lord_Edward's_crusade,Edward and the Kingdom of Jerusalem against the Mamluks
+Q316743,Q282428,1271,1272,2,https://en.wikipedia.org/wiki/Lord_Edward's_crusade,Edward and the Kingdom of Jerusalem against the Mamluks
+Q316743,Q55502,1271,1272,2,https://en.wikipedia.org/wiki/Lord_Edward's_crusade,Edward and the Kingdom of Jerusalem against the Mamluks
+Q208156,Q7313,1274,1274,2,https://en.wikipedia.org/wiki/Mongol_invasions_of_Japan,Two expeditions only. Goryeo lacks its own polygon in both years
+Q208156,Q7313,1281,1281,2,https://en.wikipedia.org/wiki/Mongol_invasions_of_Japan,Two expeditions only. Goryeo lacks its own polygon in both years
+Q208156,Q736839,1274,1274,2,https://en.wikipedia.org/wiki/Mongol_invasions_of_Japan,Two expeditions only. Goryeo lacks its own polygon in both years
+Q208156,Q736839,1281,1281,2,https://en.wikipedia.org/wiki/Mongol_invasions_of_Japan,Two expeditions only. Goryeo lacks its own polygon in both years
+Q531916,Q7313,1277,1278,2,https://en.wikipedia.org/wiki/First_Mongol_invasion_of_Burma,Three dated invasions. Omit intervening truces
+Q531916,Q7313,1283,1285,2,https://en.wikipedia.org/wiki/First_Mongol_invasion_of_Burma,Three dated invasions. Omit intervening truces
+Q531916,Q7313,1287,1287,2,https://en.wikipedia.org/wiki/First_Mongol_invasion_of_Burma,Three dated invasions. Omit intervening truces
+Q531916,Q888574,1277,1278,2,https://en.wikipedia.org/wiki/First_Mongol_invasion_of_Burma,Three dated invasions. Omit intervening truces
+Q531916,Q888574,1283,1285,2,https://en.wikipedia.org/wiki/First_Mongol_invasion_of_Burma,Three dated invasions. Omit intervening truces
+Q531916,Q888574,1287,1287,2,https://en.wikipedia.org/wiki/First_Mongol_invasion_of_Burma,Three dated invasions. Omit intervening truces
+Q16933803,Q3446205,1300,1301,2,https://en.wikipedia.org/wiki/Second_Mongol_invasion_of_Burma,Yuan expedition against Myinsaing
+Q16933803,Q7313,1300,1301,2,https://en.wikipedia.org/wiki/Second_Mongol_invasion_of_Burma,Yuan expedition against Myinsaing
+Q4453239,Q163268,1327,1327,2,https://en.wikipedia.org/wiki/Tver_Uprising_of_1327,Tver and the Golden Horde
+Q4453239,Q79965,1327,1327,2,https://en.wikipedia.org/wiki/Tver_Uprising_of_1327,Tver and the Golden Horde
+Q2658255,Q12544,1341,1347,2,https://en.wikipedia.org/wiki/Byzantine_civil_war_of_1341%E2%80%931347,Byzantine throne dispute. Serbian and Ottoman intervention dates
+Q2658255,Q12560,1345,1347,2,https://en.wikipedia.org/wiki/Byzantine_civil_war_of_1341%E2%80%931347,Byzantine throne dispute. Serbian and Ottoman intervention dates
+Q2658255,Q1406298,1346,1347,2,https://en.wikipedia.org/wiki/Byzantine_civil_war_of_1341%E2%80%931347,Byzantine throne dispute. Serbian and Ottoman intervention dates
+Q2658255,Q2415003,1342,1345,2,https://en.wikipedia.org/wiki/Byzantine_civil_war_of_1341%E2%80%931347,Byzantine throne dispute. Serbian and Ottoman intervention dates
+Q112524,Q7313,1351,1368,2,https://en.wikipedia.org/wiki/Red_Turban_Rebellions,Yuan government against the Red Turbans
+Q124661299,Q167639,1362,1367,2,https://en.wikipedia.org/wiki/Bahmani%E2%80%93Vijayanagara_War_(1362%E2%80%931367),First dated war only. No extrapolation to the entire rivalry
+Q124661299,Q374521,1362,1367,2,https://en.wikipedia.org/wiki/Bahmani%E2%80%93Vijayanagara_War_(1362%E2%80%931367),First dated war only. No extrapolation to the entire rivalry
+Q11087779,Q9903,1387,1387,2,https://en.wikipedia.org/wiki/Ming_campaign_against_the_Uriankhai,Ming expedition against the Uriankhai
+Q1207697,Q9903,1399,1402,2,https://en.wikipedia.org/wiki/Jingnan_campaign,Ming central government against the Yan prince
+Q726261,Q12560,1402,1413,2,https://en.wikipedia.org/wiki/Ottoman_Interregnum,Ottoman princes fighting over succession
+Q11087883,Q4332415,1414,1414,2,https://en.wikipedia.org/wiki/Yongle_Emperor's_campaigns_against_the_Mongols,Five expeditions. Only the 1414 campaign was against the Oirats
+Q11087883,Q9903,1410,1410,2,https://en.wikipedia.org/wiki/Yongle_Emperor's_campaigns_against_the_Mongols,Five expeditions. Only the 1414 campaign was against the Oirats
+Q11087883,Q9903,1414,1414,2,https://en.wikipedia.org/wiki/Yongle_Emperor's_campaigns_against_the_Mongols,Five expeditions. Only the 1414 campaign was against the Oirats
+Q11087883,Q9903,1422,1424,2,https://en.wikipedia.org/wiki/Yongle_Emperor's_campaigns_against_the_Mongols,Five expeditions. Only the 1414 campaign was against the Oirats
+Q6864869,Q9903,1410,1411,1,https://en.wikipedia.org/wiki/Ming%E2%80%93Kotte_War,1410 or 1411. No Kotte key until 1415
+Q1848807,Q9903,1418,1427,2,https://en.wikipedia.org/wiki/Lam_S%C6%A1n_uprising,Ming army against Lam Sơn
+Q108311593,Q9903,1420,1420,2,https://en.wikipedia.org/wiki/L%C3%AA_Ng%C3%A3_rebellion,Ming army against Lê Ngã
+Q3702778,Q9903,1438,1439,2,https://en.wikipedia.org/wiki/Luchuan%E2%80%93Pingmian_campaigns,Dated Ming campaigns against Mong Mao
+Q3702778,Q9903,1441,1444,2,https://en.wikipedia.org/wiki/Luchuan%E2%80%93Pingmian_campaigns,Dated Ming campaigns against Mong Mao
+Q3702778,Q9903,1449,1449,2,https://en.wikipedia.org/wiki/Luchuan%E2%80%93Pingmian_campaigns,Dated Ming campaigns against Mong Mao
+Q123419661,Q28573,1445,1450,2,https://en.wikipedia.org/wiki/Colla%E2%80%93Inca_War,Inca army against Colla
+Q1196236,Q4332415,1449,1449,2,https://en.wikipedia.org/wiki/Tumu_Crisis,Oirat confederation against Ming
+Q160077,Q174306,1453,1453,2,https://en.wikipedia.org/wiki/Fall_of_Constantinople,Ottoman P710 and Genoese and Venetian defenders. No Byzantine polygon in 1453
+Q160077,Q4948,1453,1453,2,https://en.wikipedia.org/wiki/Fall_of_Constantinople,Ottoman P710 and Genoese and Venetian defenders. No Byzantine polygon in 1453
+Q7302105,Q9903,1461,1461,2,https://en.wikipedia.org/wiki/Rebellion_of_Cao_Qin,Ming government against Cao Qin
+Q20627484,Q174306,1462,1462,2,https://en.wikipedia.org/wiki/Ottoman_conquest_of_Lesbos,Genoese and Ottoman parties at Lesbos
+Q65119540,Q28573,1470,1470,1,https://en.wikipedia.org/wiki/Chimor%E2%80%93Inca_War,Approximate conquest of Chimor
+Q1552718,Q204920,1482,1492,2,https://en.wikipedia.org/wiki/Granada_War,Castilian and Aragonese crowns. Granada P710 key ends in 1491
+Q1552718,Q217196,1482,1492,2,https://en.wikipedia.org/wiki/Granada_War,Castilian and Aragonese crowns. Granada P710 key ends in 1491
+Q16932099,Q200464,1509,1509,2,https://en.wikipedia.org/wiki/Malay%E2%80%93Portuguese_conflicts,Initial Malacca and Sumatra campaigns only. No continuous participation in later wars
+Q16932099,Q200464,1511,1511,2,https://en.wikipedia.org/wiki/Malay%E2%80%93Portuguese_conflicts,Initial Malacca and Sumatra campaigns only. No continuous participation in later wars
+Q16932099,Q200464,1515,1515,2,https://en.wikipedia.org/wiki/Malay%E2%80%93Portuguese_conflicts,Initial Malacca and Sumatra campaigns only. No continuous participation in later wars
+Q16932099,Q200464,1520,1524,2,https://en.wikipedia.org/wiki/Malay%E2%80%93Portuguese_conflicts,Initial Malacca and Sumatra campaigns only. No continuous participation in later wars
+Q16932099,Q46652,1509,1509,2,https://en.wikipedia.org/wiki/Malay%E2%80%93Portuguese_conflicts,Initial Malacca and Sumatra campaigns only. No continuous participation in later wars
+Q16932099,Q46652,1511,1511,2,https://en.wikipedia.org/wiki/Malay%E2%80%93Portuguese_conflicts,Initial Malacca and Sumatra campaigns only. No continuous participation in later wars
+Q7109927,Q12560,1509,1513,2,https://en.wikipedia.org/wiki/Ottoman_Civil_War_(1509%E2%80%931513),Rival Ottoman princes and the central army
+Q7443382,Q1433867,1509,1510,2,https://en.wikipedia.org/wiki/Kazakh%E2%80%93Uzbek_War_(1509%E2%80%931510),Kazakh campaign. No active Bukhara key yet
+Q1052771,Q12560,1596,1610,2,https://en.wikipedia.org/wiki/Celali_rebellions,Two main Anatolian phases only. Varvar Ali Pasha remains separate
+Q1049956,Q12560,1527,1528,2,https://en.wikipedia.org/wiki/Hungarian_campaign_of_1527%E2%80%931528,Habsburg and Ottoman campaigns for Hungary
+Q1049956,Q153136,1527,1528,2,https://en.wikipedia.org/wiki/Hungarian_campaign_of_1527%E2%80%931528,Habsburg and Ottoman campaigns for Hungary
+Q1763918,Q28573,1529,1532,2,https://en.wikipedia.org/wiki/Inca_Civil_War,Rival Inca armies before the Spanish invasion
+Q4207617,Q153136,1529,1529,2,https://en.wikipedia.org/wiki/Suleiman_I's_campaign_of_1529,Habsburg defense against the Ottoman expedition
+Q636771,Q80702,1532,1533,2,https://en.wikipedia.org/wiki/Spanish_conquest_of_the_Inca_Empire,Spanish imperial expeditions at Cajamarca and Cusco and Vilcabamba. P710 Inca to 1533. Remnant absent by 1572
+Q636771,Q80702,1536,1537,2,https://en.wikipedia.org/wiki/Spanish_conquest_of_the_Inca_Empire,Spanish imperial expeditions at Cajamarca and Cusco and Vilcabamba. P710 Inca to 1533. Remnant absent by 1572
+Q636771,Q80702,1572,1572,2,https://en.wikipedia.org/wiki/Spanish_conquest_of_the_Inca_Empire,Spanish imperial expeditions at Cajamarca and Cusco and Vilcabamba. P710 Inca to 1533. Remnant absent by 1572
+Q2524228,Q12560,1552,1553,2,https://en.wikipedia.org/wiki/Italian_War_of_1551%E2%80%931559,French and Spanish conflict with Ottoman naval campaigns and papal intervention
+Q2524228,Q12560,1558,1558,2,https://en.wikipedia.org/wiki/Italian_War_of_1551%E2%80%931559,French and Spanish conflict with Ottoman naval campaigns and papal intervention
+Q2524228,Q170174,1556,1557,2,https://en.wikipedia.org/wiki/Italian_War_of_1551%E2%80%931559,French and Spanish conflict with Ottoman naval campaigns and papal intervention
+Q2524228,Q600093,1551,1559,2,https://en.wikipedia.org/wiki/Italian_War_of_1551%E2%80%931559,French and Spanish conflict with Ottoman naval campaigns and papal intervention
+Q2524228,Q70972,1551,1559,2,https://en.wikipedia.org/wiki/Italian_War_of_1551%E2%80%931559,French and Spanish conflict with Ottoman naval campaigns and papal intervention
+Q2748243,Q186096,1552,1556,2,https://en.wikipedia.org/wiki/Kazan_rebellion,Russian forces in Kazan
+Q86750723,Q33296,1561,1562,2,https://en.wikipedia.org/wiki/Mughal_conquest_of_Malwa,Initial Mughal invasion and reconquest of Malwa
+Q673175,Q70972,1562,1563,2,https://en.wikipedia.org/wiki/French_Wars_of_Religion,Royal forces across the eight wars. Separate intervening peaces and fold the War of the Three Henrys
+Q673175,Q70972,1567,1570,2,https://en.wikipedia.org/wiki/French_Wars_of_Religion,Royal forces across the eight wars. Separate intervening peaces and fold the War of the Three Henrys
+Q673175,Q70972,1572,1577,2,https://en.wikipedia.org/wiki/French_Wars_of_Religion,Royal forces across the eight wars. Separate intervening peaces and fold the War of the Three Henrys
+Q673175,Q70972,1579,1580,2,https://en.wikipedia.org/wiki/French_Wars_of_Religion,Royal forces across the eight wars. Separate intervening peaces and fold the War of the Three Henrys
+Q673175,Q70972,1585,1598,2,https://en.wikipedia.org/wiki/French_Wars_of_Religion,Royal forces across the eight wars. Separate intervening peaces and fold the War of the Three Henrys
+Q16141404,Q519718,1563,1564,2,https://en.wikipedia.org/wiki/Burmese%E2%80%93Siamese_War_(1563%E2%80%931564),White Elephant war
+Q16141404,Q841364,1563,1564,2,https://en.wikipedia.org/wiki/Burmese%E2%80%93Siamese_War_(1563%E2%80%931564),White Elephant war
+Q86750730,Q33296,1564,1567,2,https://en.wikipedia.org/wiki/Mughal_conquest_of_Garha,Mughal conquest of Garha
+Q164432,Q170072,1588,1609,2,https://en.wikipedia.org/wiki/Eighty_Years'_War,Approximate onset. Skip the Twelve Years’ Truce and limit intervening crowns to their dated campaigns
+Q164432,Q170072,1621,1648,2,https://en.wikipedia.org/wiki/Eighty_Years'_War,Approximate onset. Skip the Twelve Years’ Truce and limit intervening crowns to their dated campaigns
+Q164432,Q179876,1585,1604,2,https://en.wikipedia.org/wiki/Eighty_Years'_War,Approximate onset. Skip the Twelve Years’ Truce and limit intervening crowns to their dated campaigns
+Q164432,Q179876,1625,1630,2,https://en.wikipedia.org/wiki/Eighty_Years'_War,Approximate onset. Skip the Twelve Years’ Truce and limit intervening crowns to their dated campaigns
+Q164432,Q45670,1641,1648,2,https://en.wikipedia.org/wiki/Eighty_Years'_War,Approximate onset. Skip the Twelve Years’ Truce and limit intervening crowns to their dated campaigns
+Q164432,Q70972,1589,1598,2,https://en.wikipedia.org/wiki/Eighty_Years'_War,Approximate onset. Skip the Twelve Years’ Truce and limit intervening crowns to their dated campaigns
+Q164432,Q70972,1635,1648,2,https://en.wikipedia.org/wiki/Eighty_Years'_War,Approximate onset. Skip the Twelve Years’ Truce and limit intervening crowns to their dated campaigns
+Q164432,Q80702,1568,1609,1,https://en.wikipedia.org/wiki/Eighty_Years'_War,Approximate onset. Skip the Twelve Years’ Truce and limit intervening crowns to their dated campaigns
+Q164432,Q80702,1621,1648,2,https://en.wikipedia.org/wiki/Eighty_Years'_War,Approximate onset. Skip the Twelve Years’ Truce and limit intervening crowns to their dated campaigns
+Q20991943,Q519718,1568,1569,2,https://en.wikipedia.org/wiki/Burmese%E2%80%93Siamese_War_(1568%E2%80%931569),Siege and fall of Ayutthaya
+Q20991943,Q841364,1568,1569,2,https://en.wikipedia.org/wiki/Burmese%E2%80%93Siamese_War_(1568%E2%80%931569),Siege and fall of Ayutthaya
+Q20991943,Q853477,1568,1569,2,https://en.wikipedia.org/wiki/Burmese%E2%80%93Siamese_War_(1568%E2%80%931569),Siege and fall of Ayutthaya
+Q27958733,Q1061057,1573,1573,2,https://en.wikipedia.org/wiki/War_of_the_League_of_the_Indies,Portuguese posts. Separate dates for Goa and Chaul and the Acehnese attack on Malacca
+Q27958733,Q200464,1570,1575,2,https://en.wikipedia.org/wiki/War_of_the_League_of_the_Indies,Portuguese posts. Separate dates for Goa and Chaul and the Acehnese attack on Malacca
+Q27958733,Q400998,1570,1571,2,https://en.wikipedia.org/wiki/War_of_the_League_of_the_Indies,Portuguese posts. Separate dates for Goa and Chaul and the Acehnese attack on Malacca
+Q27958733,Q83821,1570,1571,2,https://en.wikipedia.org/wiki/War_of_the_League_of_the_Indies,Portuguese posts. Separate dates for Goa and Chaul and the Acehnese attack on Malacca
+Q42376538,Q33296,1572,1573,2,https://en.wikipedia.org/wiki/Mughal_conquest_of_Gujarat,Mughal conquest of Gujarat
+Q29025828,Q33296,1574,1576,2,https://en.wikipedia.org/wiki/Mughal_conquest_of_Bengal,Initial Mughal campaign against the Bengal Sultanate only
+Q1361199,Q186096,1582,1585,1,https://en.wikipedia.org/wiki/Conquest_of_the_Khanate_of_Sibir,Different invasion dates. Only overlapping years with the Yermak campaign
+Q1361199,Q190513,1582,1585,1,https://en.wikipedia.org/wiki/Conquest_of_the_Khanate_of_Sibir,Different invasion dates. Only overlapping years with the Yermak campaign
+Q125457822,Q107144425,1585,1586,2,https://en.wikipedia.org/wiki/Mughal_conquest_of_Kashmir,Mughal conquest and subsequent resistance. Chak rule ends in 1586
+Q125457822,Q33296,1585,1589,2,https://en.wikipedia.org/wiki/Mughal_conquest_of_Kashmir,Mughal conquest and subsequent resistance. Chak rule ends in 1586
+Q430726,Q170072,1585,1604,2,https://en.wikipedia.org/wiki/Anglo-Spanish_War_(1585%E2%80%931604),English and Dutch forces against the Spanish monarchy
+Q430726,Q179876,1585,1604,2,https://en.wikipedia.org/wiki/Anglo-Spanish_War_(1585%E2%80%931604),English and Dutch forces against the Spanish monarchy
+Q430726,Q80702,1585,1604,2,https://en.wikipedia.org/wiki/Anglo-Spanish_War_(1585%E2%80%931604),English and Dutch forces against the Spanish monarchy
+Q898763,Q12560,1586,1589,2,https://en.wikipedia.org/wiki/Ottoman%E2%80%93Portuguese_conflicts_(1586%E2%80%931589),Ottoman and Portuguese expeditions in East Africa
+Q898763,Q200464,1586,1589,2,https://en.wikipedia.org/wiki/Ottoman%E2%80%93Portuguese_conflicts_(1586%E2%80%931589),Ottoman and Portuguese expeditions in East Africa
+Q3119106,Q1136188,1590,1596,2,https://en.wikipedia.org/wiki/Moroccan_invasion_of_the_Songhai_Empire,Saadi expedition and resistance. Songhai key through Tondibi only. Mali at Djenné in 1599
+Q3119106,Q1136188,1599,1599,2,https://en.wikipedia.org/wiki/Moroccan_invasion_of_the_Songhai_Empire,Saadi expedition and resistance. Songhai key through Tondibi only. Mali at Djenné in 1599
+Q3119106,Q184536,1599,1599,2,https://en.wikipedia.org/wiki/Moroccan_invasion_of_the_Songhai_Empire,Saadi expedition and resistance. Songhai key through Tondibi only. Mali at Djenné in 1599
+Q3119106,Q202687,1590,1591,2,https://en.wikipedia.org/wiki/Moroccan_invasion_of_the_Songhai_Empire,Saadi expedition and resistance. Songhai key through Tondibi only. Mali at Djenné in 1599
+Q576338,Q28179,1592,1598,2,https://en.wikipedia.org/wiki/Imjin_War,Joseon and Toyotomi forces across the war. Ming expeditions on either side of the 1594–96 truce
+Q576338,Q9903,1592,1593,2,https://en.wikipedia.org/wiki/Imjin_War,Joseon and Toyotomi forces across the war. Ming expeditions on either side of the 1594–96 truce
+Q576338,Q9903,1597,1598,2,https://en.wikipedia.org/wiki/Imjin_War,Joseon and Toyotomi forces across the war. Ming expeditions on either side of the 1594–96 truce
+Q27627985,Q4919413,1593,1597,2,https://en.wikipedia.org/wiki/Cambodian%E2%80%93Spanish_War,Cambodian conflict and Spanish expedition. Later 1599 fighting outside Wikidata interval
+Q27627985,Q80702,1596,1597,2,https://en.wikipedia.org/wiki/Cambodian%E2%80%93Spanish_War,Cambodian conflict and Spanish expedition. Later 1599 fighting outside Wikidata interval
+Q4126353,Q186096,1606,1607,2,https://en.wikipedia.org/wiki/Uprising_of_Bolotnikov,Tsarist forces against Bolotnikov
+Q106514633,Q519718,1609,1622,1,https://en.wikipedia.org/wiki/Burmese%E2%80%93Siamese_War_(1609%E2%80%931622),Circa start. Toungoo and Ayutthaya in the Tenasserim dispute
+Q106514633,Q841364,1609,1622,1,https://en.wikipedia.org/wiki/Burmese%E2%80%93Siamese_War_(1609%E2%80%931622),Circa start. Toungoo and Ayutthaya in the Tenasserim dispute
+Q116811948,Q33296,1611,1611,2,https://en.wikipedia.org/wiki/Mughal_conquest_of_Bakla,Mughal conquest of Bakla
+Q4696281,Q33296,1615,1616,2,https://en.wikipedia.org/wiki/Ahom%E2%80%93Mughal_conflicts,Dated Mughal expeditions and Ahom counterattacks only
+Q4696281,Q33296,1662,1663,2,https://en.wikipedia.org/wiki/Ahom%E2%80%93Mughal_conflicts,Dated Mughal expeditions and Ahom counterattacks only
+Q4696281,Q33296,1667,1667,2,https://en.wikipedia.org/wiki/Ahom%E2%80%93Mughal_conflicts,Dated Mughal expeditions and Ahom counterattacks only
+Q4696281,Q33296,1669,1671,2,https://en.wikipedia.org/wiki/Ahom%E2%80%93Mughal_conflicts,Dated Mughal expeditions and Ahom counterattacks only
+Q4696281,Q33296,1682,1682,2,https://en.wikipedia.org/wiki/Ahom%E2%80%93Mughal_conflicts,Dated Mughal expeditions and Ahom counterattacks only
+Q3427966,Q1062546,1619,1635,1,https://en.wikipedia.org/wiki/Transition_from_Ming_to_Qing,Circa start. Liaodong through the mainland and coastal campaigns. Separate Three Feudatories revolt and final Taiwan expedition
+Q3427966,Q8733,1636,1663,1,https://en.wikipedia.org/wiki/Transition_from_Ming_to_Qing,Circa start. Liaodong through the mainland and coastal campaigns. Separate Three Feudatories revolt and final Taiwan expedition
+Q3427966,Q8733,1683,1683,1,https://en.wikipedia.org/wiki/Transition_from_Ming_to_Qing,Circa start. Liaodong through the mainland and coastal campaigns. Separate Three Feudatories revolt and final Taiwan expedition
+Q3427966,Q9903,1618,1644,1,https://en.wikipedia.org/wiki/Transition_from_Ming_to_Qing,Circa start. Liaodong through the mainland and coastal campaigns. Separate Three Feudatories revolt and final Taiwan expedition
+Q7573336,Q80702,1696,1697,1,https://en.wikipedia.org/wiki/Spanish_conquest_of_Pet%C3%A9n,Approximate dates. Restrict Spanish forces to Chʼichʼ and the assault on Nojpetén
+Q490348,Q1062546,1627,1627,2,https://en.wikipedia.org/wiki/Later_Jin_invasion_of_Joseon,Later Jin against Joseon and Ming forces
+Q490348,Q28179,1627,1627,2,https://en.wikipedia.org/wiki/Later_Jin_invasion_of_Joseon,Later Jin against Joseon and Ming forces
+Q490348,Q9903,1627,1627,2,https://en.wikipedia.org/wiki/Later_Jin_invasion_of_Joseon,Later Jin against Joseon and Ming forces
+Q53776731,Q2370784,1644,1644,2,https://en.wikipedia.org/wiki/Late_Ming_peasant_rebellions,Ming government against rebel armies. Shun only after proclamation
+Q53776731,Q9903,1628,1644,2,https://en.wikipedia.org/wiki/Late_Ming_peasant_rebellions,Ming government against rebel armies. Shun only after proclamation
+Q487757,Q28179,1636,1637,2,https://en.wikipedia.org/wiki/Qing_invasion_of_Joseon,Qing invasion of Joseon. No Ming relief participation inferred
+Q487757,Q8733,1636,1637,2,https://en.wikipedia.org/wiki/Qing_invasion_of_Joseon,Qing invasion of Joseon. No Ming relief participation inferred
+Q130328799,Q33296,1645,1647,2,https://en.wikipedia.org/wiki/Mughal_Central_Asia_campaign,Mughal expedition to Balkh and Bukhara resistance
+Q130328799,Q577668,1646,1647,2,https://en.wikipedia.org/wiki/Mughal_Central_Asia_campaign,Mughal expedition to Balkh and Bukhara resistance
+Q16693088,Q18234383,1651,1653,2,https://en.wikipedia.org/wiki/Russo-Persian_War_(1651%E2%80%931653),Russian and Safavid conflict in the Caucasus
+Q16693088,Q186096,1651,1653,2,https://en.wikipedia.org/wiki/Russo-Persian_War_(1651%E2%80%931653),Russian and Safavid conflict in the Caucasus
+Q1065867,Q186096,1652,1658,2,https://en.wikipedia.org/wiki/Sino-Russian_border_conflicts,Amur engagements and Albazin sieges. Joseon expedition years only
+Q1065867,Q186096,1685,1687,2,https://en.wikipedia.org/wiki/Sino-Russian_border_conflicts,Amur engagements and Albazin sieges. Joseon expedition years only
+Q1065867,Q28179,1654,1654,2,https://en.wikipedia.org/wiki/Sino-Russian_border_conflicts,Amur engagements and Albazin sieges. Joseon expedition years only
+Q1065867,Q28179,1658,1658,2,https://en.wikipedia.org/wiki/Sino-Russian_border_conflicts,Amur engagements and Albazin sieges. Joseon expedition years only
+Q1065867,Q8733,1652,1658,2,https://en.wikipedia.org/wiki/Sino-Russian_border_conflicts,Amur engagements and Albazin sieges. Joseon expedition years only
+Q1065867,Q8733,1685,1687,2,https://en.wikipedia.org/wiki/Sino-Russian_border_conflicts,Amur engagements and Albazin sieges. Joseon expedition years only
+Q4080178,Q186096,1662,1664,2,https://en.wikipedia.org/wiki/Bashkir_rebellion_of_1662%E2%80%931664,Russian forces against the Bashkirs
+Q646322,Q157367,1673,1678,2,https://en.wikipedia.org/wiki/Franco-Dutch_War,French and Dutch war with English and Spanish and Brandenburg entry dates
+Q646322,Q170072,1672,1678,2,https://en.wikipedia.org/wiki/Franco-Dutch_War,French and Dutch war with English and Spanish and Brandenburg entry dates
+Q646322,Q179876,1672,1674,2,https://en.wikipedia.org/wiki/Franco-Dutch_War,French and Dutch war with English and Spanish and Brandenburg entry dates
+Q646322,Q600093,1673,1678,2,https://en.wikipedia.org/wiki/Franco-Dutch_War,French and Dutch war with English and Spanish and Brandenburg entry dates
+Q646322,Q70972,1672,1678,2,https://en.wikipedia.org/wiki/Franco-Dutch_War,French and Dutch war with English and Spanish and Brandenburg entry dates
+Q660004,Q12560,1676,1681,2,https://en.wikipedia.org/wiki/Russo-Turkish_War_(1672%E2%80%931681),Chyhyryn campaigns through settlement within Wikidata dates
+Q660004,Q160440,1676,1681,2,https://en.wikipedia.org/wiki/Russo-Turkish_War_(1672%E2%80%931681),Chyhyryn campaigns through settlement within Wikidata dates
+Q660004,Q186096,1676,1681,2,https://en.wikipedia.org/wiki/Russo-Turkish_War_(1672%E2%80%931681),Chyhyryn campaigns through settlement within Wikidata dates
+Q18204735,Q1923401,1678,1680,2,https://en.wikipedia.org/wiki/Dzungar_conquest_of_Altishahr,Dzungar intervention in the Yarkent Khanate
+Q109592119,Q33296,1679,1681,2,https://en.wikipedia.org/wiki/Rathore_rebellion_(1679%E2%80%931707),Initial Mughal campaigns in Marwar through the revolt of Prince Akbar
+Q15643653,Q17500081,1679,1684,2,https://en.wikipedia.org/wiki/Tibet%E2%80%93Ladakh%E2%80%93Mughal_war,Ganden Phodrang and dated Mughal relief of Ladakh
+Q15643653,Q33296,1683,1683,2,https://en.wikipedia.org/wiki/Tibet%E2%80%93Ladakh%E2%80%93Mughal_war,Ganden Phodrang and dated Mughal relief of Ladakh
+Q1145341,Q186096,1681,1684,2,https://en.wikipedia.org/wiki/Bashkir_rebellion_of_1681%E2%80%931684,Tsarist forces against the Bashkirs
+Q673556,Q174306,1684,1684,2,https://en.wikipedia.org/wiki/War_of_the_Reunions,Genoa in the year of the bombardment
+Q673556,Q70972,1683,1684,2,https://en.wikipedia.org/wiki/War_of_the_Reunions,Genoa in the year of the bombardment
+Q673556,Q80702,1683,1684,2,https://en.wikipedia.org/wiki/War_of_the_Reunions,Genoa in the year of the bombardment
+Q2980846,Q12560,1686,1686,1,https://en.wikipedia.org/wiki/Second_Tarnovo_Uprising,Disputed historicity of the Tarnovo revolt
+Q152218,Q170072,1688,1697,2,https://en.wikipedia.org/wiki/Nine_Years'_War,French P710 against Dutch and later allied forces
+Q152218,Q179876,1689,1697,2,https://en.wikipedia.org/wiki/Nine_Years'_War,French P710 against Dutch and later allied forces
+Q152218,Q3591895,1690,1696,2,https://en.wikipedia.org/wiki/Nine_Years'_War,French P710 against Dutch and later allied forces
+Q152218,Q80702,1689,1697,2,https://en.wikipedia.org/wiki/Nine_Years'_War,French P710 against Dutch and later allied forces
+Q6808293,Q1923401,1688,1697,2,https://en.wikipedia.org/wiki/Dzungar%E2%80%93Qing_Wars,First war and dated later campaigns. 1720 Tibet expedition folded into this war. No Dzungar polygon after 1756
+Q6808293,Q1923401,1718,1718,2,https://en.wikipedia.org/wiki/Dzungar%E2%80%93Qing_Wars,First war and dated later campaigns. 1720 Tibet expedition folded into this war. No Dzungar polygon after 1756
+Q6808293,Q1923401,1723,1723,2,https://en.wikipedia.org/wiki/Dzungar%E2%80%93Qing_Wars,First war and dated later campaigns. 1720 Tibet expedition folded into this war. No Dzungar polygon after 1756
+Q6808293,Q1923401,1731,1732,2,https://en.wikipedia.org/wiki/Dzungar%E2%80%93Qing_Wars,First war and dated later campaigns. 1720 Tibet expedition folded into this war. No Dzungar polygon after 1756
+Q6808293,Q1923401,1755,1756,2,https://en.wikipedia.org/wiki/Dzungar%E2%80%93Qing_Wars,First war and dated later campaigns. 1720 Tibet expedition folded into this war. No Dzungar polygon after 1756
+Q6808293,Q8733,1688,1697,2,https://en.wikipedia.org/wiki/Dzungar%E2%80%93Qing_Wars,First war and dated later campaigns. 1720 Tibet expedition folded into this war. No Dzungar polygon after 1756
+Q6808293,Q8733,1718,1718,2,https://en.wikipedia.org/wiki/Dzungar%E2%80%93Qing_Wars,First war and dated later campaigns. 1720 Tibet expedition folded into this war. No Dzungar polygon after 1756
+Q6808293,Q8733,1723,1723,2,https://en.wikipedia.org/wiki/Dzungar%E2%80%93Qing_Wars,First war and dated later campaigns. 1720 Tibet expedition folded into this war. No Dzungar polygon after 1756
+Q6808293,Q8733,1731,1732,2,https://en.wikipedia.org/wiki/Dzungar%E2%80%93Qing_Wars,First war and dated later campaigns. 1720 Tibet expedition folded into this war. No Dzungar polygon after 1756
+Q6808293,Q8733,1755,1758,2,https://en.wikipedia.org/wiki/Dzungar%E2%80%93Qing_Wars,First war and dated later campaigns. 1720 Tibet expedition folded into this war. No Dzungar polygon after 1756
+Q106959443,Q12183875,1699,1702,2,https://en.wikipedia.org/wiki/Maghrebi_war_(1699%E2%80%931702),Morocco in the Maghrebi war. Algiers and Tunis lack separate keys
+Q55627998,Q2907860,1703,1703,2,https://en.wikipedia.org/wiki/Ottoman_invasion_of_western_Georgia_(1703),Ottoman P710 expedition against the Georgian polities
+Q2019589,Q186096,1704,1711,2,https://en.wikipedia.org/wiki/Bashkir_rebellion_of_1704%E2%80%931711,Russian forces against the Bashkirs
+Q4098701,Q186096,1707,1708,2,https://en.wikipedia.org/wiki/Bulavin_Rebellion,Tsarist forces against the Don rebellion
+Q4552449,Q80702,1712,1712,2,https://en.wikipedia.org/wiki/Huilliche_uprising_of_1712,Spanish forces in Chiloé
+Q1418582,Q18234383,1722,1722,2,https://en.wikipedia.org/wiki/Russo-Persian_War_(1722%E2%80%931723),Caspian campaign. Safavid mapping ends with the loss of Isfahan
+Q1418582,Q34266,1722,1723,2,https://en.wikipedia.org/wiki/Russo-Persian_War_(1722%E2%80%931723),Caspian campaign. Safavid mapping ends with the loss of Isfahan
+Q135276124,Q12560,1726,1727,2,https://en.wikipedia.org/wiki/Ottoman%E2%80%93Hotaki_War_(1726%E2%80%931727),Ottoman campaign against Hotak forces
+Q135276124,Q627449,1726,1727,2,https://en.wikipedia.org/wiki/Ottoman%E2%80%93Hotaki_War_(1726%E2%80%931727),Ottoman campaign against Hotak forces
+Q2913821,Q160440,1735,1735,2,https://en.wikipedia.org/wiki/Ottoman%E2%80%93Persian_War_(1730%E2%80%931735),Ottoman P710 and Crimean expedition. No continuous Safavid polygon for the restored regime
+Q212658,Q153136,1733,1735,2,https://en.wikipedia.org/wiki/War_of_the_Polish_Succession,Polish succession and Italian campaign
+Q212658,Q165154,1733,1735,2,https://en.wikipedia.org/wiki/War_of_the_Polish_Succession,Polish succession and Italian campaign
+Q212658,Q172107,1733,1735,2,https://en.wikipedia.org/wiki/War_of_the_Polish_Succession,Polish succession and Italian campaign
+Q212658,Q34266,1733,1735,2,https://en.wikipedia.org/wiki/War_of_the_Polish_Succession,Polish succession and Italian campaign
+Q212658,Q70972,1733,1735,2,https://en.wikipedia.org/wiki/War_of_the_Polish_Succession,Polish succession and Italian campaign
+Q212658,Q80702,1734,1735,2,https://en.wikipedia.org/wiki/War_of_the_Polish_Succession,Polish succession and Italian campaign
+Q4080180,Q34266,1735,1740,2,https://en.wikipedia.org/wiki/Bashkir_rebellion_of_1735%E2%80%931740,Imperial forces against the Bashkirs
+Q6827726,Q8733,1735,1736,2,https://en.wikipedia.org/wiki/Miao_Rebellion_(1735%E2%80%931736),Qing government against Miao insurgents
+Q32929,Q153136,1740,1748,2,https://en.wikipedia.org/wiki/War_of_the_Austrian_Succession,Austrian succession with allied interventions. Silesian phases supply Prussian participation
+Q32929,Q161885,1743,1748,2,https://en.wikipedia.org/wiki/War_of_the_Austrian_Succession,Austrian succession with allied interventions. Silesian phases supply Prussian participation
+Q32929,Q165154,1741,1748,2,https://en.wikipedia.org/wiki/War_of_the_Austrian_Succession,Austrian succession with allied interventions. Silesian phases supply Prussian participation
+Q32929,Q170072,1744,1748,2,https://en.wikipedia.org/wiki/War_of_the_Austrian_Succession,Austrian succession with allied interventions. Silesian phases supply Prussian participation
+Q32929,Q174306,1745,1748,2,https://en.wikipedia.org/wiki/War_of_the_Austrian_Succession,Austrian succession with allied interventions. Silesian phases supply Prussian participation
+Q32929,Q256961,1741,1745,2,https://en.wikipedia.org/wiki/War_of_the_Austrian_Succession,Austrian succession with allied interventions. Silesian phases supply Prussian participation
+Q32929,Q70972,1741,1748,2,https://en.wikipedia.org/wiki/War_of_the_Austrian_Succession,Austrian succession with allied interventions. Silesian phases supply Prussian participation
+Q32929,Q80702,1741,1748,2,https://en.wikipedia.org/wiki/War_of_the_Austrian_Succession,Austrian succession with allied interventions. Silesian phases supply Prussian participation
+Q5420989,Q2637089,1742,1751,2,https://en.wikipedia.org/wiki/Maratha_invasions_of_Bengal,Maratha incursions from the infobox start against Bengal under the Nawabs
+Q5420989,Q83618,1742,1751,2,https://en.wikipedia.org/wiki/Maratha_invasions_of_Bengal,Maratha incursions from the infobox start against Bengal under the Nawabs
+Q10935020,Q8733,1757,1759,2,https://en.wikipedia.org/wiki/Revolt_of_the_Altishahr_Khojas,Qing expedition against the Khojas
+Q1659789,Q172107,1768,1769,2,https://en.wikipedia.org/wiki/Koliivshchyna,Commonwealth and Russian armies against the Haidamaks
+Q1659789,Q34266,1768,1769,2,https://en.wikipedia.org/wiki/Koliivshchyna,Commonwealth and Russian armies against the Haidamaks
+Q172313,Q80702,1768,1769,2,https://en.wikipedia.org/wiki/Louisiana_Rebellion_of_1768,Spanish repression of the Louisiana revolt
+Q874784,Q172107,1768,1772,2,https://en.wikipedia.org/wiki/Bar_Confederation,Crown and Russian armies against Bar. French intervention from 1770
+Q874784,Q34266,1768,1772,2,https://en.wikipedia.org/wiki/Bar_Confederation,Crown and Russian armies against Bar. French intervention from 1770
+Q874784,Q70972,1770,1772,2,https://en.wikipedia.org/wiki/Bar_Confederation,Crown and Russian armies against Bar. French intervention from 1770
+Q28949606,Q3045696,1769,1772,2,https://en.wikipedia.org/wiki/Dano-Algerian_War,Danish expedition against the North African regencies
+Q28949606,Q4899891,1769,1772,2,https://en.wikipedia.org/wiki/Dano-Algerian_War,Danish expedition against the North African regencies
+Q28949606,Q62651,1769,1772,2,https://en.wikipedia.org/wiki/Dano-Algerian_War,Danish expedition against the North African regencies
+Q154100,Q34266,1773,1775,2,https://en.wikipedia.org/wiki/Pugachev's_Rebellion,Imperial army against Pugachev
+Q157548,Q153136,1778,1779,2,https://en.wikipedia.org/wiki/War_of_the_Bavarian_Succession,Habsburg and Prussian and Saxon forces
+Q157548,Q156199,1778,1779,2,https://en.wikipedia.org/wiki/War_of_the_Bavarian_Succession,Habsburg and Prussian and Saxon forces
+Q157548,Q27306,1778,1779,2,https://en.wikipedia.org/wiki/War_of_the_Bavarian_Succession,Habsburg and Prussian and Saxon forces
+Q1806552,Q80702,1780,1783,2,https://en.wikipedia.org/wiki/Rebellion_of_T%C3%BApac_Amaru_II,Spanish forces against Andean insurgents
+Q15909493,Q8733,1781,1781,2,https://en.wikipedia.org/wiki/Jahriyya_revolt,Qing forces against Jahriyya insurgents
+Q21643553,Q34266,1783,1783,2,https://en.wikipedia.org/wiki/Kuban_Nogai_uprising,Russian army against the Nogai
+Q16849463,Q1062422,1788,1788,2,https://en.wikipedia.org/wiki/Tavoy_campaign_(1788),Tavoy campaign
+Q16849463,Q869,1788,1788,2,https://en.wikipedia.org/wiki/Tavoy_campaign_(1788),Tavoy campaign
+Q2270170,Q1078602,1788,1789,2,https://en.wikipedia.org/wiki/Sino-Nepalese_War,First invasion of Tibet. Later Qing campaign outside Wikidata dates
+Q2270170,Q17500081,1788,1789,2,https://en.wikipedia.org/wiki/Sino-Nepalese_War,First invasion of Tibet. Later Qing campaign outside Wikidata dates
+Q104901667,Q1062422,1792,1794,2,https://en.wikipedia.org/wiki/Burmese%E2%80%93Siamese_War_(1792%E2%80%931794),Konbaung and Siam
+Q104901667,Q869,1792,1794,2,https://en.wikipedia.org/wiki/Burmese%E2%80%93Siamese_War_(1792%E2%80%931794),Konbaung and Siam
+Q18817,Q142,1792,1797,2,https://en.wikipedia.org/wiki/War_of_the_First_Coalition,Coalition entry and exit dates. French key spans the republic transition
+Q18817,Q153136,1792,1797,2,https://en.wikipedia.org/wiki/War_of_the_First_Coalition,Coalition entry and exit dates. French key spans the republic transition
+Q18817,Q161885,1793,1797,2,https://en.wikipedia.org/wiki/War_of_the_First_Coalition,Coalition entry and exit dates. French key spans the republic transition
+Q18817,Q165154,1792,1796,2,https://en.wikipedia.org/wiki/War_of_the_First_Coalition,Coalition entry and exit dates. French key spans the republic transition
+Q18817,Q170072,1793,1795,2,https://en.wikipedia.org/wiki/War_of_the_First_Coalition,Coalition entry and exit dates. French key spans the republic transition
+Q18817,Q170174,1796,1797,2,https://en.wikipedia.org/wiki/War_of_the_First_Coalition,Coalition entry and exit dates. French key spans the republic transition
+Q18817,Q173065,1793,1796,2,https://en.wikipedia.org/wiki/War_of_the_First_Coalition,Coalition entry and exit dates. French key spans the republic transition
+Q18817,Q27306,1792,1795,2,https://en.wikipedia.org/wiki/War_of_the_First_Coalition,Coalition entry and exit dates. French key spans the republic transition
+Q18817,Q45670,1793,1797,2,https://en.wikipedia.org/wiki/War_of_the_First_Coalition,Coalition entry and exit dates. French key spans the republic transition
+Q18817,Q80702,1793,1795,2,https://en.wikipedia.org/wiki/War_of_the_First_Coalition,Coalition entry and exit dates. French key spans the republic transition
+Q849176,Q153136,1794,1794,2,https://en.wikipedia.org/wiki/Ko%C5%9Bciuszko_Uprising,Russian and Prussian and Austrian intervention. Commonwealth key ends before the uprising
+Q849176,Q27306,1794,1794,2,https://en.wikipedia.org/wiki/Ko%C5%9Bciuszko_Uprising,Russian and Prussian and Austrian intervention. Commonwealth key ends before the uprising
+Q849176,Q34266,1794,1794,2,https://en.wikipedia.org/wiki/Ko%C5%9Bciuszko_Uprising,Russian and Prussian and Austrian intervention. Commonwealth key ends before the uprising
+Q6827724,Q8733,1795,1799,2,https://en.wikipedia.org/wiki/Miao_Rebellion_(1795%E2%80%931806),Qing government against Miao insurgents. Review stops at 1799
+Q107404796,Q1062422,1797,1798,2,https://en.wikipedia.org/wiki/Burmese%E2%80%93Siamese_War_(1797%E2%80%931798),Burmese and Siamese campaigns in Lan Na
+Q107404796,Q869,1797,1798,2,https://en.wikipedia.org/wiki/Burmese%E2%80%93Siamese_War_(1797%E2%80%931798),Burmese and Siamese campaigns in Lan Na

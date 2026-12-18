@@ -2,6 +2,7 @@
 
 import csv
 import json
+import re
 from collections import defaultdict
 from collections.abc import Iterable, Iterator
 from dataclasses import dataclass, field
@@ -66,6 +67,17 @@ SELECT DISTINCT ?war ?actor ?actorLabel ?joined ?left WHERE {
   OPTIONAL { ?statement pq:P580 ?joined }
   OPTIONAL { ?statement pq:P582 ?left }
   SERVICE wikibase:label { bd:serviceParam wikibase:language "en". }
+}
+"""
+
+# Verify the English sitelink for reviewed items missed by the class/date
+# query. Some only have P585, or no machine-readable interval at all.
+SUPPLEMENT = """
+SELECT DISTINCT ?war ?article ?start ?end WHERE {
+  VALUES ?war { WARS }
+  ?article schema:about ?war ; schema:isPartOf <https://en.wikipedia.org/> .
+  OPTIONAL { ?war wdt:P580 ?start }
+  OPTIONAL { ?war wdt:P582 ?end }
 }
 """
 
@@ -158,9 +170,9 @@ def query(sparql: str) -> list[dict[str, str]]:
              for k, v in row.items()} for row in rows]
 
 
-def batched_query(sparql: str, ids: set[str]) -> list[dict[str, str]]:
+def batched_query(sparql: str, ids: set[str], size: int = 55) -> list[dict[str, str]]:
     rows = []
-    for batch in batched(sorted(ids), 55):
+    for batch in batched(sorted(ids), size):
         values = " ".join(f"wd:{qid}" for qid in batch)
         rows.extend(query(sparql.replace("WARS", values)))
     return rows
@@ -197,6 +209,7 @@ class Claim(NamedTuple):
     actor: str
     joined: str
     left: str
+    curated: int = 0
 
     @classmethod
     def from_row(cls, row: dict[str, str]) -> "Claim":
@@ -275,15 +288,65 @@ def candidates() -> tuple[dict[str, Candidate], dict[str, str]]:
             if "article" in row:
                 english.add(qid)
                 war.article = row["article"]
-                # Two incorrect labels identified in wikidata_wars.csv.
-                if war.name == qid or qid in {"Q15542964", "Q122678244"}:
+                # Incorrect or incomplete labels identified during review.
+                if war.name == qid or qid in {"Q15542964", "Q122678244", "Q7573336", "Q3427966"}:
                     war.name = unquote(war.article.split("/wiki/")[-1]).replace("_", " ")
         for row in query(participants) if participants else batched_query(PARTICIPANTS, english):
             if row["war"] not in english:
                 continue
             war = wars[row["war"]]
             add(war, row, war.years(), set(), Claim.from_row(row))
+    # Fetch P710 for these items too. The checklist provides the reviewed
+    # article dates when the standard query cannot construct a candidate.
+    extra = {row["qid"]: row for row in table("checklist")
+             if row["qid"] not in wars and row["result"] == "fixed"}
+    if not all(re.fullmatch(r"Q[1-9]\d*", qid) for qid in extra):
+        raise ValueError("Invalid supplemental war QID")
+    for row in batched_query(SUPPLEMENT, set(extra)):
+        qid = row["war"]
+        review = extra[qid]
+        start, end = int(review["from"]), int(review["to"])
+        article = unquote(row["article"].split("/wiki/")[-1]).replace("_", " ")
+        if article != review["war"] or not START <= start <= end < boundary:
+            raise ValueError(f"Check supplemental Wikidata war {qid}: {article}")
+        for prop, year in (("start", start), ("end", end)):
+            if prop in row and int(row[prop][:4]) != year:
+                print(f"Review {qid} {prop}: Wikidata {row[prop][:4]}, article {year}")
+        wars[qid] = Candidate(qid, article, start, end, article=row["article"])
+    if missing := extra.keys() - wars.keys():
+        raise ValueError(f"Unknown supplemental Wikidata wars: {sorted(missing)}")
+    for row in batched_query(PARTICIPANTS, set(extra)):
+        war = wars[row["war"]]
+        add(war, row, war.years(), set(), Claim.from_row(row))
     return wars, labels
+
+
+def apply_curated(wars: dict[str, Candidate], states: States) -> set[str]:
+    """Use reviewed intervals before selection and folding, without promoting them to grade 3."""
+    reviewed: set[tuple[str, str]] = set()
+    overrides = {(r["war"], r["qid"]) for r in table("participation")}
+    for row in table("curated"):
+        qid, actor = row["war"], row["qid"]
+        start, end = int(row["from"]), int(row["to"])
+        grade = int(row["grade"])
+        if (qid not in wars or actor not in states or (qid, actor) in overrides
+                or grade not in (1, 2) or not row["note"].strip()
+                or not re.fullmatch(r"https://en\.wikipedia\.org/wiki/\S+", row["source"])):
+            raise ValueError(f"Invalid curated participation: {row}")
+        war = wars[qid]
+        if not war.start <= start <= end <= war.end or end >= CLIOPATRIA["from"]:
+            raise ValueError(f"Invalid curated dates: {row}")
+        # A reviewed span may narrow an unqualified P710 (e.g. a truce).
+        if (qid, actor) not in reviewed:
+            war.actors.pop(actor, None)
+            reviewed.add((qid, actor))
+        for year in range(start, end + 1):
+            if year in war.actors[actor]:
+                raise ValueError(f"Overlapping curated dates: {row}")
+            if year not in states[actor]:
+                raise ValueError(f"Unmapped curated participant in {year}: {row}")
+            war.actors[actor][year].add(Claim(qid, actor, "", "", grade))
+    return {qid for qid, _ in reviewed}
 
 
 def select(wars: dict[str, Candidate], states: States) -> tuple[dict[str, str], dict[str, str], dict[str, str]]:
@@ -399,6 +462,8 @@ class Evidence:
     def grade(self, claim: Claim, target: str, entity: str, year: int, fold: dict[str, str]) -> int:
         # A component retains its own date and statement flags. Dated evidence
         # can corroborate the participation anywhere along its fold path.
+        if claim.curated == 1:
+            return 1
         war = claim.war
         while True:
             if (war, entity, year) in self.documented:
@@ -410,12 +475,18 @@ class Evidence:
 
 
 def evidence(ids: set[str], wars: dict[str, Candidate], states: States, hb_by_gw: dict[str, str]) -> Evidence:
-    # Keep later WDQS batches reusable when reviewing early wars.
+    # Keep existing query caches reusable. New parents can each have many
+    # dated descendants, so request these in smaller groups.
+    additions = {r["qid"] for r in table("checklist") if r["result"] in {"fixed", "folded"}}
+    if missing := additions - ids:
+        raise ValueError(f"Missing reviewed Wikidata wars or components: {sorted(missing)}")
+    ids = ids - additions
     early = {qid for qid in ids if wars[qid].end < CLIOPATRIA["from"]}
 
     def rows(sparql: str) -> Iterator[dict[str, str]]:
         yield from batched_query(sparql, ids - early)
         yield from batched_query(sparql, early)
+        yield from batched_query(sparql, additions, 16 if sparql == EVENTS else 55)
 
     result = Evidence()
     for row in rows(SIGNALS):
@@ -438,7 +509,10 @@ def wikidata_conflicts(active: dict[int, dict[str, str]], gw_by_hb: dict[str, in
     hb_by_gw = {str(gw): hb for hb, gw in gw_by_hb.items()}
     wars, labels = candidates()
     states = state_codes()
+    curated = apply_curated(wars, states)
     kinds, excluded, fold = select(wars, states)
+    if missing := curated - kinds.keys() - fold.keys():
+        raise ValueError(f"Unselected curated wars: {sorted(missing)}")
     signals = evidence(kinds.keys() | fold.keys(), wars, states, hb_by_gw)
     overrides = defaultdict(dict)
     reasons = {}

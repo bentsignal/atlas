@@ -299,7 +299,6 @@ Q135067868,exclude,Intermittent Banten campaigns against Pajajaran over five dec
 Q7109948,exclude,Occupation and separate Ottoman campaigns in Habesh with changing parties
 Q1754778,exclude,Portuguese expeditions and intervening client rule in Jaffna
 Q104852948,exclude,Separate anti-Ottoman revolts. Retain the dated Venetian war
-Q164432,exclude,Eighty Years' War includes the Twelve Years' Truce. Retain eligible phases
 Q186336,exclude,Dutch Revolt duplicates the wider Eighty Years' War
 Q377269,exclude,Dutch-Portuguese campaigns in separate theatres across six decades
 Q1615804,exclude,Hessian succession dispute began decades before the fighting
@@ -334,3 +333,175 @@ Q135263667,interstate,Brunei and Sulu conflict. Limit Spain to 1769
 Q762191,interstate,Indian Ocean conflict only. Separate the Ethiopian-Adal war
 Q3044986,Q78994,English Wars label already grouped under the reviewed Napoleonic Wars
 Q60826347,civil,Georgian succession struggle. Restrict the united kingdom to dated fighting under George VIII
+Q4446152,interstate,Jurchen campaigns against the Song dynasty — Four dated campaigns. Final 1233–34 campaign already under the Mongol conquest of Jin
+Q14750447,interstate,Mongol conquest of Western Xia — Two campaigns clipped to each polity’s polygon
+Q702266,interstate,Mongol invasions of Korea — Nine dated expeditions. Omit years between invasions
+Q400061,interstate,Mongol conquest of the Song dynasty — Campaign phases excluding the succession breaks. Yuan uses the combined Mongol key. No Song polygon in 1279
+Q208156,interstate,Mongol invasions of Japan — Two expeditions only. Goryeo lacks its own polygon in both years
+Q112524,civil,Red Turban Rebellion — Yuan government against the Red Turbans
+Q58729,civil,Ispah rebellion — Yuan P710 against the Ispah rebels
+Q11087779,interstate,Ming campaign against the Uriankhai — Ming expedition against the Uriankhai
+Q1207697,civil,Jingnan Campaign — Ming central government against the Yan prince
+Q11087883,interstate,Yongle Emperor's campaigns against the Mongols — Five expeditions. Only the 1414 campaign was against the Oirats
+Q1196236,interstate,Tumu Crisis — Oirat confederation against Ming
+Q7302105,civil,Rebellion of Cao Qin — Ming government against Cao Qin
+Q15665692,civil,Prince of Anhua rebellion — Ming P710 against the rebel prince
+Q11457612,civil,Prince of Ning rebellion — Ming P710 against the rebel prince
+Q576338,interstate,Japanese invasions of Korea — Joseon and Toyotomi forces across the war. Ming expeditions on either side of the 1594–96 truce
+Q3427966,interstate,Transition from Ming to Qing — Circa start. Liaodong through the mainland and coastal campaigns. Separate Three Feudatories revolt and final Taiwan expedition
+Q53776731,civil,Late Ming peasant rebellions — Ming government against rebel armies. Shun only after proclamation
+Q490348,interstate,Later Jin invasion of Joseon — Later Jin against Joseon and Ming forces
+Q487757,interstate,Qing invasion of Joseon — Qing invasion of Joseon. No Ming relief participation inferred
+Q1065867,interstate,Sino-Russian border conflicts — Amur engagements and Albazin sieges. Joseon expedition years only
+Q112501,civil,Revolt of the Three Feudatories — Qing P710 against former feudatories. Separate from the Southern Ming campaigns
+Q6808293,interstate,Dzungar–Qing Wars — First war and dated later campaigns. 1720 Tibet expedition folded into this war. No Dzungar polygon after 1756
+Q6827726,civil,Miao Rebellion of 1735–36 — Qing government against Miao insurgents
+Q10935020,interstate,Revolt of the Altishahr Khojas — Qing expedition against the Khojas
+Q15909493,civil,Jahriyya revolt — Qing forces against Jahriyya insurgents
+Q6827724,civil,Miao Rebellion of 1795–1806 — Qing government against Miao insurgents. Review stops at 1799
+Q2448644,interstate,Mongol invasions of Vietnam — Separate invasions of Đại Việt and Champa
+Q531916,interstate,First Mongol invasion of Burma — Three dated invasions. Omit intervening truces
+Q2672432,interstate,Mongol invasion of Java — Yuan expedition. No separate Kediri or Majapahit polygon in 1293
+Q16933803,interstate,Second Mongol invasion of Burma — Yuan expedition against Myinsaing
+Q1112854,interstate,Ming–Hồ War — Hồ state mapping ends with the last independent polygon in 1406
+Q1848807,civil,Lam Sơn uprising — Ming army against Lam Sơn
+Q108311593,civil,Lê Ngã rebellion — Ming army against Lê Ngã
+Q3702778,interstate,Luchuan–Pingmian campaigns — Dated Ming campaigns against Mong Mao
+Q16141404,interstate,Burmese–Siamese War (1563–1564) — White Elephant war
+Q20991943,interstate,Burmese–Siamese War (1568–1569) — Siege and fall of Ayutthaya
+Q27627985,interstate,Cambodian–Spanish War — Cambodian conflict and Spanish expedition. Later 1599 fighting outside Wikidata interval
+Q106514633,interstate,Burmese–Siamese War of 1609-1622 — Circa start. Toungoo and Ayutthaya in the Tenasserim dispute
+Q16849463,interstate,Tavoy campaign (1788) — Tavoy campaign
+Q104901667,interstate,Burmese–Siamese War of 1792-1794 — Konbaung and Siam
+Q6864869,interstate,Ming–Kotte War — 1410 or 1411. No Kotte key until 1415
+Q124661299,interstate,Bahmani–Vijayanagar War — First dated war only. No extrapolation to the entire rivalry
+Q7443382,interstate,Kazakh–Uzbek War (1509–1510) — Kazakh campaign. No active Bukhara key yet
+Q2357384,extrastate,Portuguese conquest of Goa — P710 parties in the Goa expedition
+Q86750730,interstate,Mughal conquest of Garha — Mughal conquest of Garha
+Q42376538,interstate,Akbar's conquest of Gujarat — Mughal conquest of Gujarat
+Q86750723,interstate,Mughal conquest of Malwa — Initial Mughal invasion and reconquest of Malwa
+Q27958733,extrastate,War of the League of the Indies — Portuguese posts. Separate dates for Goa and Chaul and the Acehnese attack on Malacca
+Q29025828,interstate,Mughal conquest of Bengal — Initial Mughal campaign against the Bengal Sultanate only
+Q125457822,interstate,Mughal conquest of Kashmir — Mughal conquest and subsequent resistance. Chak rule ends in 1586
+Q28123383,extrastate,Portuguese invasion of the Jaffna kingdom (1591) — Portuguese and Jaffna P710 parties
+Q116811948,interstate,Mughal conquest of Bakla — Mughal conquest of Bakla
+Q4696281,interstate,Ahom–Mughal conflicts — Dated Mughal expeditions and Ahom counterattacks only
+Q130328799,interstate,Mughal Central Asia campaign — Mughal expedition to Balkh and Bukhara resistance
+Q18204735,interstate,Dzungar conquest of Altishahr — Dzungar intervention in the Yarkent Khanate
+Q15643653,interstate,Tibet-Ladakh-Mughal War of 1679-1684 — Ganden Phodrang and dated Mughal relief of Ladakh
+Q139845,interstate,Deccan wars — Deccan campaign. Both P710 states. No separate Maratha key after 1690 in this period
+Q4122573,extrastate,Child's War — Mughal P710. No separate English company polygon at this date
+Q5420989,interstate,Maratha invasions of Bengal — Maratha incursions from the infobox start against Bengal under the Nawabs
+Q2270170,interstate,Sino-Nepalese War — First invasion of Tibet. Later Qing campaign outside Wikidata dates
+Q3119106,interstate,Moroccan invasion of the Songhai Empire — Saadi expedition and resistance. Songhai key through Tondibi only. Mali at Djenné in 1599
+Q898763,interstate,Ottoman–Portuguese conflicts of 1586–1589 — Ottoman and Portuguese expeditions in East Africa
+Q106959443,interstate,Maghrebi War — Morocco in the Maghrebi war. Algiers and Tunis lack separate keys
+Q28949606,interstate,Danish–Algerian War — Danish expedition against the North African regencies
+Q123419661,interstate,Inca-Colla War — Inca army against Colla
+Q65119540,interstate,Chimor–Inca War — Approximate conquest of Chimor
+Q1763918,civil,Inca Civil War — Rival Inca armies before the Spanish invasion
+Q636771,extrastate,Spanish conquest of the Inca Empire — Spanish imperial expeditions at Cajamarca and Cusco and Vilcabamba. P710 Inca to 1533. Remnant absent by 1572
+Q528758,extrastate,Mixtón War — Spanish crown P710 against the Caxcan
+Q7701256,extrastate,Tepehuán Revolt — Spanish crown P710 against the Tepehuán
+Q1547791,extrastate,Pueblo Revolt — Spanish crown P710 in New Mexico
+Q4552449,extrastate,1712 Huilliche rebellion — Spanish forces in Chiloé
+Q172313,extrastate,Louisiana Rebellion of 1768 — Spanish repression of the Louisiana revolt
+Q1806552,extrastate,Rebellion of Túpac Amaru II — Spanish forces against Andean insurgents
+Q1187521,interstate,Crusade of Barbastro — Aragon and papal forces at Barbastro
+Q18008716,interstate,Siege of Toledo (1085) — Wikidata starts in 1081 and the infobox in 1084. Final siege only. Taifa key ends before surrender
+Q51653,interstate,Crusade of 1101 — Crusader and Seljuk armies in Anatolia
+Q847851,interstate,Norwegian Crusade — Norwegian expedition. Jerusalem and Venice and Fatimid garrison at Sidon
+Q16830128,interstate,Venetian Crusade — Venetian expedition and Levantine campaigns
+Q51655,interstate,Third Crusade — Acre and Levant with separate dates for royal expeditions and the Anatolian crossing
+Q646409,interstate,Crusade of 1197 — Imperial expedition against the Ayyubids
+Q51656,interstate,Fourth Crusade — Venice at Zara and Constantinople. French crusaders are not equated with the crown
+Q51657,interstate,Albigensian Crusade — Toulouse after the break with the crusaders. Direct royal expedition from 1226
+Q219697,interstate,Battle of Las Navas de Tolosa — P710 kingdoms and Almohads at Las Navas de Tolosa
+Q51659,interstate,Fifth Crusade — Hungarian expedition and Ayyubid and crusader forces in the Levant and Egypt
+Q51660,interstate,Sixth Crusade — Imperial and Sicilian expedition against the Ayyubids
+Q51661,interstate,Seventh Crusade — French P710. Separate the Egyptian campaign from the subsequent stay in the Levant
+Q7510393,interstate,Siege of Seville — Castile against the Almohads at Seville
+Q243684,interstate,Eighth Crusade — Tunis expedition against the Hafsids
+Q316743,interstate,Ninth Crusade — Edward and the Kingdom of Jerusalem against the Mamluks
+Q1552718,interstate,Granada War — Castilian and Aragonese crowns. Granada P710 key ends in 1491
+Q2917513,interstate,Mongol invasions of Georgia — First incursions and return to Georgia
+Q369560,interstate,Siege of Baghdad — Hülegü commanded the Mongol army. The Ilkhanate is not separately mapped yet
+Q2658255,internationalized-civil,Byzantine Civil War of 1341–1347 — Byzantine throne dispute. Serbian and Ottoman intervention dates
+Q916266,interstate,Capture of Gallipoli (1354) — Ottoman and Byzantine P710 in the capture of Gallipoli
+Q726261,civil,Ottoman Interregnum — Ottoman princes fighting over succession
+Q13041166,civil,Albanian revolt of 1432–1436 — Ottoman P710 against Albanian rebels
+Q160077,interstate,Fall of Constantinople — Ottoman P710 and Genoese and Venetian defenders. No Byzantine polygon in 1453
+Q20627484,interstate,Ottoman conquest of Lesbos — Genoese and Ottoman parties at Lesbos
+Q134937344,interstate,Ottoman–Persian wars — Dated Ottoman and Safavid P710 campaign distinct from the centuries-long series
+Q7109927,civil,Ottoman Civil War of 1509–13 — Rival Ottoman princes and the central army
+Q6569289,civil,Şahkulu Revolt — Ottoman P710 against the Qizilbash. No inference from Safavid support
+Q1049956,interstate,Hungarian campaign of 1527–1528 — Habsburg and Ottoman campaigns for Hungary
+Q4207617,interstate,Suleiman I's campaign of 1529 — Habsburg defense against the Ottoman expedition
+Q2524228,interstate,Italian War of 1551–1559 — French and Spanish conflict with Ottoman naval campaigns and papal intervention
+Q12877110,civil,Epirus revolt of 1611 — Ottoman government P710 against Epirus rebels
+Q16693088,interstate,Russo-Persian War of 1651–53 — Russian and Safavid conflict in the Caucasus
+Q4849424,civil,Bakhtrioni uprising — Safavid P710 against the Kakheti rebels
+Q660004,interstate,Second Russo-Turkish War — Chyhyryn campaigns through settlement within Wikidata dates
+Q2980846,civil,Second Tarnovo Uprising — Disputed historicity of the Tarnovo revolt
+Q26709211,civil,Karposh's Rebellion — Ottoman P710 in the Karposh revolt
+Q55627998,interstate,Ottoman invasion of western Georgia (1703) — Ottoman P710 expedition against the Georgian polities
+Q22947383,civil,Naqib al-Ashraf Revolt — Ottoman P710 against Jerusalem rebels
+Q4552486,interstate,1717 Omani invasion of Bahrain — Safavid P710 defense of Bahrain
+Q1418582,interstate,Russo-Persian War of 1722–23 — Caspian campaign. Safavid mapping ends with the loss of Isfahan
+Q135276124,interstate,Ottoman–Hotaki War (1726–1727) — Ottoman campaign against Hotak forces
+Q2913821,interstate,Ottoman–Persian War of 1730–1735 — Ottoman P710 and Crimean expedition. No continuous Safavid polygon for the restored regime
+Q1134220,interstate,Mongol invasion of Kievan Rus' — Kalka and the main invasion only. Cliopatria combines the Rus principalities
+Q4301654,interstate,First Mongol invasion of Hungary — Mongol and Hungarian armies
+Q4453239,interstate,Tver Uprising of 1327 — Tver and the Golden Horde
+Q2748243,civil,Kazan Rebellion of 1552–1556 — Russian forces in Kazan
+Q1361199,interstate,Conquest of the Khanate of Sibir — Different invasion dates. Only overlapping years with the Yermak campaign
+Q430726,interstate,Anglo-Spanish War — English and Dutch forces against the Spanish monarchy
+Q4126353,civil,Bolotnikov Rebellion — Tsarist forces against Bolotnikov
+Q4080178,civil,Bashkir rebellion of 1662—1664 — Russian forces against the Bashkirs
+Q646322,interstate,Franco-Dutch War — French and Dutch war with English and Spanish and Brandenburg entry dates
+Q673556,interstate,War of the Reunions — Genoa in the year of the bombardment
+Q152218,interstate,Nine Years' War — French P710 against Dutch and later allied forces
+Q2019589,civil,Bashkir rebellion of 1704–1711 — Russian forces against the Bashkirs
+Q4098701,civil,Bulavin Rebellion — Tsarist forces against the Don rebellion
+Q212658,interstate,War of the Polish Succession — Polish succession and Italian campaign
+Q32929,interstate,War of the Austrian Succession — Austrian succession with allied interventions. Silesian phases supply Prussian participation
+Q1659789,internationalized-civil,Koliivshchyna — Commonwealth and Russian armies against the Haidamaks
+Q874784,internationalized-civil,Bar Confederation — Crown and Russian armies against Bar. French intervention from 1770
+Q154100,civil,Pugachev's Rebellion — Imperial army against Pugachev
+Q157548,interstate,War of the Bavarian Succession — Habsburg and Prussian and Saxon forces
+Q21643553,civil,Kuban Nogai uprising — Russian army against the Nogai
+Q18817,interstate,War of the First Coalition — Coalition entry and exit dates. French key spans the republic transition
+Q849176,interstate,Kościuszko Uprising — Russian and Prussian and Austrian intervention. Commonwealth key ends before the uprising
+Q107404796,interstate,Burmese–Siamese War of 1797-1798 — Burmese and Siamese campaigns in Lan Na
+Q1145341,civil,Bashkir rebellion of 1681—1684 — Tsarist forces against the Bashkirs
+Q4080180,civil,Bashkir rebellion of 1735–1740 — Imperial forces against the Bashkirs
+Q23039105,civil,War of the Two Capitals — Yuan P710 in the succession struggle
+Q11078577,civil,Bozhou rebellion — Ming P710 suppressing the Bozhou revolt
+Q15094110,civil,Abaza rebellion — Ottoman P710 against Abaza
+Q108862186,interstate,Seven Months' War — Russian P710 against Kabardian factions
+Q136297284,interstate,Ghaznavid conquest of Multan — Ghaznavid P710 against Multan
+Q96177307,interstate,Mongol conquest of Eastern Xia — Eastern Xia campaigns within the broader Wikidata dates
+Q133855846,interstate,Circassian–Golden Horde War — Golden Horde P710 against Zichia
+Q122842001,interstate,Ottoman conquest of the Morea — Ottoman P710 against the Morea
+Q130289001,civil,Second Scutari-Ottoman War — Ottoman P710 against Scutari
+Q25477810,civil,Varvar Ali Pasha's Revolt — Ottoman P710 against Varvar Ali Pasha
+Q131286409,civil,Albanian Rebellion — Ottoman P710 against Albanian rebels
+Q6059644,interstate,Invasion of Gozo — Ottoman P710 against Hospitaller Gozo
+Q4838098,civil,Babur Mirza's Invasion of Khorasan — Rival Timurid armies under the combined key
+Q9182090,civil,Patrona Halil revolt — Ottoman P710 in the Patrona Halil uprising
+Q2397066,interstate,Mongol invasions of the Levant — Mamluk operations and the Ilkhanate after its separate map begins. No interpolation between invasions
+Q1052771,civil,Celali Revolts — Two main Anatolian phases only. Varvar Ali Pasha remains separate
+Q109592119,civil,Rajput War — Initial Mughal campaigns in Marwar through the revolt of Prince Akbar
+Q7573336,extrastate,Spanish conquest of Petén — Approximate dates. Restrict Spanish forces to Chʼichʼ and the assault on Nojpetén
+Q16932099,extrastate,Malay-Portuguese War — Initial Malacca and Sumatra campaigns only. No continuous participation in later wars
+Q673175,internationalized-civil,French Wars of Religion — Royal forces across the eight wars. Separate intervening peaces and fold the War of the Three Henrys
+Q164432,interstate,Eighty Years' War — Approximate onset. Skip the Twelve Years’ Truce and limit intervening crowns to their dated campaigns
+Q3539853,interstate,Battle of Ngọc Hồi-Đống Đa — Qing expedition against Tây Sơn. Only the closing year has a separate Tây Sơn polygon
+Q140077696,interstate,War of Mosul — Seljuk intervention at Mosul
+Q113993526,civil,Albanian revolt of 1566–1571 — Ottoman P710 against Albanian rebels
+Q134936356,interstate,Ghaznavid conquest of Sistan — Ghaznavids against the Saffarids. Conflicting endpoints
+Q682482,interstate,Separate Russo-Swedish war on the Finnish front
+Q166001,interstate,Separate Scanian campaigns through 1679
+Q760026,civil,Distinct revolt in Sicily
+Q2320981,interstate,Separate Irish succession struggle
+Q140690602,interstate,Glorious Revolution in England
