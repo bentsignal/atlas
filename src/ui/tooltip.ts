@@ -1,16 +1,16 @@
 import type { Map as MapLibreMap } from 'maplibre-gl'
 import { NO_DATA_COLOR } from '../config'
-import { displayName } from '../data/borders'
-import type { BorderCollection, BorderFeatureProps } from '../data/types'
+import { displayName, snapshotForYear } from '../data/borders'
+import type { BorderCollection, BorderFeatureProps, BorderSnapshot } from '../data/types'
 import type { Choropleth, MetricView } from '../map/choropleth'
 import type { Countries, CountryHit } from '../map/countries'
 import type { Metric } from '../metric'
 
-function historyLine({ entityFrom, entityTo, status }: BorderFeatureProps) {
+function historyLine({ entityFrom, entityTo, status }: BorderFeatureProps, snapshot?: BorderSnapshot) {
   const facts = []
-  // CShapes truncates lifetimes at its coverage edges.
-  if (entityTo != null && entityTo < 2019) {
-    facts.push(entityFrom == null || entityFrom === 1886 ? `until ${entityTo}` : `${entityFrom}–${entityTo}`)
+  // A snapshot boundary is not evidence of a founding or dissolution.
+  if (snapshot && entityTo != null && entityTo < snapshot.to) {
+    facts.push(entityFrom == null || entityFrom <= snapshot.from ? `until ${entityTo}` : `${entityFrom}–${entityTo}`)
   }
   if (status === 'dependency') facts.push('Dependency')
   return facts.join(' · ')
@@ -112,7 +112,7 @@ export function createTooltip(map: MapLibreMap, countries: Countries, choropleth
       const result = choropleth.valueFor(target.id)
       const details = result?.describe()
       name.textContent = displayName(country, year)
-      history.textContent = historyLine(country)
+      history.textContent = historyLine(country, snapshotForYear(countries.snapshots, year))
       chip.style.background = result?.color ?? NO_DATA_COLOR
       flag.hidden = !details?.flag
       if (details?.flag && flag.getAttribute('src') !== details.flag) flag.src = details.flag

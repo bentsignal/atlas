@@ -7,13 +7,31 @@ uv manages Python 3.13 and the Python dependencies.
 | Step | Result |
 | --- | --- |
 | `borders` | Writes Natural Earth countries except Antarctica to `public/data/borders/ne-modern.geojson` for 2020 onward. |
-| `sovereignty` | After both border steps, writes `public/data/sovereignty.json` for 1886–2024, licensed flag files and attribution. Reports unknown periods, mapped land shares and skipped licenses. |
+| `sovereignty` | After `borders` and `cshapes`, writes `public/data/sovereignty.json` for 1886–2024, licensed flag files and attribution. Reports unknown periods, mapped land shares and skipped licenses. |
+| `cliopatria` | Writes 1800–1885 borders to `public/data/borders/cliopatria.geojson`. Run after `cshapes` for the 1885/1886 area comparison. |
 | `cshapes` | Writes July 1 borders for 1886–2019 to `public/data/borders/cshapes.geojson`. Reports border changes, status counts, unmatched GW codes, mixed cases, spot checks, and any area weighting due to missing OWID population data. |
 | `metrics` | Writes published Gapminder, World Bank PIP and OWID series to `public/data/metrics/<id>.json` and metadata to `public/data/metrics/index.json`. Missing years stay null. |
 | `conflicts` | Writes annual state participation for 1900–2024 to `public/data/conflicts.json`. Reports code mappings, unmatched parties, war spot checks and distinct participants by decade. |
 | `validate` | Checks the generated files offline for duplicate border IDs, overlapping versions, invalid ranges, missing or invalid CShapes status, geometry and label issues, crosswalk weights, country codes, series lengths, conflict indices, levels, sources and active participants. |
 
-Both border steps index all available snapshots in `public/data/borders/index.json`.
+Each border step indexes all available snapshots in `public/data/borders/index.json`.
+
+### Cliopatria
+
+The [selection table](chronoglobe_pipeline/cliopatria_selection.csv) covers every
+in-range POLITY name. Ignore RELATION rows. Drop duplicate parents whose components
+cover their territory. Retain grouped holdings where the source has no finer rows.
+Use inclusive years clipped to the snapshot. Smaller priority numbers win overlaps
+only during shared years. Merge adjacent identical versions of the same name and entity.
+Check simultaneous polygons both before and after simplification and rounding.
+Weight unsimplified geometry with the same OWID population series as CShapes.
+Leave gaps uncovered and omit status. War and sovereignty have no early coverage.
+
+The [1885 to 1886 links](chronoglobe_pipeline/cliopatria_gw.csv) identify continuing
+units for review. The report compares original areas, with no adjustment for separate
+colonies or differences in mapped territory. Links imply no controller assignment.
+
+### CShapes
 
 For each CShapes version, the pipeline checks July 1 of the first and last displayed
 years against the Gleditsch–Ward state and microstate lists. It extends intervals
@@ -36,7 +54,7 @@ the next build. Refresh each OWID CSV and its metadata together.
 
 ## Sovereignty
 
-Run `uv run python -m chronoglobe_pipeline sovereignty` after both border steps.
+Run `uv run python -m chronoglobe_pipeline sovereignty` after `borders` and `cshapes`.
 Rerun `metrics` when coverage changes to refresh the metric index.
 Run `uv run python -m chronoglobe_pipeline validate` for an offline check.
 
@@ -106,7 +124,8 @@ of its peak, the index sets `defaultYear` to the last year meeting that threshol
 An explicit year in the URL takes priority. World series come from the provider.
 The pipeline does no interpolation or averaging across countries.
 
-Four long-run series use [Gapminder Fast Track](https://github.com/open-numbers/ddf--gapminder--fasttrack).
+Four long-run series use [Gapminder Fast Track](https://github.com/open-numbers/ddf--gapminder--fasttrack)
+from 1800. V-Dem via OWID also starts in 1800 here.
 Many early values are modeled or interpolated by Gapminder. Tolerance is zero.
 The pipeline reads the country table's ISO3 field, maps `kos` to `XKX`, reports
 unmapped codes and reads only `world` from the global CSVs. The country and
@@ -185,7 +204,7 @@ Update `LITERACY_EXCLUSIONS`, `LITERACY_ESTIMATES` and the table above.
 
 ## Conflicts
 
-Run `uv run python -m chronoglobe_pipeline conflicts` after both border steps.
+Run `uv run python -m chronoglobe_pipeline conflicts` after `borders` and `cshapes`.
 Then run `uv run python -m chronoglobe_pipeline metrics` to refresh the War index
 before running `validate`.
 

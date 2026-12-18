@@ -1,0 +1,315 @@
+source,priority,entity,name,note
+(Bahrain),drop,,,Use the Khalifa islands and separately mapped mainland dependencies.
+(Batavian Republic),drop,,,Use the Batavian Republic and Dutch East Indies.
+(Bourbon Kingdom of France),drop,,,Use France and separate African and Algerian holdings.
+(British Empire),drop,,,"Use the home islands, colonies, company territories and Gulf components."
+(First French Empire),drop,,,Use the French Empire and its Indian Ocean possessions.
+(French Consulate),drop,,,Use the Consulate and its Indian Ocean possessions.
+(French Second Republic),drop,,,Use the republic and French Africa.
+(French Third Republic),drop,,,"Use France, French Africa and the Indochina group."
+(Habsburg Monarchy),drop,,,Duplicate of the Habsburg Monarchy.
+(Holy Roman Empire),drop,,,Duplicate of the minor states group.
+(Netherlands),drop,,,Use the Netherlands and Dutch East Indies where present.
+(Portuguese Empire),drop,,,Use Portugal and both groups of overseas possessions.
+(Second French Empire),drop,,,Use the empire and the African and Indochina groups.
+(Spanish Empire),drop,,,Use Spain and separate overseas holdings where present.
+Argentine Confederation,1,hb:argentina,Argentine Confederation,Keep separately mapped polity.
+Argentine Republic,1,hb:argentina,Argentina,Keep separately mapped polity.
+Ashanti Empire,1,hb:ashanti-empire,Ashanti Empire,Keep separately mapped polity.
+Austria-Hungary,1,hb:austria-hungary,Austria-Hungary,Keep separately mapped polity.
+Austrian Empire,1,hb:austria,Austrian Empire,Keep separately mapped polity.
+Bahrain,1,hb:bahraini-dependencies,Bahraini dependencies,Mainland dependency polygons separate from Bahrain island.
+Balinese Kingdom,1,hb:bali,Bali,Keep separately mapped polity.
+Bamana Empire,1,hb:bamana-empire,Bamana Empire,Keep separately mapped polity.
+Batavian Republic,1,hb:batavian-republic,Batavian Republic,Dutch home territory in the Batavian group.
+Bessarabia,1,hb:bessarabia,Bessarabia,Keep separately mapped polity.
+Beylik of Tunis,1,hb:beylik-of-tunis,Beylik of Tunis,Keep separately mapped polity.
+Bolivia,1,hb:bolivia,Bolivia,Keep separately mapped polity.
+Bornu Empire,1,hb:bornu-empire,Bornu Empire,Keep separately mapped polity.
+Bourbon Kingdom of France,1,hb:france,France,Home state under the Bourbons and July Monarchy.
+British Africa,1,hb:british-africa,British Africa,African group includes Egypt and southern Africa. No finer rows for these areas.
+British Cape Colony,1,hb:cape-colony,Cape Colony,Cape component before the African grouping.
+British Ceylon,1,hb:british-ceylon,British Ceylon,Ceylon component before incorporation in a larger polygon.
+British Colonial Empire,1,hb:british-colonies,British colonies,Residual colonies including parts of Canada and Australia. No separate rows.
+British East India Company,2,hb:east-india-company,East India Company,"Company territory yields to Danish and French enclaves, Dutch Indies and Nepal."
+British Empire,1,hb:british-possessions,British possessions,Distinct residual possessions including Gibraltar and Malta.
+British Gold Coast,1,hb:british-gold-coast,British Gold Coast,Gold Coast component separate from British Africa.
+British Raj,1,hb:british-india,British India,Raj component includes Burma and Ceylon in 1885.
+Burma,1,hb:burma,Burma,Keep separately mapped polity.
+California Republic,1,hb:california-republic,California Republic,Keep separately mapped polity.
+Cambodia,1,hb:cambodia,Cambodia,Keep separately mapped polity.
+Carnatic Sultanate,1,hb:carnatic-sultanate,Carnatic Sultanate,Keep separately mapped polity.
+Caucasian Imamate,1,hb:caucasian-imamate,Caucasian Imamate,Keep separately mapped polity.
+Centralist Republic of Mexico,1,hb:mexico,Mexico,Centralist period of Mexico.
+Cispadane Republic,1,hb:cispadane-republic,Cispadane Republic,Keep separately mapped polity.
+Colony of Natal,1,hb:natal,Natal,Keep separately mapped polity.
+Confederate States of America,1,hb:confederate-states,Confederate States,Keep separately mapped polity.
+Confederation of the Rhine,2,hb:confederation-of-the-rhine,Confederation of the Rhine,Keep confederation remainder outside Lippe and Electoral Hesse.
+Cundinamarca,1,hb:cundinamarca,Cundinamarca,Keep separately mapped polity.
+Danish Gold Coast,1,hb:danish-gold-coast,Danish Gold Coast,Keep separately mapped polity.
+Danish India,1,hb:danish-india,Danish India,Keep Danish enclaves ahead of East India Company.
+Denmark,1,hb:denmark,Denmark,Includes Iceland after the Danish–Norwegian union.
+Denmark-Norway,2,hb:denmark-norway,Denmark–Norway,Defer the tiny shared frontier sliver to Lübeck.
+Dominican Republic,1,hb:dominican-republic,Dominican Republic,Keep separately mapped polity.
+Duchy of Anhalt,1,hb:duchy-of-anhalt,Duchy of Anhalt,Keep separately mapped polity.
+Duchy of Bavaria,1,hb:bavaria,Bavaria,Keep separately mapped polity.
+Duchy of Brunswick,1,hb:duchy-of-brunswick,Duchy of Brunswick,Keep separately mapped polity.
+Duchy of Holstein,1,hb:duchy-of-holstein,Duchy of Holstein,Keep separately mapped polity.
+Duchy of Mecklenburg,1,hb:mecklenburg,Mecklenburg,Keep separately mapped polity.
+Duchy of Modena and Reggio,1,hb:duchy-of-modena-and-reggio,Duchy of Modena and Reggio,Keep separately mapped polity.
+Duchy of Nassau,1,hb:duchy-of-nassau,Duchy of Nassau,Keep separately mapped polity.
+Duchy of Oldenburg,1,hb:oldenburg,Oldenburg,Keep separately mapped polity.
+Duchy of Parma and Piacenza,1,hb:parma-and-piacenza,Parma and Piacenza,Keep separately mapped polity.
+Duchy of Warsaw,1,hb:duchy-of-warsaw,Duchy of Warsaw,Keep separately mapped polity.
+Durrani Dynasty,1,hb:durrani-afghanistan,Durrani Afghanistan,Keep separately mapped polity.
+Durrani Empire,1,hb:durrani-empire,Durrani Empire,Keep separately mapped polity.
+Dutch East Indies,1,hb:dutch-east-indies,Dutch East Indies,Separate Indies component under successive Dutch groupings.
+Dutch Gold Coast,1,hb:dutch-gold-coast,Dutch Gold Coast,Keep separately mapped polity.
+Electorate of Baden,1,hb:baden,Electorate of Baden,Keep separately mapped polity.
+Electorate of Hanover,1,hb:hanover,Electorate of Hanover,Keep separately mapped polity.
+Electorate of Hesse,1,hb:electorate-of-hesse,Electorate of Hesse,Keep separately mapped polity.
+Electorate of Salzburg,1,hb:electorate-of-salzburg,Electorate of Salzburg,Keep separately mapped polity.
+Electorate of Saxony,1,hb:saxony,Electorate of Saxony,Prefer the electorate to the minor states group.
+Electorate of Württemberg,1,hb:wurttemberg,Electorate of Württemberg,Keep separately mapped polity.
+Emirate of Afghanistan,1,hb:afghanistan,Afghanistan,Keep separately mapped polity.
+Emirate of Bukhara,1,hb:emirate-of-bukhara,Emirate of Bukhara,Keep separately mapped polity.
+Emirate of Diriyah,1,hb:emirate-of-diriyah,Emirate of Diriyah,Keep separately mapped polity.
+Emirate of Jabal Shammar,1,hb:emirate-of-jabal-shammar,Emirate of Jabal Shammar,Keep separately mapped polity.
+Emirate of Kuwait,1,hb:kuwait,Kuwait,Keep separately mapped polity.
+Emirate of Nejd,1,hb:emirate-of-nejd,Emirate of Nejd,Follow Trucial edges for the rounded coastal sliver.
+Empire of Brazil,1,hb:brazil,Empire of Brazil,Keep separately mapped polity.
+Empire of Haiti,1,hb:haiti,Empire of Haiti,Keep separately mapped polity.
+Empire of Japan,1,hb:japan,Empire of Japan,Imperial side separate from simultaneous shogunate territory.
+Ethiopian Empire,1,hb:ethiopia,Ethiopian Empire,Keep separately mapped polity.
+Federal League,1,hb:federal-league,Federal League,Keep separately mapped polity.
+Federated Republic of Mexico,1,hb:mexico,Mexico,Keep separately mapped polity.
+First French Empire,1,hb:france,French Empire,Napoleonic state separate from French possessions.
+First French colonial empire,1,hb:french-colonies-in-north-america,French colonies in North America,Small North American remnants only.
+First Hellenic Republic,1,hb:greece,Greece,Keep separately mapped polity.
+First Mexican Empire,1,hb:mexico,First Mexican Empire,Keep separately mapped polity.
+First Spanish Republic,1,hb:spain,Spanish Republic,Keep separately mapped polity.
+Free City of Bremen,1,hb:free-city-of-bremen,Free City of Bremen,Keep separately mapped polity.
+Free City of Danzig,1,hb:free-city-of-danzig,Free City of Danzig,Keep separately mapped polity.
+Free City of Frankfurt,1,hb:free-city-of-frankfurt,Free City of Frankfurt,Keep separately mapped polity.
+Free City of Hamburg,1,hb:free-city-of-hamburg,Free City of Hamburg,Keep separately mapped polity.
+Free City of Krakow,1,hb:free-city-of-krakow,Free City of Kraków,Keep separately mapped polity.
+Free City of Lübeck,1,hb:free-city-of-lubeck,Free City of Lübeck,Keep separately mapped polity.
+Free Orange State,1,hb:orange-free-state,Orange Free State,Keep separately mapped polity.
+French Africa,1,hb:french-africa,French Africa,Residual African holdings across French regimes.
+French Algeria,1,hb:french-algeria,French Algeria,Algerian component before the African grouping.
+French Consulate,1,hb:france,French Consulate,Consulate component separate from Indian Ocean possessions.
+French India,1,hb:french-indian-ocean-possessions,French Indian Ocean possessions,Includes Réunion as well as Indian enclaves.
+French Indochina,1,hb:french-indochina-and-possessions,French Indochina and possessions,Includes New Caledonia and Réunion. Keep ahead of Qing overlap.
+French Louisiana,1,hb:french-louisiana,French Louisiana,Keep separately mapped polity.
+French Second Republic,1,hb:france,French Second Republic,Republic component separate from French Africa.
+French Third Republic,1,hb:france,France,Republic component includes Guiana.
+Funj Sultanate,1,hb:funj-sultanate,Funj Sultanate,Keep separately mapped polity.
+German Africa,1,hb:german-africa,German Africa,Keep grouped holdings without separate colony rows.
+German Confederation,2,hb:german-confederation,German Confederation,Keep remainder outside Lippe and Electoral Hesse. Includes much of Prussia.
+German Empire,1,hb:germany,German Empire,Includes Pacific territory in 1885. German Africa is separate.
+Gran Colombia,1,hb:gran-colombia,Gran Colombia,Keep separately mapped polity.
+Granadine Confederation,1,hb:colombia,Granadine Confederation,Keep separately mapped polity.
+Grand Duchy of Baden,1,hb:baden,Grand Duchy of Baden,Keep separately mapped polity.
+Grand Duchy of Berg,1,hb:grand-duchy-of-berg,Grand Duchy of Berg,Keep separately mapped polity.
+Grand Duchy of Hesse,1,hb:grand-duchy-of-hesse,Grand Duchy of Hesse,Keep separately mapped polity.
+Grand Duchy of Saxe-Weimar-Eisenach,1,hb:grand-duchy-of-saxe-weimar-eisenach,Grand Duchy of Saxe-Weimar-Eisenach,Keep separately mapped polity.
+Grand Duchy of Tuscany,1,hb:grand-duchy-of-tuscany,Grand Duchy of Tuscany,Keep separately mapped polity.
+Grand Duchy of Würzburg,1,hb:grand-duchy-of-wurzburg,Grand Duchy of Würzburg,Keep separately mapped polity.
+Greenland,1,hb:greenland,Greenland,Keep separately mapped polity.
+Guatemala,1,hb:guatemala,Guatemala,Keep separately mapped polity.
+Guayaquil Junta,1,hb:guayaquil-junta,Guayaquil Junta,Keep separately mapped polity.
+Habsburg Monarchy,1,hb:austria,Habsburg Monarchy,Use the monarchy itself in place of its duplicate.
+Helvetic Republic,1,hb:switzerland,Helvetic Republic,Keep separately mapped polity.
+Holy Roman Empire Minor States,2,hb:minor-states-of-the-holy-roman-empire,Minor states of the Holy Roman Empire,Keep unnamed minor states outside Prussia and electoral Saxony.
+Honduras,1,hb:honduras,Honduras,Keep separately mapped polity.
+House of Khalifa,1,hb:bahrain,Bahrain,Khalifa island polygon distinct from the wider dependencies.
+Hungarian Nationalists,1,hb:hungarian-revolutionaries,Hungarian revolutionaries,Keep separately mapped polity.
+Imamate of Yemen,1,hb:imamate-of-yemen,Imamate of Yemen,Keep separately mapped polity.
+Italian Nationalists,1,hb:italian-revolutionaries,Italian revolutionaries,Keep separately mapped polity.
+Italian Republic (Napoleonic),1,hb:napoleonic-italy,Italian Republic,Keep separately mapped polity.
+Joseon,1,hb:korea,Joseon Korea,Keep separately mapped polity.
+Kamerun,1,hb:kamerun,Kamerun,Keep separately mapped polity.
+Karamanli Dynasty,1,hb:karamanli-tripolitania,Karamanli Tripolitania,Keep separately mapped polity.
+Kashmir and Jammu,1,hb:jammu-and-kashmir,Jammu and Kashmir,Keep separately mapped polity.
+Kazakh Khanate,1,hb:kazakh-khanate,Kazakh Khanate,Keep separately mapped polity.
+Kedah-Perlis District,1,hb:kedah-perlis,Kedah–Perlis,Keep separately mapped polity.
+Kelantan,1,hb:kelantan,Kelantan,Keep separately mapped polity.
+Khanate of Khiva,1,hb:khanate-of-khiva,Khanate of Khiva,Keep separately mapped polity.
+Khanate of Kokand,1,hb:khanate-of-kokand,Khanate of Kokand,Keep separately mapped polity.
+Khedivate of Egypt,1,hb:egypt,Khedivate of Egypt,Keep separately mapped polity.
+Kingdom of Bavaria,1,hb:bavaria,Bavaria,Keep separately mapped polity.
+Kingdom of Belgium,1,hb:belgium,Belgium,Keep separately mapped polity.
+Kingdom of Bhutan,1,hb:bhutan,Bhutan,Keep separately mapped polity.
+Kingdom of Champasak,1,hb:kingdom-of-champasak,Kingdom of Champasak,Keep separately mapped polity.
+Kingdom of Etruria,1,hb:kingdom-of-etruria,Kingdom of Etruria,Keep separately mapped polity.
+Kingdom of Fiji,1,hb:kingdom-of-fiji,Kingdom of Fiji,Keep separately mapped polity.
+Kingdom of Great Britain,1,hb:united-kingdom,Great Britain,Home kingdom component before the United Kingdom row.
+Kingdom of Greece,1,hb:greece,Greece,Keep separately mapped polity.
+Kingdom of Hanover,1,hb:hanover,Kingdom of Hanover,Keep separately mapped polity.
+Kingdom of Hawaï'i,1,hb:hawaiian-kingdom,Hawaiian Kingdom,Keep separately mapped polity.
+Kingdom of Imereti,1,hb:kingdom-of-imereti,Kingdom of Imereti,Keep separately mapped polity.
+Kingdom of Italy,1,hb:italy,Italy,Unified kingdom including the Red Sea possessions in 1885.
+Kingdom of Italy (Napoleonic),1,hb:napoleonic-italy,Napoleonic Kingdom of Italy,Keep separately mapped polity.
+Kingdom of Kartli-Kakheti,1,hb:kingdom-of-kartli-kakheti,Kingdom of Kartli-Kakheti,Keep separately mapped polity.
+Kingdom of Luang Phrabang,1,hb:luang-prabang,Luang Prabang,Keep separately mapped polity.
+Kingdom of Lunda,1,hb:kingdom-of-lunda,Kingdom of Lunda,Keep separately mapped polity.
+Kingdom of Monaco,1,hb:monaco,Monaco,Use Monaco without the erroneous royal title.
+Kingdom of Naples,1,hb:kingdom-of-naples,Kingdom of Naples,Keep separately mapped polity.
+Kingdom of Naples (Napoleonic),1,hb:napoleonic-kingdom-of-naples,Napoleonic Kingdom of Naples,Keep separately mapped polity.
+Kingdom of Nepal,1,hb:nepal,Nepal,Keep separately mapped polity.
+Kingdom of Norway,1,hb:norway,Norway,Keep separately mapped polity.
+Kingdom of Portugal,1,hb:portugal,Portugal,Home component includes African holdings in later versions.
+Kingdom of Prussia,1,hb:prussia,Prussia,Keep separately mapped polity.
+Kingdom of Romania,1,hb:romania,Romania,Keep separately mapped polity.
+Kingdom of Sarawak,1,hb:sarawak,Sarawak,Keep separately mapped polity.
+Kingdom of Sardinia,1,hb:kingdom-of-sardinia,Kingdom of Sardinia,Keep separately mapped polity.
+Kingdom of Saxony,1,hb:saxony,Kingdom of Saxony,Keep separately mapped polity.
+Kingdom of Serbia,1,hb:serbia,Serbia,Keep separately mapped polity.
+Kingdom of Spain,1,hb:spain,Spain,Home component includes overseas holdings in later versions.
+Kingdom of Sweden,1,hb:sweden,Sweden,Keep separately mapped polity.
+Kingdom of Vientiane,1,hb:kingdom-of-vientiane,Kingdom of Vientiane,Keep separately mapped polity.
+Kingdom of Westphalia,1,hb:kingdom-of-westphalia,Kingdom of Westphalia,Keep separately mapped polity.
+Kingdom of Württemberg,1,hb:wurttemberg,Kingdom of Württemberg,Keep separately mapped polity.
+Kingdom of the Two Sicilies,1,hb:kingdom-of-the-two-sicilies,Kingdom of the Two Sicilies,Keep separately mapped polity.
+Konbaung Dynasty,1,hb:burma,Konbaung Burma,Keep separately mapped polity.
+Ligurian Republic,1,hb:ligurian-republic,Ligurian Republic,Keep separately mapped polity.
+Los Altos,1,hb:los-altos,Los Altos,Keep separately mapped polity.
+Majeerteen Sultanate,1,hb:majeerteen-sultanate,Majeerteen Sultanate,Keep separately mapped polity.
+Maratha Empire,1,hb:maratha-empire,Maratha Empire,Keep separately mapped polity.
+Massina Empire,1,hb:massina-empire,Massina Empire,Keep separately mapped polity.
+Merina Kingdom,1,hb:merina,Merina Kingdom,Keep separately mapped polity.
+Mexicans,1,hb:mexican-insurgents,Mexican insurgents,Keep separately mapped polity.
+Mexico,1,hb:mexico,Mexico,Keep separately mapped polity.
+Mosquito Kingdom,1,hb:mosquito-kingdom,Mosquito Kingdom,Keep separately mapped polity.
+Mughal Empire,2,hb:mughal-empire,Mughal Empire,Defer frontier overlap to Nepal.
+Muhammad Ali Dynasty,1,hb:egypt,Egypt,Keep separately mapped polity.
+Nakhon Chiang Mai,1,hb:chiang-mai,Chiang Mai,Keep separately mapped polity.
+Napoleonic Batavia Republic,1,hb:dutch-cape-colony,Dutch Cape Colony,Cape geometry and source article identify the Dutch colony.
+Natalia Republic,1,hb:natalia-republic,Natalia Republic,Keep separately mapped polity.
+Nawab of Awadh,1,hb:awadh,Awadh,Keep separately mapped polity.
+Negeri Sembilan,1,hb:negeri-sembilan,Negeri Sembilan,Keep separately mapped polity.
+Netherlands,1,hb:netherlands,Netherlands,Home component separate from Dutch East Indies.
+Netherlands Antilles,1,hb:dutch-west-indies,Dutch West Indies,Includes Dutch Guiana as well as islands.
+New Caledonia,1,hb:new-caledonia-and-french-possessions,New Caledonia and French possessions,Includes other French possessions in the Indian and Pacific oceans.
+New Granada,1,hb:new-granada,New Granada,Keep separately mapped polity.
+Nguyễn Dynasty,1,hb:nguyen-vietnam,Nguyễn Vietnam,Keep separately mapped polity.
+Nieuwe Republiek,1,hb:nieuwe-republiek,Nieuwe Republiek,Keep separately mapped polity.
+North German Confederation,1,hb:north-german-confederation,North German Confederation,Keep separately mapped polity.
+North West Company,1,hb:north-west-company,North West Company,Mapped company outposts distinct from the colonial component.
+Omani Slave Coast,1,hb:omani-east-africa,Omani East Africa,Keep separately mapped polity.
+Oriental Republic of Uruguay,1,hb:uruguay,Uruguay,Keep separately mapped polity.
+Ottoman Empire,2,hb:ottoman-empire,Ottoman Empire,Defer the coastal sliver to the separately mapped Trucial States.
+Ottoman Tripolitania,1,hb:ottoman-tripolitania,Ottoman Tripolitania,Keep separately mapped polity.
+Oyo Empire,1,hb:oyo-empire,Oyo Empire,Keep separately mapped polity.
+Pahang Kingdom,1,hb:pahang-kingdom,Pahang Kingdom,Keep separately mapped polity.
+Panthay Rebellion,1,hb:panthay-sultanate,Panthay Sultanate,Keep separately mapped polity.
+Papal States,1,hb:papal-states,Papal States,Keep separately mapped polity.
+Paraguay,1,hb:paraguay,Paraguay,Keep separately mapped polity.
+Peru-Bolivian Confederation,1,hb:peru-bolivian-confederation,Peru-Bolivian Confederation,Keep separately mapped polity.
+Poles,1,hb:polish-insurgents,Polish insurgents,Keep separately mapped polity.
+Pontianak Kadriyah Sultanate,1,hb:pontianak-kadriyah-sultanate,Pontianak Kadriyah Sultanate,Keep separately mapped polity.
+Portuguese Colonies,1,hb:portuguese-possessions-in-asia,Portuguese possessions in Asia,Asian possessions including Timor and Goa.
+Portuguese Empire,1,hb:portuguese-overseas-territories,Portuguese overseas territories,Residual territories including Brazil before independence.
+Principality of Abkhazia,1,hb:principality-of-abkhazia,Principality of Abkhazia,Keep separately mapped polity.
+Principality of Andorra,1,hb:andorra,Andorra,Keep separately mapped polity.
+Principality of Bulgaria,1,hb:bulgaria,Bulgaria,Keep separately mapped polity.
+Principality of Guria,1,hb:principality-of-guria,Principality of Guria,Keep separately mapped polity.
+Principality of Hohenzollern-Sigmaringen,1,hb:principality-of-hohenzollern-sigmaringen,Principality of Hohenzollern-Sigmaringen,Keep separately mapped polity.
+Principality of Lichtenberg,1,hb:principality-of-lichtenberg,Principality of Lichtenberg,Keep separately mapped polity.
+Principality of Liechtenstein,1,hb:principality-of-liechtenstein,Principality of Liechtenstein,Keep separately mapped polity.
+Principality of Lippe,1,hb:principality-of-lippe,Principality of Lippe,Keep separately mapped polity.
+Principality of Mingrelia,1,hb:principality-of-mingrelia,Principality of Mingrelia,Keep separately mapped polity.
+Principality of Moldavia,1,hb:principality-of-moldavia,Principality of Moldavia,Keep separately mapped polity.
+Principality of Monaco,1,hb:monaco,Monaco,Keep separately mapped polity.
+Principality of Montenegro,1,hb:montenegro,Montenegro,Keep separately mapped polity.
+Principality of Regensberg,1,hb:principality-of-regensburg,Principality of Regensburg,Keep separately mapped polity.
+Principality of Reuss-Gera,1,hb:principality-of-reuss-gera,Principality of Reuss-Gera,Keep separately mapped polity.
+Principality of Serbia,1,hb:serbia,Principality of Serbia,Keep separately mapped polity.
+Principality of Svaneti,1,hb:principality-of-svaneti,Principality of Svaneti,Keep separately mapped polity.
+Principality of Waldeck and Pyrmont,1,hb:principality-of-waldeck-and-pyrmont,Principality of Waldeck and Pyrmont,Keep separately mapped polity.
+Principality of Wallachia,1,hb:principality-of-wallachia,Principality of Wallachia,Keep separately mapped polity.
+Qajar Dynasty,1,hb:persia,Persia,Keep separately mapped polity.
+Qasimids,1,hb:qasimid-yemen,Qasimid Yemen,Keep separately mapped polity.
+Qatar Dynasty,1,hb:qatar,Qatar,Keep separately mapped polity.
+Qing Dynasty,3,hb:china,Qing China,Prefer separately drawn concessions and possessions along the coast.
+Rattanakosin Kingdom,1,hb:siam,Siam,Keep separately mapped polity.
+Regency of Algiers,1,hb:regency-of-algiers,Regency of Algiers,Keep separately mapped polity.
+Republic of Baja California,1,hb:republic-of-baja-california,Republic of Baja California,Keep separately mapped polity.
+Republic of Chile,1,hb:chile,Chile,Keep separately mapped polity.
+Republic of Colombia,1,hb:colombia,Colombia,Keep separately mapped polity.
+Republic of Costa Rica,1,hb:costa-rica,Costa Rica,Keep separately mapped polity.
+Republic of Ecuador,1,hb:ecuador,Ecuador,Keep separately mapped polity.
+Republic of El Salvador,1,hb:el-salvador,El Salvador,Keep separately mapped polity.
+Republic of Haiti,1,hb:haiti,Haiti,Keep separately mapped polity.
+Republic of Liberia,1,hb:liberia,Liberia,Keep separately mapped polity.
+Republic of New Granada,1,hb:colombia,Republic of New Granada,Keep separately mapped polity.
+Republic of Nicaragua,1,hb:nicaragua,Nicaragua,Keep separately mapped polity.
+Republic of Peru,1,hb:peru,Peru,Keep separately mapped polity.
+Republic of Ragusa,1,hb:republic-of-ragusa,Republic of Ragusa,Keep separately mapped polity.
+Republic of Texas,1,hb:republic-of-texas,Republic of Texas,Keep separately mapped polity.
+Republic of Venezuela,1,hb:venezuela,Venezuela,Keep separately mapped polity.
+Republic of the Rio Grande,1,hb:republic-of-the-rio-grande,Republic of the Rio Grande,Keep separately mapped polity.
+Riau-Lingga Sultanate,1,hb:riau-lingga-sultanate,Riau-Lingga Sultanate,Keep separately mapped polity.
+Riograndense Republic,1,hb:riograndense-republic,Riograndense Republic,Keep separately mapped polity.
+Russian Empire,1,hb:russia,Russian Empire,Keep separately mapped polity.
+Río de la Plata,1,hb:rio-de-la-plata,Río de la Plata,Keep separately mapped polity.
+Saint-Domingue,1,hb:saint-domingue,Saint-Domingue,Keep separately mapped polity.
+Saxe-Altenburg,1,hb:saxe-altenburg,Saxe-Altenburg,Keep separately mapped polity.
+Saxe-Coburg and Gotha,1,hb:saxe-coburg-and-gotha,Saxe-Coburg and Gotha,Keep separately mapped polity.
+Schwarzburg-Rudolstadt,1,hb:schwarzburg-rudolstadt,Schwarzburg-Rudolstadt,Keep separately mapped polity.
+Second Empire of Haiti,1,hb:haiti,Second Empire of Haiti,Keep separately mapped polity.
+Second Federal Republic of Mexico,1,hb:mexico,Mexico,Keep separately mapped polity.
+Second French Empire,1,hb:france,Second French Empire,Imperial component separate from African and Indochina groups.
+Second Mexican Empire,1,hb:mexico,Second Mexican Empire,Keep separately mapped polity.
+Septinsular Republic,1,hb:septinsular-republic,Septinsular Republic,Keep separately mapped polity.
+Sharifian Empire,1,hb:morocco,Morocco,Keep separately mapped polity.
+Sikh Confederacy,1,hb:sikh-confederacy,Sikh Confederacy,Keep separately mapped polity.
+Sikh Empire,1,hb:sikh-empire,Sikh Empire,Keep separately mapped polity.
+Sokoto Caliphate,1,hb:sokoto-caliphate,Sokoto Caliphate,Keep separately mapped polity.
+South African Republic,1,hb:south-african-republic,South African Republic,Keep separately mapped polity.
+Sovereign Principality of the United Netherlands,1,hb:netherlands,Sovereign Principality of the United Netherlands,Keep separately mapped polity.
+Spanish Empire,1,hb:spanish-overseas-territories,Spanish overseas territories,Overseas component distinct from the kingdom.
+State of Buenos Aires,1,hb:state-of-buenos-aires,State of Buenos Aires,Keep separately mapped polity.
+Sultan of Yogyakarta,1,hb:sultanate-of-yogyakarta,Sultanate of Yogyakarta,Keep separately mapped polity.
+Sultanate of Aceh,1,hb:sultanate-of-aceh,Sultanate of Aceh,Keep separately mapped polity.
+Sultanate of Banjar,1,hb:sultanate-of-banjar,Sultanate of Banjar,Keep separately mapped polity.
+Sultanate of Banten,1,hb:sultanate-of-banten,Sultanate of Banten,Keep separately mapped polity.
+Sultanate of Bima,1,hb:sultanate-of-bima,Sultanate of Bima,Keep separately mapped polity.
+Sultanate of Bone,1,hb:sultanate-of-bone,Sultanate of Bone,Keep separately mapped polity.
+Sultanate of Brunei,1,hb:sultanate-of-brunei,Sultanate of Brunei,Keep separately mapped polity.
+Sultanate of Darfur,1,hb:sultanate-of-darfur,Sultanate of Darfur,Keep separately mapped polity.
+Sultanate of Hobyo,1,hb:sultanate-of-hobyo,Sultanate of Hobyo,Keep separately mapped polity.
+Sultanate of Jambi,1,hb:sultanate-of-jambi,Sultanate of Jambi,Keep separately mapped polity.
+Sultanate of Johor,1,hb:sultanate-of-johor,Sultanate of Johor,Keep separately mapped polity.
+Sultanate of Kedah,1,hb:sultanate-of-kedah,Sultanate of Kedah,Keep separately mapped polity.
+Sultanate of Kutai Kartanegara,1,hb:sultanate-of-kutai-kartanegara,Sultanate of Kutai Kartanegara,Keep separately mapped polity.
+Sultanate of Maguindanao,1,hb:sultanate-of-maguindanao,Sultanate of Maguindanao,Keep separately mapped polity.
+Sultanate of Mempawah,1,hb:sultanate-of-mempawah,Sultanate of Mempawah,Keep separately mapped polity.
+Sultanate of Oman,1,hb:muscat-and-oman,Muscat and Oman,Follow Trucial edges for the rounded coastal sliver.
+Sultanate of Palembang,1,hb:sultanate-of-palembang,Sultanate of Palembang,Keep separately mapped polity.
+Sultanate of Perak,1,hb:sultanate-of-perak,Sultanate of Perak,Keep separately mapped polity.
+Sultanate of Sambaliung,1,hb:sultanate-of-sambaliung,Sultanate of Sambaliung,Keep separately mapped polity.
+Sultanate of Sambas,1,hb:sultanate-of-sambas,Sultanate of Sambas,Keep separately mapped polity.
+Sultanate of Selangor,1,hb:sultanate-of-selangor,Sultanate of Selangor,Keep separately mapped polity.
+Sultanate of Sukadana,1,hb:sultanate-of-sukadana,Sultanate of Sukadana,Keep separately mapped polity.
+Sultanate of Sulu,1,hb:sultanate-of-sulu,Sultanate of Sulu,Keep separately mapped polity.
+Sultanate of Terengganu,1,hb:sultanate-of-terengganu,Sultanate of Terengganu,Keep separately mapped polity.
+Sultanate of Zanzibar,1,hb:sultanate-of-zanzibar,Sultanate of Zanzibar,Keep separately mapped polity.
+Surakarta Sunanate,1,hb:surakarta-sunanate,Surakarta Sunanate,Keep separately mapped polity.
+Swaziland,1,hb:swaziland,Swaziland,Keep separately mapped polity.
+Swiss Confederation,1,hb:switzerland,Swiss Confederation,Keep separately mapped polity.
+Taiping Heavenly Kingdom,1,hb:taiping-heavenly-kingdom,Taiping Heavenly Kingdom,Keep separately mapped polity.
+Talpur Dynasty,1,hb:talpur-domains,Talpur domains,Preserve source attribution despite uncertain late mountain holdings.
+Tokugawa Shogunate,1,hb:tokugawa-shogunate,Tokugawa Shogunate,Keep separately mapped polity.
+Trucial States,1,hb:trucial-states,Trucial States,Distinct Gulf component within the British group.
+Tây Sơn Dynasty,1,hb:tay-son-dynasty,Tây Sơn Dynasty,Keep separately mapped polity.
+United Kingdom,1,hb:united-kingdom,United Kingdom,Home component includes Ireland.
+United Kingdoms of Sweden and Norway,1,hb:sweden-and-norway,Sweden and Norway,Keep separately mapped polity.
+United Principalities of Moldavia and Wallachia,1,hb:romania,United Principalities,Keep separately mapped polity.
+United Provinces of Central America,1,hb:united-provinces-of-central-america,United Provinces of Central America,Keep separately mapped polity.
+United States of America,2,hb:united-states,United States,Retain mainland and Alaska. Defer small Mexican frontier overlaps.
+United States of Colombia,1,hb:colombia,United States of Colombia,Keep separately mapped polity.
+Venezuela,1,hb:venezuela,Venezuela,Keep separately mapped polity.
+Wadai Empire,1,hb:wadai-empire,Wadai Empire,Keep separately mapped polity.
+Zululand,1,hb:zululand,Zululand,Keep separately mapped polity.
+Đại Việt,1,hb:dai-viet,Đại Việt,Keep separately mapped polity.

@@ -56,7 +56,12 @@ export function createMap(container: HTMLElement, projection: Projection): Map {
   })
   map.setPadding({ bottom: timelineHeight })
   addStars(map)
-  map.addControl(new AttributionControl({ compact: true }), 'bottom-left')
+  map.addControl(new AttributionControl({
+    compact: true,
+    customAttribution: '<a href="https://icr.ethz.ch/data/cshapes/" target="_blank" rel="noopener">CShapes 2.0</a> · '
+      + '<a href="https://github.com/Seshat-Global-History-Databank/cliopatria" target="_blank" rel="noopener">Cliopatria</a> · '
+      + '<a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a>',
+  }), 'bottom-left')
   // Allow the headless screenshot script to frame a region in development.
   if (import.meta.env.DEV) Object.assign(window, { __map: map })
   return map

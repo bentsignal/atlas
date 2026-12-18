@@ -21,14 +21,25 @@ function labelPoints(features: BorderFeatureProps[], year: number): FeatureColle
   }
 }
 
-function addLayers(map: MapLibreMap, source: string, data: BorderCollection) {
-  map.addSource(source, { type: 'geojson', data, promoteId: 'id' })
+function addLayers(map: MapLibreMap, source: string, borders: BorderCollection) {
+  // Only the ID is used by the tiled layers. Keep names and crosswalks on the main thread.
+  const data: FeatureCollection = {
+    type: 'FeatureCollection',
+    features: borders.features.map(({ geometry, properties: { id } }) => ({
+      type: 'Feature', properties: { id }, geometry,
+    })),
+  }
+  // A 2px hover stroke is the widest mark. Keep a small tile margin for
+  // joins without duplicating whole versions across adjacent tiles.
+  map.addSource(source, { type: 'geojson', data, promoteId: 'id', buffer: 8 })
   const active: ExpressionSpecification = ['boolean', ['feature-state', 'active'], false]
   map.addLayer({
     id: source + '-fill',
     type: 'fill',
     source,
     paint: {
+      // MSAA and the line layer already smooth the outline.
+      'fill-antialias': false,
       'fill-color': ['coalesce', ['feature-state', 'color'], NO_DATA_COLOR],
       'fill-opacity': ['case', active, 0.85, 0],
     },

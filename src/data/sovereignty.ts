@@ -93,7 +93,7 @@ export async function sovereigntyHistory(file: SovereigntyFile, snapshots: Borde
     }
     const colors = place.map(controller => controller?.color ?? NO_DATA_COLOR)
     const periods: ControlPeriod[] = []
-    for (let year = first; year <= last; year++) {
+    for (let year = MIN_YEAR; year <= last; year++) {
       const i = year - MIN_YEAR
       const name = place[i]?.name ?? 'No data'
       const previous = periods.at(-1)

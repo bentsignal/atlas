@@ -1,10 +1,12 @@
 import csv
 import json
+import re
 from collections import defaultdict
 from itertools import pairwise
 from math import fsum, isfinite
 from pathlib import Path
 
+from shapely import STRtree
 from shapely.geometry import Point, shape
 
 from .files import ISO3, OUTPUT
@@ -51,6 +53,24 @@ def name_overrides(features: list[dict]) -> dict[str, list[list[int | str]]]:
     return overrides
 
 
+def check_overlaps(features: list[dict]) -> None:
+    # A pair's geometry is constant throughout its shared interval. Test
+    # each such pair once, covering every year including one-year versions.
+    tree = STRtree([shape(f["geometry"]) for f in features])
+    for i, geometry in enumerate(tree.geometries):
+        a = features[i]["properties"]
+        for j in tree.query(geometry):
+            if j <= i:
+                continue
+            b = features[j]["properties"]
+            start = max(a["from"], b["from"])
+            if start > min(a["to"], b["to"]):
+                continue
+            # Ignore numerical dust below ~1.24 square metres at the equator.
+            if geometry.intersection(tree.geometries[j]).area > 1e-10:
+                raise ValueError(f"Overlap in {start}: {a['id']} and {b['id']}")
+
+
 def check_versions(snapshot: dict, features: list[dict]) -> None:
     ids = set()
     active = defaultdict(dict)
@@ -64,7 +84,7 @@ def check_versions(snapshot: dict, features: list[dict]) -> None:
         last = props.get("to", snapshot["to"])
         if not snapshot["from"] <= first <= last <= snapshot["to"]:
             raise ValueError(f"Invalid years for {version}: {first}-{last}")
-        if snapshot["id"] == "cshapes":
+        if snapshot["id"] in ("cshapes", "cliopatria"):
             if not props["name"].strip() or any(c in props["name"] for c in "()/"):
                 raise ValueError(f"Invalid name for {version}: {props['name']}")
             if "names" in props:
@@ -77,7 +97,13 @@ def check_versions(snapshot: dict, features: list[dict]) -> None:
                             or not name.strip() or any(c in name for c in "()/") or name == previous_name):
                         raise ValueError(f"Invalid rename for {version}: {year} {name}")
                     previous_year, previous_name = year, name
-            if props.get("status") not in ("independent", "dependency"):
+            if snapshot["id"] == "cliopatria":
+                if (not re.fullmatch(r"hb:[a-z0-9]+(?:-[a-z0-9]+)*", props["entity"])
+                        or version != f"{props['entity']}:{props['from']}"
+                        or not props["entityFrom"] <= first <= props["to"] <= props["entityTo"]
+                        or "status" in props):
+                    raise ValueError(f"Invalid Cliopatria version {version}")
+            elif props.get("status") not in ("independent", "dependency"):
                 raise ValueError(f"Missing or invalid status for {version}")
             entity = version.rsplit(":", 1)[0]
             if props["entity"] != entity:
@@ -86,6 +112,8 @@ def check_versions(snapshot: dict, features: list[dict]) -> None:
                 if entity in active[year]:
                     raise ValueError(f"Duplicate {entity} in {year}")
                 active[year][entity] = version
+    if snapshot["id"] == "cliopatria":
+        check_overlaps(features)
     if active:
         changes = [f"{y} ({len(active[y])})" for y in range(snapshot["from"], snapshot["to"] + 1)
                    if active[y] != active.get(y - 1)]
@@ -129,7 +157,7 @@ def validate() -> None:
             if any(not ISO3.fullmatch(m["iso3"]) for m in members):
                 raise ValueError(f"Invalid member code for {entity_id}")
             if (any(not 0 <= m[key] <= 1 for m in members for key in ("w", "s"))
-                    or fsum(m["w"] for m in members) > 1.001):
+                    or fsum(m["w"] for m in members) > 1):
                 raise ValueError(f"Invalid member shares for {entity_id}")
             geometry = shape(feature["geometry"])
             if (geometry.geom_type not in ("Polygon", "MultiPolygon")

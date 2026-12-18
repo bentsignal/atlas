@@ -55,7 +55,7 @@ class Metric:
     domain: tuple[float, float]
     scale: Literal["linear", "log"]
     tolerance: int
-    start_year: int = 1886
+    start_year: int = 1800
 
 
 METRICS = [
@@ -393,6 +393,9 @@ def build_metric(metric: Metric) -> dict:
             "license": "CC BY 4.0; original source terms apply",
             "citation": metadata["chart"]["citation"],
         }
+        if metric.id == "democracy":
+            source["license"] = "CC BY-SA 4.0"
+            source["citation"] = "Coppedge et al. (2026), V-Dem v16, via Our World in Data."
         if metric.id == "literacy":
             estimated = fill_literacy(metric, observations)
             source["name"] = "Our World in Data and World Bank"
@@ -413,7 +416,7 @@ def build_metric(metric: Metric) -> dict:
         code: [series.get(year) for year in years]
         for code, series in sorted(observations.items())
     }
-    for year in sorted({1900, 1920, 1940, 1950, 2000, default_year, end_year}):
+    for year in sorted({start_year, 1900, 1920, 1940, 1950, 2000, default_year, end_year}):
         print(f"{metric.id} in {year}: {counts[year]} countries")
 
     filename = f"{metric.id}.json"

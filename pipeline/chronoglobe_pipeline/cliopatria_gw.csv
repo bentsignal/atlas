@@ -1,0 +1,58 @@
+entity,gwcode,note
+hb:united-states,2,Union continues. Alaska is separate GW 3.
+hb:haiti,41,Republic of Haiti on western Hispaniola.
+hb:dominican-republic,42,Dominican Republic on eastern Hispaniola.
+hb:mexico,70,Restored Mexican Republic.
+hb:guatemala,90,Guatemala after the Central American federation.
+hb:honduras,91,Honduras after the Central American federation.
+hb:el-salvador,92,El Salvador after the Central American federation.
+hb:nicaragua,93,Nicaragua after the Central American federation.
+hb:costa-rica,94,Costa Rica after the Central American federation.
+hb:colombia,100,Includes Panama on both sides.
+hb:venezuela,101,Venezuela after Gran Colombia.
+hb:ecuador,130,Ecuador after Gran Colombia.
+hb:peru,135,Republic of Peru after the War of the Pacific.
+hb:brazil,140,Empire of Brazil before the republic.
+hb:bolivia,145,Republic of Bolivia.
+hb:paraguay,150,Republic of Paraguay.
+hb:chile,155,Republic of Chile.
+hb:argentina,160,Unified Argentina including Buenos Aires.
+hb:uruguay,165,Oriental Republic of Uruguay.
+hb:united-kingdom,200,United Kingdom including Ireland. Exclude separately drawn colonies.
+hb:netherlands,210,European Netherlands. East Indies linked separately.
+hb:belgium,211,Belgium alone. Congo Free State separate.
+hb:france,220,Third Republic. GW draws French Guiana separately.
+hb:switzerland,225,Swiss Confederation.
+hb:spain,230,Restored monarchy. GW separates Cuba and the Philippines.
+hb:portugal,235,Portuguese monarchy. GW separates African possessions.
+hb:germany,255,German Empire. GW separates German New Guinea. Exclude German Africa.
+hb:austria-hungary,300,Dual monarchy. GW distinguishes Bosnia and Herzegovina.
+hb:italy,325,Unified kingdom. GW separates Red Sea possessions.
+hb:serbia,340,Kingdom of Serbia.
+hb:montenegro,341,Principality of Montenegro.
+hb:greece,350,Kingdom of Greece.
+hb:bulgaria,355,Principality of Bulgaria. Territorial definitions differ.
+hb:romania,360,Kingdom of Romania after the United Principalities.
+hb:russia,365,Russian Empire. GW distinguishes Bukhara and Khiva.
+hb:sweden-and-norway,380,Continued personal union.
+hb:denmark,390,Danish monarchy. GW separates Iceland.
+hb:liberia,450,Republic of Liberia.
+hb:british-gold-coast,452,Gold Coast colony. Exclude separate Ashanti.
+hb:ethiopia,530,Ethiopian Empire.
+hb:natal,562,Colony of Natal.
+hb:south-african-republic,563,Transvaal before the Second Boer War.
+hb:orange-free-state,564,Orange Free State before the Second Boer War.
+hb:merina,580,Merina monarchy in Madagascar. Different island coverage.
+hb:morocco,600,Sharifian Empire under the Alawi dynasty.
+hb:persia,630,Qajar Persia.
+hb:ottoman-empire,640,Ottoman state. Tripolitania separate only in Cliopatria.
+hb:muscat-and-oman,698,Muscat and Oman after the Zanzibar split.
+hb:afghanistan,700,Emirate of Afghanistan.
+hb:china,710,Qing state. Territorial definitions differ.
+hb:korea,730,Joseon kingdom.
+hb:japan,740,Meiji Japan.
+hb:british-india,750,British Raj. GW draws Ceylon separately.
+hb:bhutan,760,Bhutan before the hereditary monarchy.
+hb:nepal,790,Kingdom of Nepal.
+hb:siam,800,Rattanakosin kingdom.
+hb:dutch-east-indies,850,Dutch East Indies colonial administration.

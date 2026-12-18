@@ -152,7 +152,7 @@ def restore_bougainville(features: list[dict]) -> None:
             feature["geometry"] = mapping(MultiPolygon([*parts, *islands]))
 
 
-def simplify(features: list[dict]) -> dict:
+def simplify(features: list[dict], retain: str = "22%") -> dict:
     # Keep each island during simplification. Versions deliberately overlap, so
     # cleaning or dissolving them as a single political map would erase history.
     pnpm = shutil.which("pnpm")
@@ -164,7 +164,7 @@ def simplify(features: list[dict]) -> dict:
         source.write_text(json.dumps({"type": "FeatureCollection", "features": features}), encoding="utf-8")
         subprocess.run([
             pnpm, "exec", "mapshaper", source, "-explode", "-clean", "allow-overlaps",
-            "-simplify", "weighted", "22%", "keep-shapes",
+            "-simplify", "weighted", retain, "keep-shapes",
             "-clean", "allow-overlaps", "-o", "precision=0.001", result,
         ], cwd=ROOT, check=True)
         parts = defaultdict(list)

@@ -1,4 +1,4 @@
-export const MIN_YEAR = 1886
+export const MIN_YEAR = 1800
 export const MAX_YEAR = new Date().getFullYear()
 export const DATA_BASE = import.meta.env.BASE_URL + 'data/'
 
