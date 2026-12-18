@@ -37,7 +37,7 @@ armed conflict deaths and Correlates of War). War gets a distinct "at war" overl
 
 ### M4: deep history (→ 1000 CE)
 
-historical-basemaps snapshots before 1886, sparse long-run series (Maddison, OWID long-run), config range extended,
+Cliopatria borders before 1886 (see docs/research/deep-history.md), sparse long-run series (Maddison, OWID long-run), config range extended,
 timeline with non-linear scale (more room for recent centuries).
 
 ## Status
@@ -47,4 +47,6 @@ timeline with non-linear scale (more room for recent centuries).
 - [x] M3 — 9 metrics (OWID, Gapminder, V-Dem, WHR) + War (Wikidata 1900–1945, UCDP/PRIO 1946+)
 - [x] Feedback round 1 — larger timeline, instant scrubbing (`pnpm perf`), playback speed and loop range, stars
 - [x] Sovereignty view — controller per territory and year, ranked legend with flags
-- [ ] M4
+- [x] Feedback round 2 — place ruler history, tooltip source line, estimate flags, PIP lineup poverty, WDI literacy
+- [~] M4 — 1800–present done (CShapes from 1886, Cliopatria 1800–1885, sovereignty and wars to 1800);
+  next: non-linear timeline, Cliopatria 1000–1799, Maddison long-run GDP
