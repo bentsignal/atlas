@@ -72,6 +72,7 @@ def check_overlaps(features: list[dict]) -> None:
 
 
 def check_versions(snapshot: dict, features: list[dict]) -> None:
+    historical = snapshot["id"].startswith("cliopatria")
     ids = set()
     active = defaultdict(dict)
     for feature in features:
@@ -84,7 +85,7 @@ def check_versions(snapshot: dict, features: list[dict]) -> None:
         last = props.get("to", snapshot["to"])
         if not snapshot["from"] <= first <= last <= snapshot["to"]:
             raise ValueError(f"Invalid years for {version}: {first}-{last}")
-        if snapshot["id"] in ("cshapes", "cliopatria"):
+        if historical or snapshot["id"] == "cshapes":
             if not props["name"].strip() or any(c in props["name"] for c in "()/"):
                 raise ValueError(f"Invalid name for {version}: {props['name']}")
             if "names" in props:
@@ -97,7 +98,7 @@ def check_versions(snapshot: dict, features: list[dict]) -> None:
                             or not name.strip() or any(c in name for c in "()/") or name == previous_name):
                         raise ValueError(f"Invalid rename for {version}: {year} {name}")
                     previous_year, previous_name = year, name
-            if snapshot["id"] == "cliopatria":
+            if historical:
                 if (not re.fullmatch(r"hb:[a-z0-9]+(?:-[a-z0-9]+)*", props["entity"])
                         or version != f"{props['entity']}:{props['from']}"
                         or not props["entityFrom"] <= first <= props["to"] <= props["entityTo"]
@@ -112,7 +113,9 @@ def check_versions(snapshot: dict, features: list[dict]) -> None:
                 if entity in active[year]:
                     raise ValueError(f"Duplicate {entity} in {year}")
                 active[year][entity] = version
-    if snapshot["id"] == "cliopatria":
+    if historical:
+        if len(active) != snapshot["to"] - snapshot["from"] + 1:
+            raise ValueError(f"Missing years in {snapshot['id']}")
         check_overlaps(features)
     if active:
         changes = [f"{y} ({len(active[y])})" for y in range(snapshot["from"], snapshot["to"] + 1)
@@ -136,9 +139,16 @@ def validate_estimated(data: dict) -> None:
 
 
 def validate() -> None:
+    from .borders import EARLY, SNAPSHOTS
+
     borders = OUTPUT / "borders"
     previous_end = None
-    for snapshot in json.loads((borders / "index.json").read_bytes())["snapshots"]:
+    snapshots = json.loads((borders / "index.json").read_bytes())["snapshots"]
+    if snapshots != list(SNAPSHOTS):
+        raise ValueError("Missing or incorrect border snapshot. Rebuild all border steps.")
+    if (borders / EARLY["file"]).stat().st_size >= 5_000_000:
+        raise ValueError("Early Cliopatria snapshot exceeds size budget")
+    for snapshot in snapshots:
         if previous_end is not None and snapshot["from"] <= previous_end:
             raise ValueError(f"Overlapping or unordered snapshot {snapshot['id']}")
         previous_end = snapshot["to"]

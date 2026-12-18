@@ -1,4 +1,4 @@
-export const MIN_YEAR = 1800
+export const MIN_YEAR = 1000
 export const MAX_YEAR = new Date().getFullYear()
 // Increasing [year, track position] pairs, clipped to MIN_YEAR and the metric's last year.
 export const TIMELINE_SCALE: [number, number][] = [

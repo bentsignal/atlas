@@ -1,1 +1,1 @@
-{"snapshots":[{"id":"cliopatria","from":1800,"to":1885,"file":"cliopatria.geojson"},{"id":"cshapes","from":1886,"to":2019,"file":"cshapes.geojson"},{"id":"ne-modern","from":2020,"to":2100,"file":"ne-modern.geojson"}]}
+{"snapshots":[{"id":"cliopatria-early","from":1000,"to":1799,"file":"cliopatria-early.geojson"},{"id":"cliopatria","from":1800,"to":1885,"file":"cliopatria.geojson"},{"id":"cshapes","from":1886,"to":2019,"file":"cshapes.geojson"},{"id":"ne-modern","from":2020,"to":2100,"file":"ne-modern.geojson"}]}

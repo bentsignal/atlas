@@ -16,12 +16,12 @@ from urllib.error import HTTPError
 from urllib.parse import unquote, urlencode
 from urllib.request import Request, urlopen
 
-from .borders import CLIOPATRIA, CSHAPES, MODERN
+from .borders import CLIOPATRIA, CSHAPES, EARLY, MODERN, SNAPSHOTS
 from .cliopatria import read_review
 from .conflicts import ISO_BY_GW
 from .files import OUTPUT, RAW, ROOT, write_json
 
-START, END = CLIOPATRIA["from"], 2024
+START, END = EARLY["from"], 2024
 FLAGS = OUTPUT / "flags"
 
 
@@ -153,7 +153,7 @@ def code(key):
 def borders():
     active = {year: {} for year in range(START, END + 1)}
     features = []
-    for snapshot in (CLIOPATRIA, CSHAPES, MODERN):
+    for snapshot in SNAPSHOTS:
         path = OUTPUT / "borders" / snapshot["file"]
         for f in json.loads(path.read_bytes())["features"]:
             p = f["properties"]
@@ -273,10 +273,17 @@ def colors(features, controllers, states):
     # A pair is adjacent if its polygons touch in at least one shared year.
     # Include overseas territories and retain the assignment across years.
     later = {code(k): set() for k in states if not k.startswith("hb:")}
+    nineteenth = {code(k): set() for (y, k), owner in controllers.items()
+                  if k == owner and CLIOPATRIA["from"] <= y <= CLIOPATRIA["to"]}
     earlier = {code(k): set() for k in states if k.startswith("hb:")}
     tree = STRtree([shape(g) for _, _, _, g in features])
     for i, (a, start, end, _) in enumerate(features):
-        neighbors = earlier if end <= CLIOPATRIA["to"] else later
+        if end < CLIOPATRIA["from"]:
+            neighbors = earlier
+        elif end <= CLIOPATRIA["to"]:
+            neighbors = nineteenth
+        else:
+            neighbors = later
         # Most historical versions overlap spatially but never coexist.
         geom = tree.geometries[i]
         prepare(geom)
@@ -296,7 +303,7 @@ def colors(features, controllers, states):
     # around their already assigned neighbors, including linked continuations.
     result = dict(MAJOR)
     used = Counter()
-    for neighbors in (later, earlier):
+    for neighbors in (later, nineteenth, earlier):
         assign_colors(neighbors, result, used)
     return result
 
@@ -352,6 +359,7 @@ def flag_files(rows):
     FLAGS.mkdir(parents=True, exist_ok=True)
     # Keep the existing Commons review batches cached when adding earlier flags.
     files = metadata(r["file"] for r in rows if not r["code"].startswith("hb:"))
+    files.update(metadata({r["file"] for r in rows if int(r["from"]) >= CLIOPATRIA["from"]} - files.keys()))
     files.update(metadata({r["file"] for r in rows} - files.keys()))
     paths, skipped, thumbnails = {}, Counter(), []
     credits = [
@@ -415,20 +423,21 @@ def flag_history(rows, paths, controllers, states):
             by_year[y, entity] = paths[r["file"]]
 
     history = {key: [] for key in states}
-    for (year, key), owner in controllers.items():
-        if key != owner:
+    # End the flag even if the polity itself disappears for the gap.
+    for (year, key), path in sorted(by_year.items()):
+        if not path:
             continue
         periods = history[key]
-        path = by_year.get((year, key))
-        # An explicit gap prevents the previous flag persisting into a period
-        # without an eligible file. Leading gaps need no marker.
-        if path != (periods[-1][1] if periods else None):
+        if by_year.get((year - 1, key)) != path:
             periods.append([year, path])
+        if year < END and not by_year.get((year + 1, key)):
+            periods.append([year + 1, None])
     return history
 
 
 def report_areas(active, controllers):
-    for year in (START, 1850, CLIOPATRIA["to"], CSHAPES["from"], 1899, 1900, 1920, 1938, 1950, 1960, 1970):
+    for year in (START, 1100, 1300, 1500, 1650, 1750, 1800, 1850, CLIOPATRIA["to"],
+                 CSHAPES["from"], 1899, 1900, 1920, 1938, 1950, 1960, 1970):
         area = Counter()
         foreign = 0
         for key, p in active[year].items():
@@ -496,6 +505,8 @@ def build():
     flags = flag_history(rows, flag_files(rows), controllers, states)
     data = {
         "startYear": START, "endYear": END,
+        # Dependency review before 1800 is too sparse to support a foreign-control share.
+        "foreignFrom": 1800,
         "states": {k: {"name": states[k], "color": palette[code(k)], "flags": flags[k]} for k in sorted(states)},
         "owners": owners,
     }

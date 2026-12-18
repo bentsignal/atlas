@@ -437,3 +437,16 @@ Dates and file selection come from Wikidata (CC0) and the pipeline review table.
 | hb-united-states-1862.svg | [Flag of the United States (1861–1863).svg](<https://commons.wikimedia.org/wiki/File:Flag_of_the_United_States_(1861%E2%80%931863).svg>) | Jacobolus (SVG) | Public domain |
 | hb-united-states-1866.svg | [Flag of the United States (1865–1867).svg](<https://commons.wikimedia.org/wiki/File:Flag_of_the_United_States_(1865%E2%80%931867).svg>) | No machine-readable author provided. Jacobolus assumed (based on copyright claims). | Public domain |
 | hb-united-states-1868.svg | [Flag of the United States (1867-1877).svg](<https://commons.wikimedia.org/wiki/File:Flag_of_the_United_States_(1867-1877).svg>) | Unspecified | Public domain |
+| hb-commonwealth-of-england-1649.svg | [Flag of the Commonwealth (1649-1651).svg](<https://commons.wikimedia.org/wiki/File:Flag_of_the_Commonwealth_(1649-1651).svg>) | Guilherme Paula | Public domain |
+| hb-dutch-republic-1653.svg | [Statenvlag.svg](<https://commons.wikimedia.org/wiki/File:Statenvlag.svg>) | Dr. Feelgood | Public domain |
+| hb-england-1545.svg | [Flag of England.svg](<https://commons.wikimedia.org/wiki/File:Flag_of_England.svg>) | Original: traditional Vector: Nicholas Shanks | Public domain |
+| hb-france-1792.svg | [Flag of France (1790–1794).svg](<https://commons.wikimedia.org/wiki/File:Flag_of_France_(1790%E2%80%931794).svg>) | Own work. | Public domain |
+| hb-portugal-1495.png | [Flag of Portugal (1495).svg](<https://commons.wikimedia.org/wiki/File:Flag_of_Portugal_(1495).svg>) | Guilherme Paula | Public domain |
+| hb-portugal-1521.png | [Flag of Portugal (1521).svg](<https://commons.wikimedia.org/wiki/File:Flag_of_Portugal_(1521).svg>) | Guilherme Paula | Public domain |
+| hb-portugal-1578.png | [Flag of Portugal (1578).svg](<https://commons.wikimedia.org/wiki/File:Flag_of_Portugal_(1578).svg>) | Tonyjeff, based on ancient national symbol. | Public domain |
+| hb-portugal-1641.png | [Flag of Portugal (1640).svg](<https://commons.wikimedia.org/wiki/File:Flag_of_Portugal_(1640).svg>) | myself, based on ancient national symbol. | Public domain |
+| hb-portugal-1667.png | [Flag of Portugal (1667).svg](<https://commons.wikimedia.org/wiki/File:Flag_of_Portugal_(1667).svg>) | Tonyjeff, based on ancient national symbol. | Public domain |
+| hb-scotland-1542.svg | [Flag of Scotland (1542–2003, sky blue).svg](<https://commons.wikimedia.org/wiki/File:Flag_of_Scotland_(1542%E2%80%932003,_sky_blue).svg>) | Unspecified | Public domain |
+| hb-spain-1516.svg | [Flag of Cross of Burgundy.svg](<https://commons.wikimedia.org/wiki/File:Flag_of_Cross_of_Burgundy.svg>) | Ningyou. | Public domain |
+| hb-sweden-1612.svg | [Flag of Sweden (1562–1650).svg](<https://commons.wikimedia.org/wiki/File:Flag_of_Sweden_(1562%E2%80%931650).svg>) | Original: Odengatan Vector: Kjoonlee | Public domain |
+| hb-united-states-1777.svg | [Flag of the United States (1777–1795).svg](<https://commons.wikimedia.org/wiki/File:Flag_of_the_United_States_(1777%E2%80%931795).svg>) | Jacobolus (SVG file) | Public domain |

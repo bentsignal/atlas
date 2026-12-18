@@ -59,6 +59,8 @@ export type MetricMeta = NumericMeta | ConflictMeta | SovereigntyMeta
 export interface SovereigntyFile {
   startYear: number
   endYear: number
+  /** First year with enough dependency review to report the foreign-control share. */
+  foreignFrom?: number
   states: Record<string, {
     name: string
     color: string

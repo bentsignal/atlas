@@ -7,8 +7,8 @@ uv manages Python 3.13 and the Python dependencies.
 | Step | Result |
 | --- | --- |
 | `borders` | Writes Natural Earth countries except Antarctica to `public/data/borders/ne-modern.geojson` for 2020 onward. |
-| `sovereignty` | After `borders` and `cshapes`, writes `public/data/sovereignty.json` for 1886–2024, licensed flag files and attribution. Reports unknown periods, mapped land shares and skipped licenses. |
-| `cliopatria` | Writes 1800–1885 borders to `public/data/borders/cliopatria.geojson`. Run after `cshapes` for the 1885/1886 area comparison. |
+| `sovereignty` | After all three border steps, writes `public/data/sovereignty.json` for 1000–2024, licensed flag files and attribution. Reports unknown periods, mapped land shares and skipped licenses. |
+| `cliopatria` | Writes `cliopatria-early.geojson` (1000–1799) and `cliopatria.geojson` (1800–1885) under `public/data/borders/`. Run after `cshapes` for the 1885/1886 area comparison. |
 | `cshapes` | Writes July 1 borders for 1886–2019 to `public/data/borders/cshapes.geojson`. Reports border changes, status counts, unmatched GW codes, mixed cases, spot checks, and any area weighting due to missing OWID population data. |
 | `metrics` | Writes published Gapminder, World Bank PIP and OWID series to `public/data/metrics/<id>.json` and metadata to `public/data/metrics/index.json`. Missing years stay null. |
 | `conflicts` | Writes annual state participation for 1800–2024 to `public/data/conflicts.json`. Reports code mappings, unmatched parties, war spot checks and distinct participants by decade. |
@@ -25,7 +25,15 @@ Use inclusive years clipped to the snapshot. Smaller priority numbers win overla
 only during shared years. Merge adjacent identical versions of the same name and entity.
 Check simultaneous polygons both before and after simplification and rounding.
 Weight unsimplified geometry with the same OWID population series as CShapes.
-Leave gaps uncovered and omit status.
+Leave gaps uncovered and omit status. The same selection row supplies the entity
+on both sides of 1800. Version IDs start at the clipped year.
+
+For 1000–1799 simplify each simultaneous map with Shapely coverage simplification
+(tolerance 0.65°). Keep the largest part and parts of at least 0.4225 square
+degrees or 8% of the feature. Restore finer outlines if less than half the retained
+area survives. Clip rounding overlaps from the larger polygon. A changed display
+edge can split a version without changing its source area or midpoint weights.
+Small islands can disappear. The 1800–1885 snapshot retains Mapshaper at 6%.
 
 The [1885 to 1886 links](chronoglobe_pipeline/cliopatria_gw.csv) identify continuing
 units for review. The report compares original areas, with no adjustment for separate
@@ -59,11 +67,14 @@ Rerun `metrics` when coverage changes to refresh the metric index.
 Run `uv run python -m chronoglobe_pipeline validate` for an offline check.
 
 [Cliopatria review](chronoglobe_pipeline/cliopatria_owners.csv) covers every mapped
-entity-year in 1800–1885. Use the active `hb:` key for self-rule or another active
+entity-year in 1000–1885. Use the active `hb:` key for self-rule or another active
 sovereign for dependencies. A blank emits an explicit null for uncertain control.
-Review names, `MemberOf` and COLDAT together. Count the East India Company under
-Britain because Parliament supervised its administration. Tributary ties alone
-do not establish control. Use July 1 for dated transfers within source intervals.
+Review names, `MemberOf`, `Components`, COLDAT v3 and Wikidata dates together.
+Count a separately governing territorial ruler as local, including imperial estates.
+Leave uncertain vassals, grouped communities and contested holdings unassigned.
+Use the Iberian Union for joint crown possessions while mapped as one polity.
+Count British East India Company lands under Britain as chartered possessions.
+Tributary ties alone do not establish control. Use July 1 for dated transfers within source intervals.
 Composite territories and unmapped areas limit comparisons with 1886.
 
 [Owner review](chronoglobe_pipeline/sovereignty_owners.csv) covers every July 1
@@ -95,7 +106,7 @@ See [sources](../docs/DATA_SOURCES.md) for date corrections.
   Western Sahara and Siachen Glacier remain unassigned. Cook Islands and Niue
   are self-governing in free association. Separately drawn Palestine, Somaliland
   and Northern Cyprus retain their own keys.
-- Major powers have fixed colors. Assign GW/ISO colors first, then extend to
+- Major powers have fixed colors. Assign GW/ISO colors first, then 1800–1885 and finally
   earlier states whose polygons touch during overlapping years, including dependencies.
   In descending degree order maximize distance to the nearest assigned neighbor
   in RGB, preferring less-used colors on ties. [GW links](chronoglobe_pipeline/cliopatria_gw.csv)

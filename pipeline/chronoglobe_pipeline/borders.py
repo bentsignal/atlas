@@ -13,15 +13,17 @@ FILENAME = "ne_50m_admin_0_countries.geojson"
 URL = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/"
 # Breakaway areas Natural Earth draws separately but statistics report inside the parent country.
 MEMBER_OVERRIDES = {"SOL": "SOM", "CYN": "CYP"}
+EARLY = {"id": "cliopatria-early", "from": 1000, "to": 1799, "file": "cliopatria-early.geojson"}
 CLIOPATRIA = {"id": "cliopatria", "from": 1800, "to": 1885, "file": "cliopatria.geojson"}
 CSHAPES = {"id": "cshapes", "from": 1886, "to": 2019, "file": "cshapes.geojson"}
 MODERN = {"id": "ne-modern", "from": 2020, "to": 2100, "file": "ne-modern.geojson"}
+SNAPSHOTS = (EARLY, CLIOPATRIA, CSHAPES, MODERN)
 
 
 def write_snapshot(snapshot: dict, features: list[dict]) -> None:
     folder = OUTPUT / "borders"
     write_json(folder / snapshot["file"], {"type": "FeatureCollection", "features": features})
-    snapshots = [s for s in (CLIOPATRIA, CSHAPES, MODERN) if (folder / s["file"]).is_file()]
+    snapshots = [s for s in SNAPSHOTS if (folder / s["file"]).is_file()]
     write_json(folder / "index.json", {"snapshots": snapshots})
 
 

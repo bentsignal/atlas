@@ -17,8 +17,8 @@ Non-negotiables:
 - **One color language.** Evaluative metrics use the same bad → good ramp, flipped per metric via `higherIsBetter`, so
   "redder = worse" holds everywhere.
 - **Static site.** No server, no API keys. Everything the app needs is a static file under `public/data/`.
-- **Time range is config, not code.** Year limits live in `src/config.ts`. Cliopatria starts in 1800, CShapes in 1886.
-  The design must extend to ~1000 CE by adding data, not by rewriting.
+- **Time range is config, not code.** Year limits live in `src/config.ts`. Cliopatria starts in 1000, CShapes in 1886.
+  War coverage starts in 1800.
 - Configure timeline year and position breakpoints in `TIMELINE_SCALE` in `src/config.ts`. Each metric uses the full track.
 
 ## Layout
@@ -55,8 +55,9 @@ Visual check without a browser session: `node scripts/screenshot.mjs http://loca
 - **Frontend:** Vite + TypeScript, no UI framework. Plain DOM modules. Keep dependencies few.
 - **Pipeline:** Python 3.13 via `uv`, with shapely for geometry. Run `pnpm install` at the root first for mapshaper.
   Run `borders` (Natural Earth), `cshapes` (July 1) and `cliopatria` (inclusive source years). Each updates the
-  snapshot index. Both historical steps use the same unsimplified population crosswalk. Mapshaper simplifies
-  all versions in each snapshot together for display. Run `conflicts` after all three border steps, then `metrics`.
+  snapshot index. Both historical steps use the same unsimplified population crosswalk. Shapely simplifies each
+  contemporary map through 1799. Mapshaper simplifies all versions together in each later historical snapshot.
+  Run `sovereignty` and `conflicts` after all three border steps, then `metrics`.
 
 ## Data contract (`public/data/`)
 
@@ -68,6 +69,7 @@ All files are JSON/GeoJSON, UTF-8, WGS84. Round coordinates to 3 decimals in bor
 
 ```json
 { "snapshots": [
+  { "id": "cliopatria-early", "from": 1000, "to": 1799, "file": "cliopatria-early.geojson" },
   { "id": "cliopatria", "from": 1800, "to": 1885, "file": "cliopatria.geojson" },
   { "id": "cshapes", "from": 1886, "to": 2019, "file": "cshapes.geojson" },
   { "id": "ne-modern", "from": 2020, "to": 2100, "file": "ne-modern.geojson" }
@@ -102,7 +104,7 @@ Use the active border key (`entity ?? id`), Cliopatria source years through 1885
 
 ```json
 {
-  "startYear": 1800, "endYear": 2024,
+  "startYear": 1000, "endYear": 2024,
   "states": {
     "gw:200": {"name": "United Kingdom", "color": "#e76c86", "flags": [[1886, "flags/gw200-1886.svg"]]}
   },

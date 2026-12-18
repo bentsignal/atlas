@@ -110,7 +110,7 @@ async function sovereigntyMetric(
     rows.push({ label: 'Other', share: percent(other) },
       { label: 'No data', color: NO_DATA_COLOR, share: percent(data.unknown) })
     byYear.set(year, rows)
-    return data.foreign
+    return year < (file.foreignFrom ?? file.startYear) ? null : data.foreign
   })
   const peak = Math.max(0, ...foreign.map(share => share ?? 0))
   return {

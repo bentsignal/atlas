@@ -1,4 +1,4 @@
-"""Build the annual pre-CShapes snapshot from reviewed Cliopatria polities."""
+"""Build the annual pre-CShapes snapshots from reviewed Cliopatria polities."""
 
 import csv
 import json
@@ -7,10 +7,11 @@ from itertools import pairwise
 from pathlib import Path
 from zipfile import ZipFile
 
-from shapely import STRtree, MultiPolygon, Polygon
+from shapely import STRtree, MultiPolygon, Polygon, coverage_simplify
 from shapely.geometry import mapping, shape
 
-from .borders import CLIOPATRIA, CSHAPES, border_feature, rounded_geometry, total_area, write_snapshot
+from .borders import (CLIOPATRIA, CSHAPES, EARLY, border_feature, polygon_parts,
+                      rounded_geometry, total_area, write_snapshot)
 from .cshapes import Crosswalk, simplify
 from .files import OUTPUT, download
 from .validate import check_overlaps, check_versions
@@ -28,25 +29,19 @@ def read_review(filename: str) -> list[dict]:
     return rows
 
 
-def selected(features: list[dict]) -> list[Polity]:
-    rows = read_review("cliopatria_selection.csv")
-    rules = {r["source"]: r for r in rows}
-    used = set()
+def selected(features: list[dict], snapshot: dict, rules: dict) -> list[Polity]:
     result = []
     for feature in features:
         p = feature["properties"]
-        first = max(CLIOPATRIA["from"], p["FromYear"])
-        last = min(CLIOPATRIA["to"], p["ToYear"])
+        first = max(snapshot["from"], p["FromYear"])
+        last = min(snapshot["to"], p["ToYear"])
         if first > last or p["Type"] != "POLITY":
             continue
         rule = rules[p["Name"]]
-        used.add(p["Name"])
         if rule["priority"] == "drop":
             continue
         props = {"entity": rule["entity"], "name": rule["name"], "from": first, "to": last}
         result.append((int(rule["priority"]), props, shape(feature["geometry"])))
-    if len(rows) != len(used):
-        raise ValueError(f"Duplicate or unused selections: {rules.keys() - used}")
     return result
 
 
@@ -142,20 +137,100 @@ def display_geometries(features: list[dict]) -> dict:
     return simplified
 
 
-def build() -> None:
-    with ZipFile(download(URL, f"cliopatria-{REVISION[:12]}.zip")) as archive:
-        polities = selected(json.loads(archive.read("cliopatria.geojson"))["features"])
-    features = versions(polities)
+def clip(part, other):
+    remaining = part.difference(other, grid_size=0.001)
+    if remaining.geom_type == "GeometryCollection":
+        remaining = MultiPolygon(list(polygon_parts(remaining)))
+    return remaining
+
+
+def early_display(features: list[dict], tolerance: float) -> list[dict]:
+    # Simplify each contemporary coverage together. Combining eight centuries
+    # would constrain edges at every crossing with extinct and future borders.
+    props = [f["properties"] for f in features]
+    shapes = []
+    for f in features:
+        parts = list(polygon_parts(shape(f["geometry"])))
+        cutoff = min(tolerance ** 2, 0.08 * sum(g.area for g in parts), max(g.area for g in parts))
+        shapes.append(MultiPolygon([g for g in parts if g.area >= cutoff]))
+
+    result = []
+    previous = {}
+    for year in sorted({p["from"] for p in props} | {p["to"] + 1 for p in props}):
+        active = [i for i, p in enumerate(props) if p["from"] <= year <= p["to"]]
+        if not active:
+            continue
+        simple = coverage_simplify([shapes[i] for i in active], tolerance)
+        # Restore detail if the coarse coverage reduces a small territory
+        # to a sliver. Reconcile the resulting edges below.
+        for j, i in enumerate(active):
+            if simple[j].area < 0.5 * shapes[i].area:
+                simple[j] = shapes[i].simplify(min(0.1, shapes[i].area ** 0.5 / 10))
+        tree = STRtree([shape(mapping(rounded_geometry(g))) for g in simple])
+        # The source isn't fully noded. Protect the smaller territory if
+        # independent edge simplification or rounding introduces a sliver.
+        placed = {}
+        for j in sorted(range(len(active)), key=lambda j: tree.geometries[j].area):
+            i = active[j]
+            part = tree.geometries[j]
+            for k in sorted(tree.query(part)):
+                if k in placed and part.relate_pattern(placed[k], "2********"):
+                    part = clip(part, placed[k])
+            # Snap rounding at a triple junction can push an edge across
+            # another neighbour. Leave a small margin at those junctions.
+            for attempt in range(8):
+                conflicts = [placed[k] for k in sorted(tree.query(part))
+                             if k in placed and part.relate_pattern(placed[k], "2********")]
+                if not conflicts:
+                    break
+                for other in conflicts:
+                    part = clip(part, other.buffer(0.002 * (attempt + 1), join_style="mitre"))
+            placed[j] = part
+            if i in previous:
+                old, feature = previous[i]
+                if part.equals_exact(old, 0):
+                    continue
+                feature["properties"]["to"] = year - 1
+            p = props[i]
+            feature = border_feature({**p, "from": year, "id": f"{p['entity']}:{year}"}, part, p["areaKm2"])
+            result.append(feature)
+            previous[i] = (part, feature)
+    return result
+
+
+def build_snapshot(snapshot: dict, source: list[dict], rules: dict, crosswalk: Crosswalk) -> None:
+    features = versions(selected(source, snapshot, rules))
     check_overlaps(features)
-    simplified = display_geometries(features)
-    crosswalk = Crosswalk()
+    simplified = display_geometries(features) if snapshot == CLIOPATRIA else None
     output = []
     for feature in features:
         props = feature["properties"]
         original = shape(feature["geometry"])
         area = total_area(original)
         props["members"] = crosswalk.members(original, area, props)
-        output.append(border_feature(props, simplified[props["id"]], area))
-    check_versions(CLIOPATRIA, output)
-    transition(output)
-    write_snapshot(CLIOPATRIA, output)
+        if simplified is None:
+            props["areaKm2"] = round(area)
+        else:
+            output.append(border_feature(props, simplified[props["id"]], area))
+
+    if simplified is None:
+        output = early_display(features, 0.65)
+
+    check_versions(snapshot, output)
+    if snapshot == CLIOPATRIA:
+        transition(output)
+    write_snapshot(snapshot, output)
+
+
+def build() -> None:
+    with ZipFile(download(URL, f"cliopatria-{REVISION[:12]}.zip")) as archive:
+        source = json.loads(archive.read("cliopatria.geojson"))["features"]
+    rows = read_review("cliopatria_selection.csv")
+    rules = {r["source"]: r for r in rows}
+    used = {p["Name"] for f in source if (p := f["properties"])["Type"] == "POLITY"
+            and p["FromYear"] <= CLIOPATRIA["to"] and p["ToYear"] >= EARLY["from"]}
+    if len(rows) != len(rules) or rules.keys() != used:
+        raise ValueError(f"Duplicate, missing or unused selections: {rules.keys() ^ used}")
+    crosswalk = Crosswalk()
+    for snapshot in (CLIOPATRIA, EARLY):
+        build_snapshot(snapshot, source, rules, crosswalk)
