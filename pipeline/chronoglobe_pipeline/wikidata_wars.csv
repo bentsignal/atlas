@@ -272,3 +272,65 @@ Q135797958,civil,Brunei succession struggle
 Q134254356,civil,Liberian government against Grebo forces
 Q519546,exclude,Nauru has no separate active polygon. German disarmament ended the conflict without combat
 Q881762,civil,German naval intervention during Samoan civil war
+Q79791,exclude,Reconquista spans centuries of separate Iberian campaigns
+Q706428,exclude,Three distinct Goryeo-Khitan invasions. Retain dated conflicts
+Q5104273,exclude,Chola occupation spans decades of rule as well as conquest
+Q2394805,exclude,Norman expansion in Wales combines separate invasions across a century
+Q1073446,exclude,Swedish-Novgorodian wars combine raids across two centuries
+Q4763630,exclude,Capetian-Plantagenet rivalry combines distinct wars and truces
+Q2993572,exclude,Multiple Almohad campaigns and truces in Iberia
+Q112299940,exclude,Banu Ghaniya campaigns span generations. No continuous Hafsid participation
+Q2665664,exclude,Prussian Crusade combines multiple campaigns and separate uprisings
+Q113151289,exclude,Separate Mongol expeditions from Khwarazm to Baghdad
+Q2471587,exclude,Venetian-Genoese wars span a century. Retain individual conflicts
+Q20987759,exclude,No dated spells for participation by the four khanates in the Kaidu dispute
+Q16362506,exclude,Lithuanian Crusade groups more than a century of campaigns
+Q3242848,interstate,First Scottish independence war only. Remove the truce after 1323
+Q12551,exclude,Hundred Years' War includes long truces. Retain eligible dated phases
+Q2545349,exclude,Multiple Galicia-Volhynia campaigns over half a century
+Q3622689,exclude,Bulgarian-Ottoman wars combine separate campaigns
+Q21190134,exclude,Intermittent Arborean and Aragonese campaigns across successive reigns
+Q3119188,exclude,Fernandine Wars combine separate wars against Castile
+Q18409651,exclude,The linked Crimean campaign of 1475 does not establish combat since 1454
+Q7855425,exclude,Turkoman invasions of Georgia span different confederations and a century
+Q2506432,exclude,Multiple Lombard wars and intervening settlements
+Q1949299,exclude,Russo-Kazan wars span a century. Keep individual dated wars
+Q135067868,exclude,Intermittent Banten campaigns against Pajajaran over five decades
+Q7109948,exclude,Occupation and separate Ottoman campaigns in Habesh with changing parties
+Q1754778,exclude,Portuguese expeditions and intervening client rule in Jaffna
+Q104852948,exclude,Separate anti-Ottoman revolts. Retain the dated Venetian war
+Q164432,exclude,Eighty Years' War includes the Twelve Years' Truce. Retain eligible phases
+Q186336,exclude,Dutch Revolt duplicates the wider Eighty Years' War
+Q377269,exclude,Dutch-Portuguese campaigns in separate theatres across six decades
+Q1615804,exclude,Hessian succession dispute began decades before the fighting
+Q2487,interstate,Thirty Years' War with dated interventions and separate eastern conflicts
+Q1140492,interstate,Smolensk War was a separate Russian and Polish-Lithuanian conflict
+Q1501724,interstate,Portuguese Restoration War continued independently after Westphalia
+Q124550898,exclude,Intermittent Danish maritime reprisals do not establish 57 years of fighting
+Q4300304,Q74623,Moldavian front of the Great Turkish War
+Q12145846,Q151616,Ukrainian campaign of the Great Northern War
+Q11302783,exclude,Corsican revolts and separate French conquest with changing participants
+Q139855092,exclude,Russian intervention cannot be extended across the entire rule of Zahir
+Q976827,exclude,Three Carnatic wars. Keep dated campaigns and the Seven Years' War
+Q7163373,exclude,Intermittent colonial land disputes spanning separate conflicts
+Q96239046,exclude,No dated East India Company or Maguindanao participation across the full Nuku rebellion
+Q1648404,exclude,Nootka diplomatic crisis was settled without war
+Q179077,exclude,Participation of individual nations does not establish collective Haudenosaunee belligerency
+Q15542964,interstate,Use the English article title in place of the corrupted Wikidata label
+Q122678244,interstate,Article and parties identify the Almohad-Ayyubid war. The label refers to a different revolt
+Q1014253,interstate,Jin conquest. Restrict Southern Song entry to the final campaign
+Q2599340,interstate,Sicilian Vespers and Aragonese Crusade. Omit Byzantine financial support
+Q2259304,interstate,Edwardian phase only. Omit mercenaries and limit Bohemian participation to Crecy
+Q3778613,interstate,Caroline phase from renewed hostilities to the Truce of Leulinghem
+Q3778618,interstate,Lancastrian phase. Separate the campaigns before and after the Truce of Tours
+Q690361,interstate,Long Turkish War. Include the Austrian Habsburg army on the Hungarian front
+Q699602,interstate,Venice and Ottomans in Crete. Limit French participation to dated expeditions
+Q74623,interstate,Great Turkish War and its simultaneous fronts. Limit Russian participation to dated expeditions
+Q151616,interstate,Great Northern War with staggered Danish and Prussian participation and the Pruth campaign
+Q150701,interstate,Spanish succession. Distinguish English and British campaigns and the Austrian front
+Q33143,interstate,Seven Years' War. Keep North America separate before 1756 and clip late entrants
+Q40949,interstate,American Revolution with separate dates of French and Spanish and Dutch entry
+Q135263667,interstate,Brunei and Sulu conflict. Limit Spain to 1769
+Q762191,interstate,Indian Ocean conflict only. Separate the Ethiopian-Adal war
+Q3044986,Q78994,English Wars label already grouped under the reviewed Napoleonic Wars
+Q60826347,civil,Georgian succession struggle. Restrict the united kingdom to dated fighting under George VIII

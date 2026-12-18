@@ -10,12 +10,12 @@ from dataclasses import dataclass, field
 from io import TextIOWrapper
 from zipfile import ZipFile
 
-from .borders import CLIOPATRIA, CSHAPES, MODERN
+from .borders import CLIOPATRIA, CSHAPES, EARLY, MODERN
 from .cliopatria import read_review
 from .cshapes import GW_URL
 from .files import OUTPUT, download, write_json
 
-START, COW_START, UCDP_START, END = CLIOPATRIA["from"], 1900, 1946, 2024
+START, COW_START, UCDP_START, END = EARLY["from"], 1900, 1946, 2024
 COW_URL = "https://correlatesofwar.org/wp-content/uploads/"
 COW_FILES = {
     "Inter-StateWarData_v4.0.csv": ("interstate", (("ccode", "StateName"),)),

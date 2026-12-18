@@ -11,7 +11,7 @@ uv manages Python 3.13 and the Python dependencies.
 | `cliopatria` | Writes `cliopatria-early.geojson` (1000–1799) and `cliopatria.geojson` (1800–1885) under `public/data/borders/`. Run after `cshapes` for the 1885/1886 area comparison. |
 | `cshapes` | Writes July 1 borders for 1886–2019 to `public/data/borders/cshapes.geojson`. Reports border changes, status counts, unmatched GW codes, mixed cases, spot checks, and any area weighting due to missing OWID population data. |
 | `metrics` | Writes published Gapminder, Maddison, World Bank PIP and OWID series to `public/data/metrics/<id>.json` and metadata to `public/data/metrics/index.json`. Missing years stay null. |
-| `conflicts` | Writes annual state participation for 1800–2024 to `public/data/conflicts.json`. Reports code mappings, unmatched parties, war spot checks, distinct participants and Wikidata certainty shares by decade. |
+| `conflicts` | Writes annual state participation for 1000–2024 to `public/data/conflicts.json`. Reports code mappings, unmatched parties, war spot checks, distinct participants and Wikidata certainty shares by decade. |
 | `validate` | Checks the generated files offline for duplicate border IDs, overlapping versions, invalid ranges, missing or invalid CShapes status, geometry and label issues, crosswalk weights, country codes, series lengths, conflict indices, levels, grades, sources and active participants. |
 
 Each border step indexes all available snapshots in `public/data/borders/index.json`.
@@ -323,14 +323,14 @@ Run `uv run python -m chronoglobe_pipeline conflicts` after `borders`, `cshapes`
 Then run `uv run python -m chronoglobe_pipeline metrics` to refresh the War index
 before running `validate`.
 
-- **1800–1945** uses [Wikidata](https://www.wikidata.org/). See
+- **1000–1945** uses [Wikidata](https://www.wikidata.org/). See
   [wikidata.py](chronoglobe_pipeline/wikidata.py) for the SPARQL. Queries use a
   generic user agent, deterministic batches and a cache keyed by query text.
   Refresh all `data/raw/wikidata-*.json` together and review the build log.
 - Select dated wars and conquests (including subclasses), plus rebellions,
   revolts, armed conflicts, invasions and territorial disputes. Require an
   English Wikipedia article and either at least 1,000 recorded deaths (P1120,
-  largest statement, not an annual count), two distinct mapped states, or
+  largest statement, not an annual count), two distinct mapped states in the same year, or
   explicit inclusion in [the review](chronoglobe_pipeline/wikidata_wars.csv).
   Its decision column specifies a type, a parent QID, or an exclusion. Explicit
   decisions take precedence over P361 and series classification. Two reviewed
@@ -342,7 +342,11 @@ before running `validate`.
 - Use P710 participants and only named P527/P710 members of reviewed alliances.
   [State mappings](chronoglobe_pipeline/wikidata_states.csv) select sovereign
   parties, metropoles and separately drawn belligerents. The `code` field holds
-  a GW number or a Cliopatria-only `hb:` key. Before 1886 resolve numbers
+  a GW number or a Cliopatria-only `hb:` key. Resolve the QID in each year
+  for selection, dated evidence and published participation. A QID may
+  change keys, but its inclusive intervals cannot overlap. Gaps stay
+  unmapped. Multiple QIDs on one combined polygon count as one state.
+  Through 1799 use direct keys in `cliopatria-early.geojson`. Before 1886 resolve numbers
   through [reviewed continuations](chronoglobe_pipeline/cliopatria_gw.csv).
   Require an active polygon every year. GW lists several dominions separately. A participant
   defaults to the war's date range, narrowed by P580/P582 statement qualifiers.
@@ -354,7 +358,9 @@ before running `validate`.
 - All early participation is level 2. Coverage is selective, especially for
   civil and colonial wars with missing dates, parties or English articles.
   The pipeline reports exclusions and each dropped party by year.
-- The [review](wikidata-review.md) checks 1823–1899 participants and years
+- The [early review](wikidata-review.md#extension-to-1000) covers long
+  series, shared polygons, campaign dates and sparse early coverage.
+  The [Min cross-check](wikidata-review.md#min-cross-check) checks 1823–1899 participants and years
   against Eric Min's battles. No annual intensity is derived from battles.
 - **Local only**. Setting `CHRONOGLOBE_INCLUDE_COW=1` starts the file at 1900
   and uses COW inter-state and extra-state v4.0 and intra-state v4.1 through 1945.

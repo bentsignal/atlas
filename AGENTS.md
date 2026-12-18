@@ -18,7 +18,7 @@ Non-negotiables:
   "redder = worse" holds everywhere.
 - **Static site.** No server, no API keys. Everything the app needs is a static file under `public/data/`.
 - **Time range is config, not code.** Year limits live in `src/config.ts`. Cliopatria starts in 1000, CShapes in 1886.
-  War coverage starts in 1800.
+  War coverage starts in 1000.
 - Configure timeline year and position breakpoints in `TIMELINE_SCALE` in `src/config.ts`. Each metric uses the full track.
 
 ## Layout
@@ -189,7 +189,7 @@ and modern entities via `gwByIso3`. Years without a polygon stay gray.
 
 ```json
 {
-  "startYear": 1800, "endYear": 2024,
+  "startYear": 1000, "endYear": 2024,
   "conflicts": [
     { "name": "World War I", "type": "interstate", "from": 1914, "to": 1918, "source": "wikidata" }
   ],
@@ -203,9 +203,10 @@ and modern entities via `gwByIso3`. Years without a polygon stay gray.
 - `years[Y][entity]` = list of `[conflictIndex, level]`; level `2` = war (selected war before 1946, ≥ 1,000 battle deaths that year thereafter),
   `1` = minor armed conflict (25–999 battle deaths, UCDP only, so only from 1946). Entities absent from a year were not
   recorded in any conflict that year.
-- Published sources are Wikidata (CC0, 1800–1945) and UCDP/PRIO (1946+). Only local builds may replace the
+- Published sources are Wikidata (CC0, 1000–1945) and UCDP/PRIO (1946+). Only local builds may replace the
   Wikidata period with Correlates of War (`CHRONOGLOBE_INCLUDE_COW=1`, starts 1900). Never publish COW without permission.
-- Wikidata coverage is selective. Use reviewed state QIDs and participation dates. Check active Cliopatria
+- Wikidata coverage is selective. Resolve each state QID by year using non-overlapping inclusive intervals
+  in `wikidata_states.csv`. Leave gaps unmapped. Apply reviewed participation dates and check active Cliopatria
   years through 1885 and July 1 GW entities from 1886. Min's battles only cross-check participants and years.
   Fold component conflicts into their parent for overlapping years. No minor level or annual death threshold applies.
   See `pipeline/README.md` for the selection rules and review tables.

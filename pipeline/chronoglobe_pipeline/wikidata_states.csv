@@ -211,3 +211,367 @@ Q1034173,Tây Sơn dynasty,hb:tay-son-dynasty,1800,1802,
 Q33296,Mughal Empire,hb:mughal-empire,1800,1858,
 Q2532976,Congress of Chilpancingo,hb:mexican-insurgents,1813,1815,Insurgent government
 Q129286,British Raj,750,1858,1899,Separate Indian Army expeditionary forces where reviewed
+Q12560,Ottoman Empire,hb:ottoman-empire,1305,1799,
+Q70972,Kingdom of France,hb:france,1000,1792,Royal government. Early Cliopatria polygons show the crown domain separately from vassals
+Q179876,Kingdom of England,hb:england,1046,1168,
+Q179876,Kingdom of England,hb:angevin-empire,1169,1209,Cliopatria groups the English crown with its continental possessions in this interval
+Q179876,Kingdom of England,hb:england,1210,1644,
+Q179876,Kingdom of England,hb:england,1662,1707,Restoration to union
+Q12548,Holy Roman Empire,hb:holy-roman-empire,1000,1259,Later imperial estates are separate. The 1619-21 remnant covers the Bohemian area only
+Q45670,Kingdom of Portugal,hb:portugal,1147,1581,Portuguese crown
+Q45670,Kingdom of Portugal,hb:iberian-union,1582,1639,Cliopatria groups the Spanish and Portuguese crowns under one monarch. Does not establish participation by both
+Q45670,Kingdom of Portugal,hb:portugal,1640,1799,Portuguese crown
+Q161885,Kingdom of Great Britain,hb:england,1707,1708,Great Britain. Cliopatria still uses the English key for the combined realm until 1709
+Q161885,Kingdom of Great Britain,hb:united-kingdom,1709,1799,British crown. Cliopatria changes key in 1709
+Q4948,Republic of Venice,hb:republic-of-venice,1000,1796,
+Q174306,Republic of Genoa,hb:republic-of-genoa,1010,1795,
+Q170072,Dutch Republic,hb:dutch-republic,1582,1795,
+Q170174,Papal States,hb:papal-states,1000,1798,
+Q766543,Hispanic Monarchy,hb:spain,1516,1581,Spanish crown or imperial metropole
+Q766543,Hispanic Monarchy,hb:iberian-union,1582,1639,Cliopatria groups the Spanish and Portuguese crowns under one monarch. Does not establish participation by both
+Q766543,Hispanic Monarchy,hb:spain,1640,1700,Spanish crown or imperial metropole
+Q12544,Byzantine Empire,hb:byzantine-empire,1000,1204,Before the Latin conquest
+Q12544,Byzantine Empire,hb:byzantine-empire,1279,1452,Restored empire only when separately drawn
+Q3399982,Kingdom of Spain,hb:spain,1700,1799,Bourbon Spain
+Q34,Sweden,hb:sweden,1000,1401,
+Q34,Sweden,hb:sweden,1502,1520,
+Q34,Sweden,hb:sweden,1526,1799,
+Q34266,Russian Empire,hb:russia,1721,1799,Imperial period
+Q172107,Polish–Lithuanian Commonwealth,hb:polish-lithuanian-commonwealth,1572,1793,
+Q49683,Grand Duchy of Lithuania,hb:grand-duchy-of-lithuania,1236,1449,
+Q49683,Grand Duchy of Lithuania,hb:jagiellonian-realms,1450,1569,Cliopatria combines Poland and Lithuania under the Jagiellonians. Restrict to the pre-Commonwealth union
+Q204920,Crown of Aragon,hb:crown-of-aragon,1169,1515,
+Q186096,Tsardom of Russia,hb:russia,1547,1721,Tsardom before the empire
+Q160440,Crimean Khanate,hb:crimean-khanate,1450,1782,
+Q153136,Habsburg monarchy,hb:austria,1526,1799,Habsburg monarchy from the accession in Bohemia and Hungary. Cliopatria includes Netherlandish possessions in some versions
+Q80702,Spanish Empire,hb:spain,1516,1581,Spanish imperial metropole
+Q80702,Spanish Empire,hb:iberian-union,1582,1639,Cliopatria groups the Spanish and Portuguese crowns under one monarch. Does not establish participation by both
+Q80702,Spanish Empire,hb:spain,1640,1799,Spanish imperial metropole
+Q200464,Portuguese Empire,hb:portugal,1415,1581,Portuguese imperial metropole
+Q200464,Portuguese Empire,hb:iberian-union,1582,1639,Cliopatria groups the Spanish and Portuguese crowns under one monarch. Does not establish participation by both
+Q200464,Portuguese Empire,hb:portugal,1640,1799,Portuguese imperial metropole
+Q18234383,Safavid Iran,hb:safavid-dynasty,1502,1722,Safavid state through the fall of Isfahan. Later Cliopatria remnants omit the core
+Q3045696,Regency of Algiers,hb:regency-of-algiers,1706,1799,
+Q230791,Kingdom of Scotland,hb:scotland,1000,1304,Only while separately drawn
+Q230791,Kingdom of Scotland,hb:scotland,1314,1608,Only while separately drawn
+Q217196,Crown of Castile,hb:crown-of-castile,1236,1515,
+Q159766,Dutch East India Company,hb:dutch-east-indies,1602,1799,Cliopatria explicitly labels this key Dutch East India Company in this period
+Q58296,French First Republic,hb:france,1792,1799,Republican government
+Q10957559,Principality of Moldavia,hb:principality-of-moldavia,1363,1768,
+Q10957559,Principality of Moldavia,hb:principality-of-moldavia,1775,1790,
+Q12557,Mongol Empire,hb:mongol-empire,1206,1293,Undivided Cliopatria key only. Do not assign successor khanates
+Q33296,Mughal Empire,hb:mughal-empire,1529,1799,
+Q83164,East India Company,hb:east-india-company,1757,1799,
+Q154667,Kingdom of Georgia,hb:kingdom-of-georgia,1010,1240,
+Q154667,Kingdom of Georgia,hb:kingdom-of-georgia,1333,1466,
+Q215443,Swedish Empire,hb:sweden,1611,1721,Swedish great power period
+Q173065,Kingdom of Naples,hb:kingdom-of-naples,1285,1449,
+Q173065,Kingdom of Naples,hb:kingdom-of-naples,1459,1501,
+Q173065,Kingdom of Naples,hb:kingdom-of-naples,1762,1799,
+Q27306,Kingdom of Prussia,hb:prussia,1702,1799,
+Q16056854,Kingdom of Hungary,hb:kingdom-of-hungary,1301,1449,
+Q16056854,Kingdom of Hungary,hb:kingdom-of-hungary,1459,1526,
+Q30,United States,hb:united-states,1776,1799,Independence onwards
+Q200262,Kingdom of Navarre,hb:kingdom-of-navarre,1162,1284,
+Q200262,Kingdom of Navarre,hb:kingdom-of-navarre,1333,1428,
+Q62651,Denmark–Norway,hb:denmark-norway,1536,1799,
+Q79965,Golden Horde,hb:golden-horde,1294,1362,
+Q79965,Golden Horde,hb:golden-horde,1385,1501,
+Q389004,Principality of Wallachia,hb:principality-of-wallachia,1330,1599,
+Q389004,Principality of Wallachia,hb:principality-of-wallachia,1602,1771,
+Q752662,Hafsid dynasty,hb:hafsid-dynasty,1236,1351,
+Q752662,Hafsid dynasty,hb:hafsid-dynasty,1363,1571,
+Q426025,Duchy of Savoy,hb:house-of-savoy,1564,1720,Cliopatria labels the restored Savoyard state by its ruling house
+Q188586,Kingdom of Sicily,hb:kingdom-of-sicily,1139,1278,Exclude the small Greek remnant of 1279-1284
+Q188586,Kingdom of Sicily,hb:kingdom-of-sicily,1305,1384,Insular kingdom
+Q1649871,Kingdom of Poland,hb:kingdom-of-poland,1386,1449,Jagiellonian kingdom before the combined polygon
+Q1649871,Kingdom of Poland,hb:jagiellonian-realms,1450,1569,Cliopatria combines Poland and Lithuania under the Jagiellonians. Restrict to the pre-Commonwealth union
+Q156199,Electorate of Saxony,hb:saxony,1487,1631,Saxon electorate
+Q156199,Electorate of Saxony,hb:saxony,1636,1699,Saxon electorate
+Q156199,Electorate of Saxony,hb:saxony,1763,1799,Saxon electorate
+Q600093,Habsburg Spain,hb:spain,1516,1581,Spanish crown or imperial metropole
+Q600093,Habsburg Spain,hb:iberian-union,1582,1639,Cliopatria groups the Spanish and Portuguese crowns under one monarch. Does not establish participation by both
+Q600093,Habsburg Spain,hb:spain,1640,1700,Spanish crown or imperial metropole
+Q148540,Republic of Florence,hb:florence,1260,1532,Republican Florence
+Q153529,Duchy of Milan,hb:duchy-of-milan,1402,1449,
+Q153529,Duchy of Milan,hb:duchy-of-milan,1453,1501,
+Q153529,Duchy of Milan,hb:duchy-of-milan,1526,1539,
+Q175276,Kingdom of Leon,hb:kingdom-of-leon,1126,1138,
+Q175276,Kingdom of Leon,hb:kingdom-of-leon,1169,1230,
+Q841364,Ayutthaya Kingdom,hb:ayutthaya-kingdom,1352,1571,
+Q841364,Ayutthaya Kingdom,hb:ayutthaya-kingdom,1588,1767,
+Q48189,Teutonic Order,hb:teutonic-order,1236,1525,Territorial state of the order only
+Q71747,Duchy of Brittany,hb:duchy-of-brittany,1000,1187,
+Q71747,Duchy of Brittany,hb:duchy-of-brittany,1206,1428,
+Q71747,Duchy of Brittany,hb:duchy-of-brittany,1440,1491,
+Q199688,Almohad Caliphate,hb:almohad-caliphate,1139,1259,
+Q83618,Maratha Empire,hb:maratha-empire,1677,1690,
+Q83618,Maratha Empire,hb:maratha-empire,1718,1799,
+Q420759,Second Bulgarian Empire,hb:second-bulgarian-empire,1188,1394,
+Q179293,Kingdom of Castile,hb:kingdom-of-castile,1065,1125,
+Q179293,Kingdom of Castile,hb:kingdom-of-castile,1139,1230,
+Q179293,Kingdom of Castile,hb:crown-of-castile,1236,1515,Castilian crown following the union with Leon
+Q35,Denmark,hb:denmark,1056,1401,
+Q35,Denmark,hb:kalmar-union,1438,1441,Denmark and Norway both named in the Dutch-Hanseatic war. Cliopatria groups the union under one key
+Q35,Denmark,hb:kalmar-union,1502,1512,Cliopatria groups Denmark and Norway but draws Sweden separately in this interval
+Q975405,Sultanate of Rum,hb:sultanate-of-rum,1094,1259,
+Q1470101,Kingdom of Hungary (1000–1301),hb:kingdom-of-hungary,1000,1301,
+Q29,Spain,hb:spain,1516,1581,
+Q29,Spain,hb:iberian-union,1582,1639,Cliopatria groups the Spanish and Portuguese crowns under one monarch. Does not establish participation by both
+Q29,Spain,hb:spain,1640,1799,
+Q655621,Principality of Transylvania,hb:principality-of-transylvania,1572,1599,
+Q655621,Principality of Transylvania,hb:principality-of-transylvania,1602,1695,
+Q157070,County of Flanders,hb:county-of-flanders,1000,1384,
+Q171150,Kingdom of Hungary,hb:kingdom-of-hungary,1000,1449,Before the partition
+Q171150,Kingdom of Hungary,hb:kingdom-of-hungary,1459,1526,Before the partition
+Q4712,Duchy of Burgundy,hb:duchy-of-burgundy,1385,1477,
+Q3708094,Seljuk Empire,hb:great-seljuk-empire,1040,1194,
+Q7313,Yuan dynasty,hb:yuan-china,1294,1368,
+Q63134381,Khwarazmian Empire,hb:khwarazm,1152,1231,
+Q266923,Kingdom of Mysore,hb:kingdom-of-mysore,1572,1799,
+Q282428,Mamluk Sultanate of Egypt,hb:mamluk-sultanate,1250,1517,
+Q1062422,Konbaung dynasty,hb:burma,1752,1799,Konbaung state
+Q9903,Ming dynasty,hb:ming-china,1375,1644,
+Q8680,British Empire,hb:england,1583,1644,English imperial metropole before the Commonwealth
+Q8680,British Empire,hb:commonwealth-of-england,1649,1660,Imperial metropole during the republic
+Q8680,British Empire,hb:england,1662,1706,Imperial metropole after the Restoration
+Q8680,British Empire,hb:england,1707,1708,Great Britain. Cliopatria still uses the English key for the combined realm until 1709
+Q8680,British Empire,hb:united-kingdom,1709,1799,British imperial metropole
+Q170770,Grand Principality of Moscow,hb:grand-principality-of-moscow,1294,1546,
+Q878319,Serbian Despotate,hb:serbian-despotate,1402,1458,
+Q42585,Kingdom of Bohemia,hb:kingdom-of-bohemia,1202,1452,
+Q207521,Ethiopian Empire,hb:ethiopia,1272,1799,
+Q577867,Kingdom of Poland,hb:kingdom-of-poland,1025,1138,Pre-Jagiellonian kingdom
+Q577867,Kingdom of Poland,hb:kingdom-of-poland,1305,1385,Pre-Jagiellonian kingdom
+Q55502,Kingdom of Jerusalem,hb:kingdom-of-jerusalem,1099,1291,
+Q4304392,Russian State,hb:grand-principality-of-moscow,1478,1546,Muscovite state in the Lithuanian wars
+Q2907860,Principality of Mingrelia,hb:principality-of-mingrelia,1468,1578,
+Q2907860,Principality of Mingrelia,hb:principality-of-mingrelia,1612,1799,
+Q1069959,Kingdom of Imereti,hb:kingdom-of-imereti,1468,1578,
+Q1069959,Kingdom of Imereti,hb:kingdom-of-imereti,1612,1799,
+Q65968,House of Habsburg,hb:house-of-habsburg,1278,1515,Habsburg territorial possessions in Cliopatria
+Q65968,House of Habsburg,hb:austria,1526,1780,Austrian branch in Ottoman and Swiss conflicts. Excludes the Spanish branch
+Q171393,Wallachia,hb:principality-of-wallachia,1330,1599,Geographic label used for the principality in these wars
+Q171393,Wallachia,hb:principality-of-wallachia,1602,1771,Geographic label used for the principality in these wars
+Q171393,Wallachia,hb:principality-of-wallachia,1775,1790,Geographic label used for the principality in these wars
+Q63149558,Afsharid Iran,hb:afsharid-persia,1736,1756,
+Q83821,Bijapur Sultanate,hb:bijapur-sultanate,1492,1686,
+Q836676,Kingdom of Majorca,hb:kingdom-of-majorca,1279,1343,
+Q155019,Duchy of Lorraine,hb:duchy-of-lorraine,1431,1439,
+Q155019,Duchy of Lorraine,hb:duchy-of-lorraine,1453,1474,
+Q155019,Duchy of Lorraine,hb:duchy-of-lorraine,1482,1635,
+Q555994,Aq Qoyunlu,hb:aq-qoyunlu,1407,1508,
+Q2365048,Adal Sultanate,hb:adal-sultanate,1415,1577,
+Q178084,Ilkhanate,hb:ilkhanate,1294,1335,
+Q68518,Iroquois,hb:haudenosaunee,1450,1782,Collective Iroquois participant denotes the confederacy. Does not establish participation by every nation
+Q235030,Principality of Antioch,hb:principality-of-antioch,1099,1268,
+Q17030701,Kingdom of Tlemcen,hb:zayyanid-dynasty,1236,1343,Tlemcen under the Zayyanids
+Q17030701,Kingdom of Tlemcen,hb:zayyanid-dynasty,1363,1555,Tlemcen under the Zayyanids
+Q2980623,Kingdom of Bosnia,hb:kingdom-of-bosnia,1385,1463,
+Q154849,Grand Duchy of Tuscany,hb:grand-duchy-of-tuscany,1572,1737,
+Q154849,Grand Duchy of Tuscany,hb:grand-duchy-of-tuscany,1797,1798,
+Q171348,Crown of the Kingdom of Poland,hb:kingdom-of-poland,1386,1449,Polish crown before the combined polygon
+Q171348,Crown of the Kingdom of Poland,hb:jagiellonian-realms,1450,1569,Cliopatria combines Poland and Lithuania under the Jagiellonians. Restrict to the pre-Commonwealth union
+Q3627069,Banate of Bosnia,hb:banate-of-bosnia,1188,1377,
+Q47261,Duchy of Bavaria,hb:bavaria,1352,1622,Duchy before electoral dignity
+Q2196956,Kingdom of Norway,hb:norway,1056,1397,Exclude the Scottish remnant at the time of Cnut
+Q187684,Despotate of Epirus,hb:despotate-of-epirus,1206,1343,
+Q187684,Despotate of Epirus,hb:despotate-of-epirus,1385,1479,
+Q1240096,Hyderabad State,hb:hyderabad-state,1727,1798,
+Q2331954,Despotate of Arta,hb:despotate-of-arta,1375,1416,
+Q2919545,Principality of Svaneti,hb:principality-of-svaneti,1721,1799,
+Q2195101,Principality of Guria,hb:principality-of-guria,1490,1578,
+Q2195101,Principality of Guria,hb:principality-of-guria,1612,1799,
+Q1209822,Kingdom of Kakheti,hb:kingdom-of-kakheti,1468,1578,
+Q1209822,Kingdom of Kakheti,hb:kingdom-of-kakheti,1706,1737,
+Q1209822,Kingdom of Kakheti,hb:kingdom-of-kakheti,1744,1761,
+Q20018403,Tunis eyalet,hb:beylik-of-tunis,1706,1799,Ottoman Tunis under the Husainid beys
+Q12536,Abbasid Caliphate,hb:abbasid-caliphate,1202,1258,Baghdad caliphate
+Q1241847,Judicate of Arborea,hb:judicate-of-arborea,1000,1420,
+Q734867,Banten Sultanate,hb:sultanate-of-banten,1529,1799,
+Q2029317,Samtskhe atabegate,hb:samtskhe-saatabago,1468,1506,
+Q157367,Brandenburg-Prussia,hb:brandenburg-prussia,1619,1701,
+Q402145,Mataram Sultanate,hb:mataram-sultanate,1588,1676,
+Q487829,Chagatai Khanate,hb:chagatai-khanate,1294,1462,
+Q256961,Electorate of Bavaria,hb:bavaria,1623,1777,Electorate
+Q28846511,Kingdom of Denmark,hb:denmark,1056,1397,
+Q111805383,Qarmatian state of Bahrayn,hb:qarmatians,1000,1071,
+Q170604,New France,hb:new-france,1609,1762,
+Q213638,Kingdom of Cyprus,hb:kingdom-of-cyprus,1192,1489,
+Q1365493,Republic of Pisa,hb:republic-of-pisa,1010,1401,
+Q1150344,Johor Sultanate,hb:sultanate-of-johor,1529,1799,
+Q208169,Republic of Ragusa,hb:republic-of-ragusa,1375,1799,
+Q519718,Taungoo dynasty,hb:toungoo-dynasty,1502,1752,
+Q238445,Emirate of Granada,hb:emirate-of-granada,1238,1491,
+Q1311990,Grand Principality of Serbia,hb:grand-principality-of-serbia,1094,1168,
+Q8733,Qing dynasty,hb:china,1645,1799,Qing rule in Cliopatria
+Q237131,France in the Middle Ages,hb:france,1000,1453,Medieval French crown
+Q706018,Electorate of Hanover,hb:hanover,1709,1799,Electorate
+Q160307,Fatimid Caliphate,hb:fatimid-caliphate,1000,1171,
+Q148499,Margraviate of Brandenburg,hb:electorate-of-brandenburg,1422,1618,Brandenburg after the electoral succession
+Q2415003,Kingdom of Serbia,hb:serbia,1220,1346,Kingdom before the empire
+Q17526620,Kingdom of Shirvan,hb:shirvan,1415,1538,
+Q11634225,Toyotomi government,hb:warring-states-japan,1590,1598,Cliopatria groups Japan under a period label. Restricted to the unified Toyotomi government of the Korean campaigns
+Q63135869,Ayyubid Sultanate,hb:ayyubid-sultanate,1177,1249,
+Q199442,Kingdom of Aragon,hb:kingdom-of-aragon,1040,1168,
+Q195972,Kingdom of Kartli,hb:kingdom-of-kartli,1468,1578,
+Q195972,Kingdom of Kartli,hb:kingdom-of-kartli,1612,1737,
+Q195972,Kingdom of Kartli,hb:kingdom-of-kartli,1744,1761,
+Q1649602,Vermont Republic,hb:vermont-republic,1783,1790,
+Q130654,Dutch Empire,hb:dutch-republic,1602,1795,Dutch imperial metropole during the chartered company period
+Q186537,Khanate of Qazan,hb:khanate-of-kazan,1440,1551,
+Q142,France,hb:france,1688,1799,Generic French state label in the Second Hundred Years War and revolutionary era
+Q2361927,Duchy of Masovia,hb:duchy-of-masovia,1202,1351,
+Q538677,Angevin Empire,hb:angevin-empire,1154,1209,
+Q1431527,County of Boulogne,hb:county-of-boulogne,1188,1235,
+Q1431527,County of Boulogne,hb:county-of-boulogne,1241,1259,
+Q467627,Durrani Empire,hb:durrani-empire,1748,1799,
+Q159,Russia,hb:grand-principality-of-moscow,1478,1546,Muscovite state in the Russo-Crimean wars
+Q159,Russia,hb:russia,1547,1799,Tsardom and empire
+Q71234,Corsican Republic,hb:corsican-republic,1757,1768,
+Q631210,Nogai Horde,hb:nogai-horde,1450,1634,
+Q686971,Lands of the Bohemian Crown,hb:kingdom-of-bohemia,1459,1528,Bohemian crown lands where separately drawn
+Q613006,Nizam of Hyderabad,hb:hyderabad-state,1727,1798,Title of the ruling Nizam used for Hyderabad in the Carnatic and Mysore wars
+Q1408641,Sultanate of Gowa,hb:sultanate-of-gowa,1512,1669,
+Q484195,Timurid Empire,hb:timurid-empire,1375,1507,
+Q888574,Pagan kingdom,hb:pagan-kingdom,1000,1293,
+Q7462,Song dynasty,hb:song,1000,1278,
+Q1407718,Confederate Ireland,hb:irish-catholic-confederation,1642,1649,
+Q272033,County of Tripoli,hb:county-of-tripoli,1111,1289,
+Q887803,Bruneian Sultanate,hb:sultanate-of-brunei,1368,1799,
+Q62623,Kalmar Union,hb:kalmar-union,1402,1523,
+Q156020,State of the Teutonic Order,hb:teutonic-order,1236,1525,Territorial state of the order only
+Q881,Vietnam,hb:dai-viet,1075,1077,Dai Viet in the Song war
+Q881,Vietnam,hb:le-dynasty,1467,1480,Dai Viet under the early Le in the Lan Xang war
+Q5124786,Civitas Schinesghe,hb:kingdom-of-poland,1000,1025,Cliopatria uses the Polish kingdom key for the earlier Piast state
+Q20,Norway,hb:kalmar-union,1438,1441,Denmark and Norway both named in the Dutch-Hanseatic war. Cliopatria groups the union under one key
+Q20,Norway,hb:kalmar-union,1502,1512,Cliopatria groups Denmark and Norway but draws Sweden separately in this interval
+Q3290518,history of Sweden (1523–1611),hb:sweden,1526,1611,Swedish kingdom during this period
+Q717112,Beylik of Aydın,hb:beylik-of-aydn,1305,1426,
+Q4224856,Armenian Principality of Cilicia,hb:armenian-kingdom-of-cilicia,1099,1198,Cliopatria groups the Cilician principality with its successor kingdom
+Q181254,Empire of Nicaea,hb:empire-of-nicaea,1206,1261,
+Q189545,Zengid dynasty,hb:zengid-dynasty,1139,1250,
+Q206696,Helvetic Republic,hb:switzerland,1798,1799,Helvetic Republic on the continuous Swiss key
+Q49326,Majapahit,hb:majapahit,1294,1518,
+Q486918,Anushtegin dynasty,hb:khwarazm,1152,1231,Anushteginid Khwarazm
+Q862304,Qara Khitai,hb:qara-khitai,1126,1218,
+Q1923401,Dzungar Khanate,hb:dzungar-khanate,1636,1756,
+Q3934817,Tripoli eyalet,hb:karamanli-tripolitania,1713,1799,Tripoli during Karamanli rule
+Q249578,Ghaznavid Empire,hb:ghaznavid-empire,1000,1187,
+Q330362,Commonwealth of England,hb:commonwealth-of-england,1649,1660,Includes Protectorate
+Q577668,Khanate of Bukhara,hb:khanate-of-bukhara,1516,1785,
+Q1264808,Beylik of Dulkadir,hb:beylik-of-dulkadir,1344,1515,
+Q229411,Delhi Sultanate,hb:delhi-sultanate,1210,1526,
+Q4919413,Post-Angkor Cambodia,hb:cambodia,1440,1799,
+Q1232887,County of Savoy,hb:county-of-savoy,1260,1401,
+Q3277580,Carnatic state,hb:carnatic-sultanate,1713,1799,
+Q3446210,Kingdom of Pamplona,hb:kingdom-of-navarre,1139,1162,Pamplona before change of royal title
+Q18608788,Ghurid Empire,hb:ghurid-dynasty,1152,1209,
+Q75613,Almoravid dynasty,hb:almoravid-dynasty,1056,1147,
+Q151536,Novgorod Republic,hb:novgorod-republic,1139,1240,
+Q151536,Novgorod Republic,hb:novgorod-republic,1285,1478,
+Q2341105,Great Horde,hb:golden-horde,1466,1501,Cliopatria retains the Golden Horde key for the lower Volga remnant after other khanates separate
+Q184536,Mali Empire,hb:mali-empire,1236,1611,
+Q202687,Songhai Empire,hb:songhai-empire,1464,1591,
+Q796583,Kingdom of Kongo,hb:kingdom-of-kongo,1440,1669,
+Q816814,Kingdom of Gwynedd,hb:kingdom-of-gwynedd,1000,1093,
+Q816814,Kingdom of Gwynedd,hb:kingdom-of-gwynedd,1099,1216,
+Q324470,Qara Qoyunlu,hb:qara-qoyunlu,1407,1467,
+Q627449,Hotak dynasty,hb:hotaki-dynasty,1709,1737,
+Q63158027,Qajar Iran,hb:persia,1789,1799,Qajar state
+Q216165,Union of Utrecht,hb:union-of-utrecht,1579,1581,
+Q377350,Iberian Union,hb:iberian-union,1582,1639,
+Q1411349,County of Armagnac,hb:county-of-armagnac,1206,1362,
+Q1411349,County of Armagnac,hb:county-of-armagnac,1375,1496,
+Q2608489,Aztec Empire,hb:aztec-triple-alliance,1429,1520,Aztec Triple Alliance
+Q400998,Ahmadnagar Sultanate,hb:ahmadnagar-sultanate,1492,1636,
+Q1311219,Jaffna kingdom,hb:kingdom-of-jaffna,1314,1594,
+Q239502,Principality of Galicia–Volhynia,hb:principality-of-galicia-volhynia,1202,1240,
+Q1469742,Sunda Kingdom,hb:sunda-kingdom,1000,1578,
+Q625380,Eastern Hungarian Kingdom,hb:eastern-hungarian-kingdom,1529,1570,
+Q3404008,Inca civilization,hb:inca-empire,1440,1533,Civilizational label in the Spanish conquest. Limit to the empire before the fall of Cusco
+Q2605410,Tarascan State,hb:purepecha-state,1305,1530,Tarascan state
+Q1760473,Principality of Abkhazia,hb:principality-of-abkhazia,1468,1578,
+Q5066,Jin dynasty,hb:jin-dynasty,1126,1234,
+Q7427,Western Xia,hb:western-xia,1038,1226,
+Q422065,Sultanate of Sulu,hb:sultanate-of-sulu,1529,1799,
+Q874954,Principality of Theodoro,hb:principality-of-theodoro,1360,1474,
+Q4210248,Kalmyk Khanate,hb:kalmyk-khanate,1632,1771,
+Q287996,Kingdom of Blambangan,hb:blambangan-kingdom,1519,1743,
+Q15581,Principality of Catalonia,hb:catalonia,1640,1641,Separately drawn during the revolt
+Q248572,Sultanate of Maguindanao,hb:sultanate-of-maguindanao,1612,1799,
+Q12229205,Uyunid Emirate,hb:uyunid-emirate,1076,1235,
+Q22684779,Omani Empire,hb:yarubid-dynasty,1696,1743,Omani state under the Yarubids
+Q22684779,Omani Empire,hb:muscat-and-oman,1744,1799,Omani state under the Busaids
+Q3167772,Kingdom of Polonnaruwa,hb:kingdom-of-polonnaruwa,1072,1236,
+Q1679856,Jambi Sultanate,hb:sultanate-of-jambi,1670,1799,
+Q3503555,Palembang Sultanate,hb:sultanate-of-palembang,1659,1799,
+Q853477,Lan Xang,hb:lan-xang,1363,1578,
+Q849623,Oyo Empire,hb:oyo-empire,1609,1799,
+Q46652,Malacca sultanate,hb:sultanate-of-malacca,1402,1511,
+Q23039102,First Toungoo Empire,hb:toungoo-dynasty,1510,1599,First Toungoo state
+Q151999,Dauphiné,hb:dauphine,1349,1351,
+Q435583,Old Swiss Confederacy,hb:switzerland,1294,1798,Old Swiss Confederacy
+Q165154,Kingdom of Sardinia,hb:kingdom-of-sardinia,1721,1799,
+Q861551,Saint-Domingue,hb:saint-domingue,1792,1799,
+Q1433867,Kazakh Khanate,hb:kazakh-khanate,1468,1799,
+Q1448688,Uyunid dynasty,hb:uyunid-emirate,1076,1235,
+Q2273304,Moravian Serbia,hb:moravian-serbia,1375,1401,
+Q39,Switzerland,hb:switzerland,1440,1446,Confederacy in the Old Zurich War
+Q282475,Kingdom of Kartli-Kakheti,hb:kingdom-of-kartli-kakheti,1762,1799,
+Q1572529,Hanthawaddy Kingdom,hb:hanthawaddy-kingdom,1294,1546,
+Q2500952,Ava Kingdom,hb:ava-kingdom,1375,1528,
+Q2919791,Walashma dynasty,hb:adal-sultanate,1415,1559,Walashma rulers of Adal in the Adalite Civil War
+Q643843,Masovia,hb:duchy-of-masovia,1327,1332,Masovian duchy during the Polish-Teutonic war
+Q9391434,United Kingdom of Poland,hb:kingdom-of-poland,1320,1449,Reunited kingdom
+Q588672,Hammadid dynasty,hb:hammadid-dynasty,1018,1151,
+Q130499533,Grand Principate of Kiev,hb:kievan-rus,1000,1055,Cliopatria groups the early Kievan realm before separate principalities
+Q26385,Vermandois,hb:county-of-vermandois,1096,1099,County in the First Crusade
+Q252323,Taifa of Dénia,hb:taifa-of-denia,1010,1076,
+Q335088,Armenian Kingdom of Cilicia,hb:armenian-kingdom-of-cilicia,1099,1374,Includes the pre-royal principality
+Q388739,Afsharid dynasty,hb:afsharid-persia,1736,1756,
+Q846670,Danishmendid dynasty,hb:danishmendids,1094,1178,
+Q892292,Bone Sultanate,hb:sultanate-of-bone,1512,1799,
+Q1108445,Kievan Rus',hb:kievan-rus,1000,1240,
+Q1334322,County of Toulouse,hb:county-of-toulouse,1000,1215,
+Q1761381,Giudicato of Logudoro,hb:judicate-of-logudoro,1000,1065,
+Q2281221,Principality of Orange,hb:principality-of-orange,1260,1571,
+Q2297073,Giudicato of Cagliari,hb:judicate-of-cagliari,1000,1187,
+Q2723760,Giudicato of Gallura,hb:judicate-of-gallura,1000,1209,
+Q7882199,Burgundian State,hb:duchy-of-burgundy,1385,1477,Cliopatria groups the Burgundian Netherlands with the duchy
+Q167639,Vijayanagara Empire,hb:vijayanagara-empire,1344,1571,
+Q179023,French colonial empire,hb:france,1534,1799,French colonial metropole
+Q210163,Astrakhan Khanate,hb:astrakhan-khanate,1468,1555,
+Q382593,New Netherland,hb:new-netherland,1622,1667,
+Q494354,Karakhanid Khanate,hb:karakhanid-khanate,1000,1045,
+Q794210,Aztec Triple Alliance,hb:aztec-triple-alliance,1429,1520,Aztec Triple Alliance
+Q1469100,Karamanids,hb:beylik-of-karaman,1305,1467,
+Q3591895,Savoyard state,hb:house-of-savoy,1564,1720,Savoyard state before the Sardinian key
+Q12183875,Sharifian Empire,hb:morocco,1670,1799,Sharifian monarchy under the Alawites
+Q18129046,Oudh State,hb:awadh,1732,1799,
+Q36,Poland,hb:polish-lithuanian-commonwealth,1598,1599,Poland denotes the Commonwealth in the war against Sigismund
+Q869,Thailand,hb:siam,1783,1799,Rattanakosin Siam
+Q4958,Liao dynasty,hb:liao-dynasty,1000,1125,
+Q8959,Northern Yuan dynasty,hb:northern-yuan,1375,1439,
+Q28179,Joseon,hb:korea,1395,1799,Joseon
+Q28208,Goryeo,hb:goryeo-korea,1000,1259,
+Q39193,Bohemia,hb:kingdom-of-bohemia,1240,1241,Bohemian kingdom in the Mongol invasion of Poland
+Q188553,Batavian Republic,hb:batavian-republic,1796,1799,
+Q213353,Cisalpine Republic,hb:cisalpine-republic,1797,1799,
+Q659312,Ligurian Republic,hb:ligurian-republic,1797,1799,
+Q1115291,Thonburi Kingdom,hb:thonburi-kingdom,1769,1782,
+Q1406298,Serbian Empire,hb:serbia,1346,1351,Cliopatria retains its Serbian key until the empire key starts in 1352
+Q1514510,County of Urgell,hb:county-of-urgell,1279,1413,
+Q2577303,Kingdom of Sardinia,hb:kingdom-of-sardinia,1721,1799,
+Q3281269,North Sea Empire,hb:north-sea-empire,1018,1035,
+Q14635000,History of Poland during the Jagiellonian dynasty,hb:jagiellonian-realms,1520,1521,Polish crown in the Polish-Teutonic war. Cliopatria groups it with Lithuania
+Q20737645,Timurid dynasty,hb:timurid-empire,1375,1507,
+Q146597,Zand Iran,hb:zand-dynasty,1751,1793,
+Q153091,Duchy of Prussia,hb:duchy-of-prussia,1526,1618,
+Q189326,Qajar dynasty,hb:persia,1788,1799,Qajar state
+Q2060657,Singhasari Kingdom,hb:singhasari,1227,1292,
+Q2252973,Duchy of Florence,hb:florence,1532,1569,Ducal Florence
+Q3530610,Thanjavur Maratha kingdom,hb:thanjavur-maratha-kingdom,1677,1799,
+Q4899891,Beylik of Tunis,hb:beylik-of-tunis,1706,1799,
+Q104192518,Taifa of Valencia (third period),hb:taifa-of-valencia,1236,1238,
+Q1034173,Tây Sơn dynasty,hb:tay-son-dynasty,1789,1799,Earlier phase of the reviewed Vietnamese civil war

@@ -167,7 +167,7 @@ async function conflictMetric(meta: ConflictMeta, file: ConflictFile, snapshots:
     scale: { swatches: [
       { label: 'War', color: CONFLICT_COLORS[2] },
       { label: 'Minor', color: CONFLICT_COLORS[1] },
-      { label: 'No conflict', color: CONFLICT_COLORS[0] },
+      { label: 'None recorded', color: CONFLICT_COLORS[0] },
       { label: 'No data', color: NO_DATA_COLOR },
     ] },
     worldChart: sparkline(time, wars, MIN_YEAR, 250, 40, [0, peak]),

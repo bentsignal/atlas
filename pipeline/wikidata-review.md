@@ -1,8 +1,61 @@
-# Wikidata conflict review · 17 December 2026
+# Wikidata conflict review · 18 December 2026
 
 Local review copy. The [published data](../public/data/conflicts.json) uses Wikidata through 1945 and UCDP from 1946. The COW comparison used a separate temporary build. Only counts are shown for that build. Do not publish the local comparison without permission.
 
-[Min cross-check](#min-cross-check) · [Included wars](#included-wars) · [Annual checks](#annual-checks) · [Supplemental participants](#supplemental-participants) · [Exclusions](#exclusions) · [Participant drops](#participant-drops)
+[Extension to 1000](#extension-to-1000) · [Min cross-check](#min-cross-check) · [Included wars](#included-wars) · [Annual checks](#annual-checks) · [Supplemental participants](#supplemental-participants) · [Exclusions](#exclusions) · [Participant drops](#participant-drops)
+
+## Extension to 1000
+
+The 18 December build includes 298 wars with participation before 1800, covering 680 of 800 years. The first mapped record is in 1006. Of these wars 294 are new. Four existing entries gained earlier years — the Vietnamese civil war, White Lotus Rebellion, Quasi-War and War of the Second Coalition. All 6,031 annual participation records from 1800 onward match the previous build after resolving renumbered conflicts and clipping start dates at 1800.
+
+Each participation-year counts one conflict and one mapped border entity in one year. The 6,088 early records include 63 uncertain, 4,225 estimated and 1,800 documented entries. Of the three early wars spanning more than 30 inclusive years, matching dated events cover 4 years of the First War of Scottish Independence, 1 of the Lancastrian War and 31 of the Thirty Years' War. The reviewed campaign dates below supplement that evidence.
+
+| Period | Participation-years | Uncertain | Estimate | Documented |
+|---|---:|---:|---:|---:|
+| 1000–1099 | 165 | 0.0% | 84.2% | 15.8% |
+| 1100–1199 | 272 | 0.0% | 88.6% | 11.4% |
+| 1200–1299 | 477 | 0.8% | 85.3% | 13.8% |
+| 1300–1399 | 829 | 0.0% | 83.6% | 16.4% |
+| 1400–1499 | 975 | 2.4% | 75.4% | 22.3% |
+| 1500–1599 | 945 | 0.6% | 71.9% | 27.5% |
+| 1600–1699 | 1,458 | 0.0% | 54.4% | 45.6% |
+| 1700–1799 | 967 | 3.1% | 55.6% | 41.3% |
+
+The 15 largest wars by distinct pre-1800 border keys, with ties broken by participation-years, follow. Key changes within a war can count a continuing state twice here. For example the Spanish succession spans the change from England to Great Britain. Unmapped participants do not count.
+
+| War | Mapped participants | Participation-years |
+|---|---:|---:|
+| Second Crusade | 15 | 45 |
+| Thirty Years' War | 14 | 279 |
+| Seven Years' War | 14 | 86 |
+| Long War (1593–1606) | 13 | 178 |
+| War of the Spanish Succession | 11 | 125 |
+| Second Northern War | 11 | 66 |
+| War of the Second Coalition | 11 | 20 |
+| Great Northern War | 10 | 112 |
+| Edwardian War | 9 | 176 |
+| First Crusade | 9 | 33 |
+| War of the Lombards | 8 | 120 |
+| Hungarian–Ottoman War (1389–1396) | 8 | 62 |
+| Ottoman–Safavid War (1578–1590) | 8 | 44 |
+| War of the League of Cognac | 8 | 40 |
+| Great Turkish War | 7 | 103 |
+
+The [state table](chronoglobe_pipeline/wikidata_states.csv) has 364 early intervals for 288 participant QIDs on 238 Cliopatria keys. All 52,731 assignments match an active polygon. The intervals describe when a mapping is usable. Participation still requires a named party and a selected conflict.
+
+- Keep England on the Angevin key only while Cliopatria combines the crown and its continental possessions. Great Britain changes from the English key to the UK key in 1709. Count the Iberian Union, Jagiellonian realms and Kalmar Union once each when multiple parties share their polygon. A colored union cannot identify which constituent fought.
+- Do not extend the Holy Roman Empire over separately drawn estates or use its small Bohemian remnant for the whole empire in 1619–1621. Omit British America (Q258532) because the British colonies polygon includes unrelated territories. Drop the Danish colonial empire alias (Q302132), whose only candidate is the excluded American Indian Wars series. Add the separately drawn Tây Sơn dynasty for the earlier years of the reviewed Vietnamese civil war.
+- Apply the [war decisions](chronoglobe_pipeline/wikidata_wars.csv) before folding components. The [Hundred Years' War](https://royalarmouries.org/objects-and-stories/stories/the-hundred-years-war-1337-1453) is represented by eligible phases. Omit both overlapping labels for the [Dutch Revolt](https://www.encyclopedia.com/history/encyclopedias-almanacs-transcripts-and-maps/dutch-revolt-1568-1648), including its twelve-year truce. No separately dated phase passes the state or death threshold here. Keep the North American campaign in 1754–1755 and merge it into the Seven Years' War from 1756.
+- The [participation table](chronoglobe_pipeline/wikidata_participation.csv) removes the truce after 1323 from the [Scottish war](https://www.scottisharchivesforschools.org/WarsOfIndependence/Unit10FordunsChronicle.asp) and the Tours truce from the [Lancastrian phase](https://www.history.org.uk/files/download/19506/1512745789/Hundred_Years_War_Sources_14151453.pdf). It limits [Scottish armies in France](https://info.scot/library/history/events/scots-in-france) to 1419–1424. The [Thirty Years' War](https://www.worldhistory.org/Thirty_Years%2527_War/) distinguishes Danish, Swedish and direct French interventions. Smolensk and the Portuguese Restoration remain independent wars.
+- Other checks include [Song intervention against Jin](https://en.wikipedia.org/wiki/Jin%E2%80%93Song_wars#Mongol%E2%80%93Song_alliance), [the Long Turkish War](https://en.wikipedia.org/wiki/Long_Turkish_War), [Russian expeditions in the Great Turkish War](https://en.wikipedia.org/wiki/Great_Turkish_War), [the Great Northern War](https://en.wikipedia.org/wiki/Great_Northern_War), [Spanish succession](https://www.nam.ac.uk/explore/spanish-succession), [the Seven Years' War](https://www.nam.ac.uk/explore/seven-years-war) and [foreign entry into the American Revolution](https://www.armyupress.army.mil/Portals/7/military-review/Archives/English/Online-Exclusive/2025/First-Alliances/First-Alliances-UA.pdf). At the 1800 boundary see [Vietnam](https://www.ebsco.com/research-starters/history/vietnamese-civil-wars/), [White Lotus](https://onlinelibrary.wiley.com/doi/abs/10.1002/9781444338232.wbeow693) and [the Second Coalition](https://tile.loc.gov/storage-services/service/gdc/gdclccn/a2/20/01/00/7/a22001007/a22001007.pdf).
+
+The [Portuguese expedition in Ethiopia](https://imaginariusbellica-remilitari.fcsh.unl.pt/blog.aspx?cid=114&lang=pt&pid=66) belongs with the Ethiopian–Adal War. Do not count those local parties again across the entire Indian Ocean conflict. Other campaign checks include [French operations off Crete](https://v2.ims.forth.gr/el/download?url=uploads%2Fpubs%2F978-960-524-691-4.pdf#page=132), [the relief of Candia](https://history.stjohn.org.au/wp-content/uploads/2020/10/SJH_2019_vol19.pdf#page=31), [the Spanish role in 1769](https://en.wikipedia.org/wiki/Apostate_War) and [Byzantine financing of the Sicilian Vespers](https://cristoraul.org/english/readinghall/THIRDMILLENNIUMLIBRARY/MEDIEVAL-HISTORY/PDF/AHistoryOfTheCrusades14th15thC.pdf#page=71).
+
+Coverage depends heavily on dated Wikidata statements, English article links and separately drawn states. Missing years cannot establish peace. Without a reviewed date or matching event, a span only supports an estimate, or an uncertain claim if flagged. Few uncertainty flags can also reflect sparse source annotations. In particular the [breakup of Georgia](https://iverieli.nplg.gov.ge/bitstream/1234/529030/1/Pro_Georgia_2016_N26.pdf#page=118) has no matching dated combat events in this query. The Georgian civil war's P580 starts in 1462 while its English label says 1463. Limit the unified kingdom to the [documented defeats of George VIII](https://georgianencyclopedia.ge/en/pdf-export/22938#page=1) in 1463 and 1465.
+
+## Original 1800–1945 review
+
+The tables below record the 17 December build before the early extension.
 
 The combined query returned 1,136 unique candidates. Of those, 237 appear as separate wars and 899 were excluded or merged. The 694 items overlapping 1800–1899 include 51 also found by the 1900–1945 query. Every year through 1945 has at least one mapped participant. The published file contains 749 conflicts through 2024.
 

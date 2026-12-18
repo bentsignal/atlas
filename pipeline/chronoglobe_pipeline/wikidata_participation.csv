@@ -95,21 +95,21 @@ Q252298,Q203493,1918,1919,Occupation continued into 1920 after August 1919 colla
 Q1604816,Q41304,1919,1919,German troops against Red Army from 1919
 Q4314901,Q45670,1902,1904,Bailundo revolt and Portuguese conquest
 Q234738,Q2949827,1920,1922,Mudanya armistice before 1923 peace treaty
-Q10747202,Q1034173,1800,1802,Tây Sơn forces until the fall of Hanoi
+Q10747202,Q1034173,1789,1802,Tây Sơn forces until the fall of Hanoi
 Q10747202,Q6500483,1802,1802,Nguyễn dynasty established in the final campaign
 Q26749,Q30,,,Separate Quasi-War
-Q26749,Q34266,,,Russian withdrawal before 1800
-Q26749,Q153136,1800,1801,Austrian army until Lunéville
-Q26749,Q12560,1800,1801,Egyptian and continental campaigns before the Amiens settlement
-Q26749,Q173065,1800,1801,Egyptian and continental campaigns before the Amiens settlement
+Q26749,Q34266,1798,1799,Ionian naval expedition and Italian and Swiss campaigns before withdrawal
+Q26749,Q153136,1799,1801,Austrian army until Lunéville
+Q26749,Q12560,1798,1801,Egyptian and continental campaigns before the Amiens settlement
+Q26749,Q173065,1798,1801,Egyptian and continental campaigns before the Amiens settlement
 Q26749,Q154849,1800,1801,Egyptian and continental campaigns before the Amiens settlement
 Q26749,Q45670,1800,1801,Egyptian and continental campaigns before the Amiens settlement
-Q26749,Q206696,1800,1801,Egyptian and continental campaigns before the Amiens settlement
+Q26749,Q206696,1799,1801,Egyptian and continental campaigns before the Amiens settlement
 Q26749,Q2577303,,,Piedmont already occupied and Sardinian government in exile
 Q655480,Q161885,,,Naval cooperation without entry into the Franco-American conflict
 Q382116,Q34266,1817,1864,Yermolov offensive through the final Circassian campaign
 Q382116,Q2088141,1828,1859,Imamate to Shamil's surrender
-Q997220,Q8733,1800,1804,Qing suppression of the White Lotus
+Q997220,Q8733,1796,1804,Qing suppression of the White Lotus
 Q468293,Q34,1801,1802,Swedish blockade until peace with Tripoli
 Q78994,Q58296,1803,1804,Renewal of war with Britain
 Q78994,Q71084,1804,1815,Empire through the Hundred Days
@@ -340,3 +340,60 @@ Q4120277,Q43287,,,German backing without a German expedition against the Anglo-A
 Q4120277,Q174193,1899,1899,Naval bombardment of Apia and fighting around Vailele
 Q4120277,Q30,1899,1899,Naval bombardment of Apia and fighting around Vailele
 Q215112,Q129286,,,Indian transport and medical support without Indian Army combat
+Q3242848,Q179876,1296,1323,English campaigns to the 1323 truce
+Q3242848,Q179876,1327,1327,Weardale campaign before the treaty of 1328
+Q3242848,Q230791,1296,1323,Scottish campaigns to the 1323 truce where separately drawn
+Q3242848,Q230791,1327,1327,Weardale campaign before the treaty of 1328
+Q3778618,Q179876,1415,1444,English invasion through the Truce of Tours
+Q3778618,Q179876,1449,1453,Renewed fighting in Normandy and Gascony
+Q3778618,Q70972,1415,1444,French defence through the Truce of Tours
+Q3778618,Q70972,1449,1453,Renewed fighting in Normandy and Gascony
+Q3778618,Q4712,1419,1435,Burgundian alliance to the Congress of Arras
+Q3778618,Q230791,1419,1424,Scottish field armies through Verneuil
+Q690361,Q153136,1593,1606,Habsburg forces on the Hungarian front of the Long Turkish War
+Q2487,Q153136,1618,1648,Austrian Habsburg forces from Bohemia to Westphalia
+Q2487,Q34,1630,1648,Swedish intervention from the landing in Pomerania
+Q2487,Q70972,1635,1648,Direct French intervention after the subsidy period
+Q2487,Q62651,1625,1629,Danish intervention to the Treaty of Lubeck
+Q2487,Q62651,1643,1645,Torstenson War
+Q2487,Q179876,,,English volunteers do not establish continuous state participation
+Q1501724,Q170072,,,Separate Dutch colonial fighting with Portugal
+Q151616,Q62651,1700,1700,First Danish campaign to Travendal
+Q151616,Q62651,1709,1720,Danish reentry to Frederiksborg
+Q151616,Q27306,1715,1720,Prussian entry to the Stockholm settlement
+Q151616,Q12560,1710,1711,Ottoman entry and Pruth campaign
+Q151616,Q10957559,1711,1711,Cantemir and Russian forces on the Pruth
+Q151616,Q160440,1711,1711,Crimean cavalry in the Pruth campaign
+Q151616,Q171393,,,No continuous Wallachian state participation established
+Q151616,Q161885,,,Hanoverian belligerency does not extend to the British state
+Q151616,Q170072,1700,1700,Anglo-Dutch naval action against Denmark
+Q33143,Q80702,1762,1763,Spain entered in 1762
+Q33143,Q45670,1762,1763,Spanish invasion of Portugal and settlement
+Q33143,Q34266,1757,1762,Russian campaign until peace with Prussia
+Q33143,Q170604,1756,1760,French Canada through the capitulation of Montreal
+Q40949,Q70972,1778,1783,Franco-American alliance and French entry
+Q40949,Q29,1779,1783,Spanish entry after the Treaty of Aranjuez
+Q40949,Q3399982,1779,1783,Spanish entry after the Treaty of Aranjuez
+Q40949,Q170072,1780,1783,Anglo-Dutch hostilities from December 1780
+Q382116,Q2195101,,,No dated Gurian combat in the reviewed Caucasian War from 1817
+Q382116,Q2907860,,,No dated Mingrelian combat in the reviewed Caucasian War from 1817
+Q382116,Q2919545,,,No dated Svan participation in the reviewed Caucasian War from 1817
+Q1014253,Q7462,1233,1234,Song intervention through the siege of Caizhou
+Q2599340,Q12544,,,Byzantine subsidies do not establish combat in Sicily
+Q2259304,Q174306,,,Hired Genoese crossbowmen do not establish state belligerency
+Q2259304,Q42585,1346,1346,King John and his contingent at Crecy
+Q699602,Q70972,1660,1660,Joint fleet operations off Chania
+Q699602,Q70972,1669,1669,French relief expedition to Candia
+Q74623,Q4948,1684,1699,Venetian entry and Morean campaign
+Q74623,Q186096,1687,1687,First Crimean campaign
+Q74623,Q186096,1689,1689,Second Crimean campaign
+Q74623,Q186096,1695,1696,Azov campaigns
+Q150701,Q179876,1702,1706,English forces under Marlborough before union
+Q150701,Q161885,1707,1713,Great Britain through Utrecht
+Q150701,Q153136,1701,1714,Austrian Habsburg campaigns through Rastatt
+Q135263667,Q3399982,1769,1769,Spanish involvement in the opening campaign only
+Q762191,Q207521,,,Ethiopian participation already counted under the Ethiopian-Adal War
+Q762191,Q2365048,,,Adal participation already counted under the Ethiopian-Adal War
+Q2915203,Q200464,1541,1543,Portuguese expedition in Ethiopia through Wayna Daga
+Q60826347,Q154667,1463,1463,George VIII at Chikhori. P580 predates the named conflict
+Q60826347,Q154667,1465,1465,Defeat of George VIII before the division of Georgia

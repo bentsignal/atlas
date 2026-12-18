@@ -249,6 +249,14 @@ def validate_conflicts(data: dict) -> None:
     early = wars[0]["source"]
     if early not in {"wikidata", "cow"}:
         raise ValueError("Expected Wikidata or local COW before 1946")
+    if early == "wikidata":
+        from .borders import CLIOPATRIA
+        from .wikidata import state_codes
+
+        for actor, codes in state_codes().items():
+            for year, code in codes.items():
+                if year < CLIOPATRIA["from"] and code not in active[year]:
+                    raise ValueError(f"No active early border for {actor} in {year}: {code}")
     start = COW_START if early == "cow" else START
     if (data["startYear"] != start or data["endYear"] != END
             or set(data["years"]) != {str(y) for y in range(start, END + 1)}):
