@@ -496,6 +496,13 @@ def validate_sovereignty(data):
     print(f"Validated sovereignty: {len(states)} state keys, {len(assets)} flags ({size:,} bytes)")
 
 
+def land_km2() -> int:
+    # Modern Natural Earth countries (no Antarctica) give a fixed denominator, so
+    # land the historical sources leave unmapped counts as unknown.
+    modern = json.loads((OUTPUT / "borders" / MODERN["file"]).read_bytes())
+    return round(sum(f["properties"]["areaKm2"] for f in modern["features"]))
+
+
 def build():
     active, features = borders()
     owners, controllers, states = ownership(active, report=True)
@@ -507,6 +514,7 @@ def build():
         "startYear": START, "endYear": END,
         # Dependency review before 1800 is too sparse to support a foreign-control share.
         "foreignFrom": 1800,
+        "landKm2": land_km2(),
         "states": {k: {"name": states[k], "color": palette[code(k)], "flags": flags[k]} for k in sorted(states)},
         "owners": owners,
     }

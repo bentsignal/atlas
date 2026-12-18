@@ -96,7 +96,10 @@ function rankedLegend(container: HTMLElement, byYear: Map<number, LegendRow[]>) 
     item.append(chip, label, share)
     return { item, chip, label, share }
   })
-  container.replaceChildren(...items.map(row => row.item))
+  const caption = document.createElement('span')
+  caption.className = 'caption'
+  caption.textContent = 'Share of world land'
+  container.replaceChildren(caption, ...items.map(row => row.item))
   return (year: number) => {
     const rows = byYear.get(year)
     items.forEach(({ item, chip, label, share }, i) => {

@@ -120,8 +120,9 @@ Use the active border key (`entity ?? id`), Cliopatria source years through 1885
   controllers across linked hb/GW/ISO keys. They carry no value judgment.
 - The tooltip follows the hovered polygon's label point through all snapshots. Cache the barcode and controller
   spans per polygon version. Merge adjacent years only when both the displayed name and color match.
-- Run `metrics` to register `kind: "sovereignty"`. The legend ranks eight controllers by mapped area and
-  tracks the share under foreign control. Both shares include unknown territory in the denominator.
+- Run `metrics` to register `kind: "sovereignty"`. The legend ranks eight controllers by share of world land and
+  tracks the share under foreign control. `landKm2` (modern Natural Earth land, no Antarctica) is the denominator,
+  so unknown control and land without a polygon both count as "No data".
 - Use the last flag entry at or before the year. Paths are relative to `public/data/`. No entry or a
   `null` path means hide the flag until the next entry. See `flags/ATTRIBUTION.md` for file credits.
 - See `pipeline/README.md` for review tables, unassigned territories and dominion treatment.

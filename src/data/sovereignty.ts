@@ -36,8 +36,10 @@ export async function sovereigntyHistory(file: SovereigntyFile, snapshots: Borde
     const { features } = await loadBorders(snapshot)
     for (let year = Math.max(first, snapshot.from); year <= Math.min(last, snapshot.to); year++) {
       const active = features.filter(({ properties: p }) => (p.from ?? first) <= year && year <= (p.to ?? last))
-      const total = active.reduce((sum, { properties: p }) => sum + p.areaKm2, 0)
-      if (!total) continue
+      const mapped = active.reduce((sum, { properties: p }) => sum + p.areaKm2, 0)
+      if (!mapped) continue
+      // Shares are of world land, so land without a polygon counts as unknown.
+      const total = Math.max(mapped, file.landKm2 ?? 0)
       const borders = new Map(active.map(({ properties: p }) => [p.entity ?? p.id, p]))
       const controllers = new Map<string, Controller>()
       let unknown = 0
@@ -71,7 +73,7 @@ export async function sovereigntyHistory(file: SovereigntyFile, snapshots: Borde
         series[year - MIN_YEAR] = controller
       }
       const ranked = [...controllers.values()].sort((a, b) => b.share - a.share)
-      years.set(year, { ranked, unknown: unknown / total, foreign: foreign / total })
+      years.set(year, { ranked, unknown: (unknown + total - mapped) / total, foreign: foreign / total })
     }
     return { snapshot, at: indexPolygons(features) }
   }))

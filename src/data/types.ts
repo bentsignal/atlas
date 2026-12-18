@@ -61,6 +61,7 @@ export interface SovereigntyFile {
   endYear: number
   /** First year with enough dependency review to report the foreign-control share. */
   foreignFrom?: number
+  landKm2?: number
   states: Record<string, {
     name: string
     color: string

@@ -214,6 +214,11 @@ body {
   margin-left: auto;
 }
 
+.ranked .caption {
+  color: #a9bed2;
+  font-size: 11px;
+}
+
 .chip.outline {
   box-sizing: border-box;
   border: 1px solid currentColor;
