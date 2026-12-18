@@ -12,7 +12,7 @@ beyond a metric picker, the timeline, a legend, and info for whatever the pointe
 Non-negotiables:
 
 - **No data is gray, always.** A missing value must never look like a low value. The metric palette contains no grays.
-- **Honesty over coverage.** Never invent values. Filling a gap from a nearby year is allowed only within the metric's
+- **Honesty over coverage.** Never invent values. Weak or disputed claims may be shown only with their certainty grade (see Certainty). Filling a gap from a nearby year is allowed only within the metric's
   `tolerance`, and the tooltip must say which year the value actually comes from.
 - **One color language.** Evaluative metrics use the same bad → good ramp, flipped per metric via `higherIsBetter`, so
   "redder = worse" holds everywhere.
@@ -215,6 +215,26 @@ and modern entities via `gwByIso3`. Years without a polygon stay gray.
 - In the app, the conflict layer is a metric with `"kind": "conflict"` in `metrics/index.json`: polygons are colored
   by the highest level that year using the shared ramp (no conflict = good end, minor = orange, war = bad end).
   Outside conflict coverage, polygons are gray and the world series has a gap.
+
+### Certainty
+
+Every claim the map shows carries one of three certainty grades, so weakly documented history can be shown without
+passing it off as fact. Grades come only from objective signals in the sources (source flags, date precision,
+corroboration), never from our own opinion of a claim.
+
+| grade | name | meaning |
+|---|---|---|
+| 3 | documented | Observed or directly recorded. The default; never written to files. |
+| 2 | estimate | Modeled, interpolated, extrapolated or nowcast by the source, or a claim whose year is inferred from a wider span. |
+| 1 | uncertain | The source marks it circa, disputed or possible, dates are coarser than a year, or sources disagree. |
+
+- Metric files: `estimated` lists grade 2 years, optional `uncertain` (same shape) lists grade 1 years.
+- Conflicts: an optional third element in `years[Y][entity]` entries, `[conflictIndex, level, grade]`, omitted = 3.
+- A polygon's grade is the lowest grade among the values that produce its color (all contributing metric members; for
+  conflicts the best-graded conflict at the displayed level).
+- The map draws grade 2 with a sparse diagonal hatch and grade 1 with a dense one, over the normal color. Hatching never
+  replaces the color and never applies to gray. The legend shows the two hatch swatches ("Estimate", "Uncertain") only
+  when the current metric has graded values. The tooltip says "Estimate" or "Uncertain" next to the value or conflict.
 
 ## Conventions
 
