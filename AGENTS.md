@@ -1,4 +1,8 @@
-# chronoglobe — agent guide
+# Atlas — agent guide
+
+The product is called **Atlas**. The repository, Pages URL path, pipeline package and dev hooks keep the
+old `chronoglobe` name. `index.html` carries the favicon, apple touch icon and Open Graph tags (`public/og.png`,
+1200×630 screenshot of the app; the Open Graph URLs are absolute).
 
 Read this before changing anything. Keep it current when architecture or conventions change.
 

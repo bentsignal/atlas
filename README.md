@@ -1,4 +1,4 @@
-# chronoglobe
+# Atlas
 
 A clean, minimal 3D globe + flat-map explorer for seeing how the world has changed over time.
 
