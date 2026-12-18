@@ -43,7 +43,7 @@ export function createTimeline(
   const loop = panel.querySelector<HTMLButtonElement>('.loop')!
   const bounds = panel.querySelector<HTMLElement>('.bounds')!
   const scrubber = panel.querySelector<HTMLElement>('.scrubber')!
-  const slider = panel.querySelector('input')!
+  const slider = panel.querySelector<HTMLInputElement>('input[type=range]')!
   slider.min = String(MIN_YEAR)
   slider.max = String(max)
   const ticks = panel.querySelector<HTMLElement>('.ticks')!
@@ -197,13 +197,19 @@ export function createTimeline(
     readout.style.width = '5.6ch'
     readout.select()
   })
-  readout.addEventListener('blur', render)
+  // Commit the typed year on Enter or blur. Anything that isn't a year keeps the current one.
+  let cancelled = false
+  readout.addEventListener('blur', () => {
+    const typed = Number(readout.value.trim())
+    if (!cancelled && readout.value.trim() && Number.isInteger(typed)) change(typed)
+    cancelled = false
+    render()
+  })
   readout.addEventListener('keydown', event => {
     if (event.key === 'Enter') {
-      const typed = Number.parseInt(readout.value, 10)
-      if (Number.isFinite(typed)) change(typed)
       readout.blur()
     } else if (event.key === 'Escape') {
+      cancelled = true
       readout.blur()
     } else if (event.key === 'ArrowUp' || event.key === 'ArrowDown') {
       change(year + (event.key === 'ArrowUp' ? 1 : -1) * (event.shiftKey ? 10 : 1))
