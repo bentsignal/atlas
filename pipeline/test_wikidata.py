@@ -3,7 +3,7 @@
 import unittest
 from unittest.mock import patch
 
-from chronoglobe_pipeline import wikidata as wd
+from atlas_pipeline import wikidata as wd
 
 
 class CuratedParticipation(unittest.TestCase):
@@ -41,7 +41,7 @@ class CuratedParticipation(unittest.TestCase):
             self.apply(self.row, overrides=[self.row])
 
     def test_curated_intervals_have_active_polygons(self):
-        from chronoglobe_pipeline.conflicts import active_entities
+        from atlas_pipeline.conflicts import active_entities
 
         states = wd.state_codes()
         active = active_entities()

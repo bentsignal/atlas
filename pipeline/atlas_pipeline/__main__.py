@@ -9,7 +9,7 @@ def main() -> None:
     # Redirected Windows logs otherwise lose names outside the local code page.
     if sys.platform == "win32" and not sys.stdout.isatty():
         sys.stdout.reconfigure(encoding="utf-8")
-    parser = argparse.ArgumentParser(description="Build or validate Chronoglobe data")
+    parser = argparse.ArgumentParser(description="Build or validate Atlas data")
     parser.add_argument("step", choices=(
         "borders", "cshapes", "cliopatria", "sovereignty", "metrics", "conflicts", "all", "validate",
     ))

@@ -3,8 +3,8 @@ import type { MetricMeta } from './data/types'
 import type { Projection } from './map/style'
 import { timelineMax } from './scale'
 
-const storageKey = 'chronoglobe.projection'
-const speedKey = 'chronoglobe.speed'
+const storageKey = 'atlas.projection'
+const speedKey = 'atlas.speed'
 const params = new URLSearchParams(location.hash.slice(1))
 export const speeds = [0.5, 1, 2, 4]
 

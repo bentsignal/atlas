@@ -18,7 +18,7 @@ export async function withChrome(width, height, run, { software = false, mobile 
   if (!chrome) throw new Error('Chrome not found; set CHROME_PATH')
 
   const port = 9300 + Math.floor(Math.random() * 500)
-  const profile = mkdtempSync(join(tmpdir(), 'chronoglobe-chrome-'))
+  const profile = mkdtempSync(join(tmpdir(), 'atlas-chrome-'))
   const proc = spawn(chrome, [
     '--headless=new', ...(software ? ['--use-angle=swiftshader'] : []), '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist',
     `--remote-debugging-port=${port}`, `--user-data-dir=${profile}`, `--window-size=${width},${height}`, 'about:blank',

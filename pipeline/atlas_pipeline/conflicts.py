@@ -280,7 +280,7 @@ def build() -> None:
     from .wikidata import wikidata_conflicts
 
     # Never mix restricted COW participants into the published Wikidata series.
-    include_cow = os.environ.get("CHRONOGLOBE_INCLUDE_COW") == "1"
+    include_cow = os.environ.get("ATLAS_INCLUDE_COW") == "1"
     active = active_entities()
     mapping = modern_codes(active[MODERN["from"]])
     historical = historical_codes(active)

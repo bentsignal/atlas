@@ -67,7 +67,7 @@ def cached(url):
     if not path.exists():
         RAW.mkdir(parents=True, exist_ok=True)
         request = Request(url, headers={
-            "User-Agent": "Chronoglobe/0.1 (https://github.com/bentsignal/chronoglobe)",
+            "User-Agent": "Atlas/0.1 (https://github.com/bentsignal/atlas)",
         })
         for attempt in range(4):
             try:
@@ -395,7 +395,7 @@ def flag_files(rows):
     if thumbnails:
         # Keep the pure Python PNG codec local to this optional build step.
         subprocess.run(["uv", "run", "--with", "pypng==0.20220715.0",
-                        "python", "-m", "chronoglobe_pipeline.sovereignty"],
+                        "python", "-m", "atlas_pipeline.sovereignty"],
                        input=json.dumps(thumbnails).encode(), check=True, cwd=ROOT / "pipeline")
     (FLAGS / "ATTRIBUTION.md").write_text("\n".join(credits) + "\n", encoding="utf-8")
     print(f"Flags: {len(files) - skipped.total()} files ({len(thumbnails)} PNG), skipped {dict(skipped)}")

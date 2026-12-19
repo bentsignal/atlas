@@ -1,7 +1,7 @@
-# Chronoglobe data pipeline
+# Atlas data pipeline
 
 Run `pnpm install` at the repository root to install mapshaper. From this directory,
-run `uv run python -m chronoglobe_pipeline all` to build and validate the datasets.
+run `uv run python -m atlas_pipeline all` to build and validate the datasets.
 uv manages Python 3.13 and the Python dependencies.
 
 | Step | Result |
@@ -18,7 +18,7 @@ Each border step indexes all available snapshots in `public/data/borders/index.j
 
 ### Cliopatria
 
-The [selection table](chronoglobe_pipeline/cliopatria_selection.csv) covers every
+The [selection table](atlas_pipeline/cliopatria_selection.csv) covers every
 in-range POLITY name. Ignore RELATION rows. Drop duplicate parents whose components
 cover their territory. Retain grouped holdings where the source has no finer rows.
 Use inclusive years clipped to the 1000–1799 and 1800–1885 source windows. Smaller priority numbers win overlaps
@@ -27,7 +27,7 @@ Check simultaneous polygons both before and after simplification and rounding.
 Weight unsimplified geometry with the same OWID population series as CShapes.
 The same selection row supplies the entity on both sides of 1800. Omit status.
 
-For display, [coast.py](chronoglobe_pipeline/coast.py) dissolves the modern
+For display, [coast.py](atlas_pipeline/coast.py) dissolves the modern
 Natural Earth 1:50m countries excluding Antarctica. This keeps the same islands
 and shoreline detail as the modern map without importing modern political lines.
 Use the modern coast as a cartographic approximation throughout. For each
@@ -51,7 +51,7 @@ can split a display version. File boundaries at 1402, 1609, 1721, 1800 and
 1848 keep each file under 5 MB. IDs use the clipped start year. Display splits
 retain the original source version’s midpoint and statistical weights.
 
-The [1885 to 1886 links](chronoglobe_pipeline/cliopatria_gw.csv) identify continuing
+The [1885 to 1886 links](atlas_pipeline/cliopatria_gw.csv) identify continuing
 units for review. The report compares displayed Cliopatria land with original CShapes areas, with no adjustment for separate
 colonies or differences in mapped territory. Links imply no controller assignment.
 
@@ -78,11 +78,11 @@ the next build. Refresh each OWID CSV and its metadata together.
 
 ## Sovereignty
 
-Run `uv run python -m chronoglobe_pipeline sovereignty` after `borders`, `cshapes` and `cliopatria`.
+Run `uv run python -m atlas_pipeline sovereignty` after `borders`, `cshapes` and `cliopatria`.
 Rerun `metrics` when coverage changes to refresh the metric index.
-Run `uv run python -m chronoglobe_pipeline validate` for an offline check.
+Run `uv run python -m atlas_pipeline validate` for an offline check.
 
-[Cliopatria review](chronoglobe_pipeline/cliopatria_owners.csv) covers every mapped
+[Cliopatria review](atlas_pipeline/cliopatria_owners.csv) covers every mapped
 entity-year in 1000–1885. Use the active `hb:` key for self-rule or another active
 sovereign for dependencies. A blank emits an explicit null for uncertain control.
 Review names, `MemberOf`, `Components`, COLDAT v3 and Wikidata dates together.
@@ -93,7 +93,7 @@ Count British East India Company lands under Britain as chartered possessions.
 Tributary ties alone do not establish control. Use July 1 for dated transfers within source intervals.
 Composite territories and unmapped areas limit comparisons with 1886.
 
-[Owner review](chronoglobe_pipeline/sovereignty_owners.csv) covers every July 1
+[Owner review](atlas_pipeline/sovereignty_owners.csv) covers every July 1
 that the displayed CShapes polygons mark as a dependency. The matching
 [CShapes R archive](https://icr.ethz.ch/data/cshapes/cshapes_2.0.tar.gz) includes
 `inst/extdata/cshapes_2_gw.topojson.xz`. Join its `gwcode` and inclusive
@@ -125,16 +125,16 @@ See [sources](../docs/DATA_SOURCES.md) for date corrections.
 - Major powers have fixed colors. Assign GW/ISO colors first, then 1800–1885 and finally
   earlier states whose polygons touch during overlapping years, including dependencies.
   In descending degree order maximize distance to the nearest assigned neighbor
-  in RGB, preferring less-used colors on ties. [GW links](chronoglobe_pipeline/cliopatria_gw.csv)
+  in RGB, preferring less-used colors on ties. [GW links](atlas_pipeline/cliopatria_gw.csv)
   share colors across snapshots while keeping local names and distinct keys.
 
-[Flag review](chronoglobe_pipeline/sovereignty_flags.csv) lists inclusive July
+[Flag review](atlas_pipeline/sovereignty_flags.csv) lists inclusive July
 years, Wikidata item and Commons filename. Use the `hb:` key before 1886 and
 the same filename for continuing designs. Modern state items use Natural Earth's
 `WIKIDATAID` and the GW/ISO crosswalk. Historical items reuse the reviewed
 Wikidata state table and add predecessor or successor items where necessary.
 To check P41 statements and P580/P582 dates, run
-`uv run python -c "from chronoglobe_pipeline.sovereignty import flag_candidates; flag_candidates()"`.
+`uv run python -c "from atlas_pipeline.sovereignty import flag_candidates; flag_candidates()"`.
 Review conflicting variants and undated statements against flag inception
 (P163/P571) and the displayed polity's dates. The 1948–2026 North Korean
 design uses P18 on the flag item because the country item only gives a later
@@ -154,7 +154,7 @@ before publishing. The app makes no requests to Wikimedia.
 
 ## Metrics
 
-Run `uv run python -m chronoglobe_pipeline metrics` to report exact-year country
+Run `uv run python -m atlas_pipeline metrics` to report exact-year country
 counts before any tooltip tolerance. Numeric series keep every eligible year
 through the last country value (`endYear`). When coverage falls below a quarter
 of its peak, the index sets `defaultYear` to the last year meeting that threshold.
@@ -167,7 +167,7 @@ Many early values are modeled or interpolated by Gapminder. Tolerance is zero.
 The pipeline reads the country table's ISO3 field, maps `kos` to `XKX`, reports
 unmapped codes and reads only `world` from the global CSVs. The country and
 world files both include scenarios to 2100. The last included estimates are
-set per release in [metrics.py](chronoglobe_pipeline/metrics.py).
+set per release in [metrics.py](atlas_pipeline/metrics.py).
 
 | Indicator | Through | Reason for cutoff and processing |
 | --- | --- | --- |
@@ -228,7 +228,7 @@ See [source files and credits](../docs/DATA_SOURCES.md#metric-certainty-sources)
   year and value to 0.01 percentage points. Mark `UIS_EST`, `NAT_EST` and
   explicit estimate source notes as grade 2. Other historical differences in
   age or definition alone give no grade.
-- **Democracy.** The [review table](chronoglobe_pipeline/democracy_imputed.csv)
+- **Democracy.** The [review table](atlas_pipeline/democracy_imputed.csv)
   gives grade 2 to scores inherited from another polity. To refresh, filter
   OWID's V-Dem garden `metadata.parquet` to `regime_imputed = true`, map
   country names through the Grapher CSV and group consecutive years by ISO3
@@ -239,7 +239,7 @@ See [source files and credits](../docs/DATA_SOURCES.md#metric-certainty-sources)
   capture 68% posterior probability. For the 28,997 included country-years
   the median width is 0.034 and the 95th percentile is 0.122. Grade 1 flags
   the widest tail, strictly above 0.122 at source precision (0.001), leaving
-  ties together. This cutoff is a Chronoglobe choice. Recheck the distribution
+  ties together. This cutoff is a Atlas choice. Recheck the distribution
   and imputation table together on a version change.
 - **Happiness.** Gallup survey responses are averaged over a three-year
   window ending in the displayed year. OWID provides no country-year flag
@@ -284,7 +284,7 @@ For each lineup year, prefer the direct survey (`fill_gaps=false`,
 This handles fractional survey dates and years with both income and consumption
 surveys. Each country's `estimated` list marks the remaining projections and
 nowcasts, including model estimates for countries without surveys. To refresh,
-update the PIP release in [metrics.py](chronoglobe_pipeline/metrics.py) and
+update the PIP release in [metrics.py](atlas_pipeline/metrics.py) and
 the [source links](../docs/DATA_SOURCES.md), then rerun `metrics` and `validate`.
 
 ### Literacy
@@ -335,20 +335,20 @@ Refresh `uis-LR.AG15T99.json` too. Update `LITERACY_EXCLUSIONS` and the table ab
 
 ## Conflicts
 
-Run `uv run python -m chronoglobe_pipeline conflicts` after `borders`, `cshapes` and `cliopatria`.
-Then run `uv run python -m chronoglobe_pipeline metrics` to refresh the War index
+Run `uv run python -m atlas_pipeline conflicts` after `borders`, `cshapes` and `cliopatria`.
+Then run `uv run python -m atlas_pipeline metrics` to refresh the War index
 before running `validate`.
 
 - **1000–1945** uses [Wikidata](https://www.wikidata.org/) with reviewed
   English Wikipedia dates and belligerents before 1800. See
-  [wikidata.py](chronoglobe_pipeline/wikidata.py) for the SPARQL. Queries use a
+  [wikidata.py](atlas_pipeline/wikidata.py) for the SPARQL. Queries use a
   generic user agent, deterministic batches and a cache keyed by query text.
   Refresh all `data/raw/wikidata-*.json` together and review the build log.
 - Select dated wars and conquests (including subclasses), plus rebellions,
   revolts, armed conflicts, invasions and territorial disputes. Require an
   English Wikipedia article and either at least 1,000 recorded deaths (P1120,
   largest statement, not an annual count), two distinct mapped states in the same year, or
-  explicit inclusion in [the review](chronoglobe_pipeline/wikidata_wars.csv).
+  explicit inclusion in [the review](atlas_pipeline/wikidata_wars.csv).
   Its decision column specifies a type, a parent QID, or an exclusion. Explicit
   decisions take precedence over P361 and series classification. Two reviewed
   series group overlapping Napoleonic and Spanish American campaigns. Include
@@ -357,17 +357,17 @@ before running `validate`.
   for overlapping years (P361 and reviewed indirect links). The Sino-Japanese
   war appears separately in 1937–1938, then under World War II.
 - Use P710 participants and only named P527/P710 members of reviewed alliances.
-  [State mappings](chronoglobe_pipeline/wikidata_states.csv) select sovereign
+  [State mappings](atlas_pipeline/wikidata_states.csv) select sovereign
   parties, metropoles and separately drawn belligerents. The `code` field holds
   a GW number or a Cliopatria-only `hb:` key. Resolve the QID in each year
   for selection, dated evidence and published participation. A QID may
   change keys, but its inclusive intervals cannot overlap. Gaps stay
   unmapped. Multiple QIDs on one combined polygon count as one state.
   Through 1799 use direct keys in the early Cliopatria snapshots. Before 1886 resolve numbers
-  through [reviewed continuations](chronoglobe_pipeline/cliopatria_gw.csv).
+  through [reviewed continuations](atlas_pipeline/cliopatria_gw.csv).
   Require an active polygon every year. GW lists several dominions separately. A participant
   defaults to the war's date range, narrowed by P580/P582 statement qualifiers.
-  [Participation review](chronoglobe_pipeline/wikidata_participation.csv)
+  [Participation review](atlas_pipeline/wikidata_participation.csv)
   supplies corrections and missing parties, including government forces in
   civil wars and named combatants from component events. Dates are inclusive,
   repeated rows allow gaps and empty dates exclude a party. Never infer
@@ -381,7 +381,7 @@ before running `validate`.
   the list selection, area ranking, known gaps and comparison with the previous build.
   The [Min cross-check](wikidata-review.md#min-cross-check) checks 1823–1899 participants and years
   against Eric Min's battles. No annual intensity is derived from battles.
-- **Local only**. Setting `CHRONOGLOBE_INCLUDE_COW=1` starts the file at 1900
+- **Local only**. Setting `ATLAS_INCLUDE_COW=1` starts the file at 1900
   and uses COW inter-state and extra-state v4.0 and intra-state v4.1 through 1945.
   Never publish that output without [permission](https://correlatesofwar.org/data-sets/).
   Clear the variable and rerun both steps before publishing.
@@ -396,7 +396,7 @@ before running `validate`.
 
 ### Reviewing missing early wars
 
-Start with the [checklist](chronoglobe_pipeline/wikidata_checklist.csv).
+Start with the [checklist](atlas_pipeline/wikidata_checklist.csv).
 Check the English sitelink, classes, dates, P710 qualifiers and parent before
 adding a decision. Verify active polygon keys in every proposed year, including
 any changes of dynasty or shared map. Record a war once by QID. Leave the QID
@@ -407,12 +407,12 @@ For a `fixed` item missed by the original queries the pipeline verifies its
 QID against the English sitelink, uses the reviewed checklist title and
 inclusive article dates, logs any disagreement with P580/P582 and requests
 P710. Existing candidates retain their Wikidata bounds. Explicit decisions
-in [the war table](chronoglobe_pipeline/wikidata_wars.csv) allow a single
+in [the war table](atlas_pipeline/wikidata_wars.csv) allow a single
 mapped government, or dated campaigns within a series. Keep separate wars
 distinct. The `folded` checklist rows track extra P361 components for
 evidence only in overlapping years. Both groups use separate query batches.
 
-Use [curated participation](chronoglobe_pipeline/wikidata_curated.csv) for
+Use [curated participation](atlas_pipeline/wikidata_curated.csv) for
 English Wikipedia infobox belligerents and dates. Check the article for
 later entry, withdrawals, truces, uncertainty and disputed parties. Record
 only facts, a source URL and a short original note. Each row is one inclusive
@@ -434,7 +434,7 @@ always use the two-element form. The decade report counts each conflict
 separately and ends the Wikidata series in 1945.
 
 - **Documented (3)** takes precedence. Accept explicit inclusive dates in
-  [the participation review](chronoglobe_pipeline/wikidata_participation.csv)
+  [the participation review](atlas_pipeline/wikidata_participation.csv)
   or a matching dated event. Follow one or more P361 links from the event
   to the war. Require a P710 participant that maps to the same border entity
   in that year under the reviewed state dates. Use P585 or the inclusive
@@ -442,7 +442,7 @@ separately and ends the Wikidata series in 1945.
   A lone endpoint does not establish an interval.
 - **Uncertain (1)** applies if either war date has precision below 9 or
   the war's P580, P582 or relevant P710 statement carries an uncertainty
-  qualifier (P1480). See `UNCERTAIN` in [wikidata.py](chronoglobe_pipeline/wikidata.py)
+  qualifier (P1480). See `UNCERTAIN` in [wikidata.py](atlas_pipeline/wikidata.py)
   for the QIDs, including circa, disputed, possibly and presumably.
   A folded claim retains the originating war's date and participant flags.
 - **Estimate (2)** covers all other years inferred from war or participant spans.

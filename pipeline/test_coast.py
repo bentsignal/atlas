@@ -4,7 +4,7 @@ import unittest
 
 from shapely import Point, box, union_all
 
-from chronoglobe_pipeline.coast import Coast, simplify_map
+from atlas_pipeline.coast import Coast, simplify_map
 
 
 class CoastTest(unittest.TestCase):

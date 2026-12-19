@@ -14,7 +14,7 @@ def download(url: str, filename: str) -> Path:
     if not path.exists():
         RAW.mkdir(parents=True, exist_ok=True)
         print(f"Downloading {url}")
-        request = Request(url, headers={"User-Agent": "chronoglobe-pipeline/0.1"})
+        request = Request(url, headers={"User-Agent": "atlas-pipeline/0.1"})
         with urlopen(request, timeout=60) as response:
             content = response.read()
         path.write_bytes(content)

@@ -1,7 +1,6 @@
 # Atlas — agent guide
 
-The product is called **Atlas**. The pipeline package, local storage keys and dev hooks keep the old `chronoglobe`
-name. `index.html` carries the favicon, apple touch icon and Open Graph tags (`public/og.png`,
+The product is called **Atlas**. `index.html` carries the favicon, apple touch icon and Open Graph tags (`public/og.png`,
 1200×630 screenshot of the app; the Open Graph URLs are absolute).
 
 Read this before changing anything. Keep it current when architecture or conventions change.
@@ -30,7 +29,7 @@ Non-negotiables:
 ```
 pipeline/            Python (uv) preprocessing. Downloads raw data, writes public/data/.
   pyproject.toml
-  chronoglobe_pipeline/...
+  atlas_pipeline/...
 data/raw/            Downloaded source files. Gitignored. Re-created by the pipeline.
 public/data/         Pipeline output. Committed. Loaded lazily by the app.
 src/                 Vite + TypeScript frontend (MapLibre GL JS).
@@ -38,7 +37,7 @@ docs/PLAN.md         Milestones and status.
 docs/DATA_SOURCES.md Every dataset: source URL, license, citation, how it is used.
 ```
 
-Commands: `pnpm install`, `pnpm dev`, `pnpm build`, `pnpm typecheck`. Pipeline: `cd pipeline && uv run python -m chronoglobe_pipeline <step>`.
+Commands: `pnpm install`, `pnpm dev`, `pnpm build`, `pnpm typecheck`. Pipeline: `cd pipeline && uv run python -m atlas_pipeline <step>`.
 Run `pnpm perf` before pushing UI/perf-sensitive changes. Start `pnpm dev` first (default `http://localhost:5173/`,
 or pass its URL to `pnpm perf`). Headless Chrome uses the available GPU. Software rendering can be much slower.
 Deploy: every push to `main` builds and publishes to GitHub Pages (`.github/workflows/pages.yml`) at
@@ -111,7 +110,7 @@ decades of border changes without duplicating unchanged geometry. Feature `prope
 
 ### Sovereignty (`public/data/sovereignty.json`)
 
-Run `uv run python -m chronoglobe_pipeline sovereignty` after `borders`, `cshapes` and `cliopatria`.
+Run `uv run python -m atlas_pipeline sovereignty` after `borders`, `cshapes` and `cliopatria`.
 Use the active border key (`entity ?? id`), Cliopatria source years through 1885 and July 1 thereafter.
 
 ```json
@@ -218,7 +217,7 @@ and modern entities via `gwByIso3`. Years without a polygon stay gray.
   recorded in any conflict that year.
 - Published sources are Wikidata (CC0, 1000–1945), reviewed English Wikipedia facts (CC BY-SA, before
   1800) and UCDP/PRIO (1946+). Only local builds may replace the
-  Wikidata period with Correlates of War (`CHRONOGLOBE_INCLUDE_COW=1`, starts 1900). Never publish COW without permission.
+  Wikidata period with Correlates of War (`ATLAS_INCLUDE_COW=1`, starts 1900). Never publish COW without permission.
 - Wikidata coverage is selective. Resolve each state QID by year using non-overlapping inclusive intervals
   in `wikidata_states.csv`. Leave gaps unmapped. Apply reviewed participation dates and check active Cliopatria
   years through 1885 and July 1 GW entities from 1886. Min's battles only cross-check participants and years.

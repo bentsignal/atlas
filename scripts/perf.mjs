@@ -7,7 +7,7 @@ const url = new URL(process.argv[2] ?? 'http://localhost:5173/')
 
 async function drag() {
   const map = window.__map
-  const app = window.__chronoglobe
+  const app = window.__atlas
   const slider = document.querySelector('#timeline input[type=range]')
   const idle = map.once('idle')
   map.triggerRepaint()
@@ -68,7 +68,7 @@ await withChrome(1280, 720, async ({ send, logs }) => {
     }
     for (let i = 0; ; i++) {
       await sleep(100)
-      if (await evaluate(`window.__chronoglobe?.current?.metric.meta.id === '${metric}'`)) break
+      if (await evaluate(`window.__atlas?.current?.metric.meta.id === '${metric}'`)) break
       if (i === 100) throw new Error('App unavailable. Start pnpm dev. ' + logs.join('\n'))
     }
     const { latencies, tasks, firstYear, lastYear, elapsed } = await evaluate(`(${drag})()`)

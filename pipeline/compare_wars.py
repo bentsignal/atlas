@@ -5,9 +5,9 @@ import sys
 from collections import Counter
 from pathlib import Path
 
-from chronoglobe_pipeline import wikidata as wd
-from chronoglobe_pipeline.borders import CLIOPATRIA
-from chronoglobe_pipeline.files import OUTPUT
+from atlas_pipeline import wikidata as wd
+from atlas_pipeline.borders import CLIOPATRIA
+from atlas_pipeline.files import OUTPUT
 
 
 def later(data: dict) -> Counter:

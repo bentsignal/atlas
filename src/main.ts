@@ -58,7 +58,7 @@ map.once('style.load', async () => {
     const state = initialSelection(metrics)
     selection = state
     const choropleth = new Choropleth(countries)
-    if (import.meta.env.DEV) Object.assign(window, { __chronoglobe: choropleth })
+    if (import.meta.env.DEV) Object.assign(window, { __atlas: choropleth })
     const show = (year: number) => {
       state.year = year
       syncHash(state, projection)
