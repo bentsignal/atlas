@@ -1,7 +1,7 @@
 # Atlas — agent guide
 
-The product is called **Atlas**. The repository, Pages URL path, pipeline package and dev hooks keep the
-old `chronoglobe` name. `index.html` carries the favicon, apple touch icon and Open Graph tags (`public/og.png`,
+The product is called **Atlas**. The pipeline package, local storage keys and dev hooks keep the old `chronoglobe`
+name. `index.html` carries the favicon, apple touch icon and Open Graph tags (`public/og.png`,
 1200×630 screenshot of the app; the Open Graph URLs are absolute).
 
 Read this before changing anything. Keep it current when architecture or conventions change.
@@ -42,7 +42,7 @@ Commands: `pnpm install`, `pnpm dev`, `pnpm build`, `pnpm typecheck`. Pipeline: 
 Run `pnpm perf` before pushing UI/perf-sensitive changes. Start `pnpm dev` first (default `http://localhost:5173/`,
 or pass its URL to `pnpm perf`). Headless Chrome uses the available GPU. Software rendering can be much slower.
 Deploy: every push to `main` builds and publishes to GitHub Pages (`.github/workflows/pages.yml`) at
-https://bentsignal.github.io/chronoglobe/. Shawn tests from another machine, so finish each piece of work by pushing
+https://bentsignal.github.io/atlas/. Shawn tests from another machine, so finish each piece of work by pushing
 and confirming the Pages run succeeded; that link is how he reviews.
 Visual check without a browser session: `node scripts/screenshot.mjs http://localhost:5173/ out.png [waitMs] [w] [h] [js]`
 (headless Chrome via CDP; the optional `js` runs before capture, e.g. to set the year or projection).
